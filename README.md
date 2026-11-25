@@ -4,7 +4,7 @@
 
 V2 checks a design — from its copy to its layout — and turns it into its Version 2: better performance, better UI, AI slop removed.
 
-> Status: **private scaffold — v0.2.0.** Detection rules and the full checker are being designed next. The DPDP checklist is ready. Nothing else here is final yet.
+> Status: **private scaffold — v0.2.2.** Detection rules and the full checker are being designed next. The DPDP checklist is ready. Nothing else here is final yet.
 
 All files in this repo are in English. A user may trigger V2 in Hinglish
 (for example, by saying "checklist check karo") — V2 understands the
