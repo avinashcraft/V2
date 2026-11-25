@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.2 — 2026-11-25
+- Fixed SKILL.md frontmatter — description quoted, YAML now parses (unquoted colon after "Version 2" broke it).
+- Status lines bumped to v0.2.2 in README and SKILL.
 ## 0.2.1 — 2026-11-25
 
 - Tagline fixed to full English in README.md and SKILL.md ("AI design ka
