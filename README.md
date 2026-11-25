@@ -1,6 +1,6 @@
 # V2
 
-**V2 — AI design ka Version 2. Better performance, better UI, no AI slop.**
+**V2 — AI design, Version 2. Better performance, better UI, no AI slop.**
 
 V2 checks a design — from its copy to its layout — and turns it into its Version 2: better performance, better UI, AI slop removed.
 
