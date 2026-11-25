@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.1 — 2026-11-25
+
+- Tagline fixed to full English in README.md and SKILL.md ("AI design ka
+  Version 2" → "AI design, Version 2").
+- `scripts/dpdp-check.mjs`: C1 (children / parental consent) is now
+  conditional — it is skipped as not applicable when the page shows no
+  child-directed signals, instead of wrongly reporting it missing on
+  sites that do not serve children. Checklist C1 row updated to match.
+  The child-signal test reads visible text only (scripts/styles/tags
+  stripped), so React's `children` prop in Next.js flight data no
+  longer false-fires C1. Verified: portfolio + RM dental demo no longer
+  list C1, a child-serving test page without parental-consent wording
+  still does, and a fully-covered test page prints
+  "Everything is OK — All safe."
+
 ## 0.2.0 — 2026-11-25
 
 - DPDP checklist added: `references/dpdp-checklist.md` (Act 2023 + Rules 2025,
