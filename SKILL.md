@@ -1,11 +1,11 @@
 ---
 name: v2
-description: Check a design or a website — copy, layout, colour, type, motion, live links — and turn it into its Version 2: better performance, better UI, AI slop removed. Also runs a DPDP checklist, guidelines, security or safe check on a website when the user asks for a checklist, guidelines, security or safe check. Use when the user asks to check, audit or unslop a design, a page or a link, or says checklist, guidelines, security or safe.
+description: "Check a design or a website — copy, layout, colour, type, motion, live links — and turn it into its Version 2: better performance, better UI, AI slop removed. Also runs a DPDP checklist, guidelines, security or safe check on a website when the user asks for a checklist, guidelines, security or safe check. Use when the user asks to check, audit or unslop a design, a page or a link, or says checklist, guidelines, security or safe."
 license: MIT
 metadata:
   author: Avinash Chawre
   repo: https://github.com/avinashcraft/V2
-  status: v0.2.0 — scaffold plus DPDP checklist; design detection rules to be decided
+  status: v0.2.2 — scaffold plus DPDP checklist; design detection rules to be decided
 ---
 
 # V2
@@ -18,7 +18,7 @@ trigger and answers in English.
 
 ## Status
 
-Scaffold plus DPDP checklist (v0.2.0). The design detection rules, the
+Scaffold plus DPDP checklist (v0.2.2). The design detection rules, the
 scoring and the fix values are **not final yet** — they will be decided
 with the owner before the checker is built. Do not invent rules or
 thresholds from this file.
