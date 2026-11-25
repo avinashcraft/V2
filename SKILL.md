@@ -10,7 +10,7 @@ metadata:
 
 # V2
 
-V2 — AI design ka Version 2. Better performance, better UI, no AI slop.
+V2 — AI design, Version 2. Better performance, better UI, no AI slop.
 
 All files in this repo are in English. A user may trigger V2 in Hinglish
 (for example, by saying "checklist check karo") — V2 understands the
