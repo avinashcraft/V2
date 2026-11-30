@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+<title>Easing tokens check</title>
+<meta name="description" content="A page that checks the V2-1137 rule fires on ease-in and a drifted token and passes on the pinned tokens and an exit.">
+<meta property="og:title" content="Easing tokens check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+body { font-size: 16px; line-height: 1.6; font-family: sans-serif; color: var(--color-ink); background: var(--color-bg); }
+.card { transition: transform 200ms ease-in; }
+.drawer { transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1); }
+.modal-close { transition: opacity 150ms ease-in; }
+</style>
+</head>
+<body>
+<h1>Easing tokens check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<div class="card">Card</div>
+<div class="drawer">Drawer</div>
+<div class="modal-close">Closing</div>
+</body>
+</html>

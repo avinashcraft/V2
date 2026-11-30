@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Mobile nav test page</title>
+<meta name="description" content="A page whose navigation disappears on mobile with no replacement.">
+<meta property="og:title" content="Mobile nav test page">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+  --font-body: "Inter", sans-serif;
+}
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+body { font-size: 16px; line-height: 1.6; font-family: var(--font-body); color: var(--color-ink); background: var(--color-bg); }
+header { padding: 24px; display: flex; justify-content: space-between; align-items: center; }
+header nav a { margin-left: 28px; color: inherit; text-decoration: none; }
+@media (max-width: 720px) {
+  header nav { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <span>Test Store</span>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<h1>Mobile nav test page</h1>
+<p>Shrink your window under 720px and the navigation vanishes with no menu button to replace it.</p>
+</body>
+</html>

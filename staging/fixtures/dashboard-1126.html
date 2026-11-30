@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<title>Dashboard pipeline check</title>
+<meta name="description" content="A page that checks the V2-1126 rule fires on a pipeline figure and a script derivation, and passes on a recorded figure.">
+<meta property="og:title" content="Dashboard pipeline check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+}
+body { font-size: 16px; line-height: 1.6; font-family: sans-serif; color: var(--color-ink); background: var(--color-bg); }
+</style>
+</head>
+<body>
+<h1>Dashboard pipeline check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<div class="kpi"><span>Pipeline</span> <strong>$9,500</strong></div>
+<div class="kpi"><span>Consult value</span> <strong>$1,985</strong></div>
+<script>const pipeline = leads.length * 2500; document.getElementById('rev').textContent = '$' + pipeline;</script>
+<script>const total = data.booked * data.consultValue;</script>
+</body>
+</html>

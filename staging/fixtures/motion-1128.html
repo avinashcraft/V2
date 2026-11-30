@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+<title>Scale zero check</title>
+<meta name="description" content="A page that checks the V2-1128 rule fires on scale(0) and passes on scale(0.95).">
+<meta property="og:title" content="Scale zero check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+}
+body { font-size: 16px; line-height: 1.6; font-family: sans-serif; color: var(--color-ink); background: var(--color-bg); }
+@keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes rise { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.pop { animation: pop 200ms ease-out; }
+.rise { animation: rise 200ms ease-out; }
+</style>
+</head>
+<body>
+<h1>Scale zero check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<div class="pop">Pops in</div>
+<div class="rise">Rises in</div>
+</body>
+</html>

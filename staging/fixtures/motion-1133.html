@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<title>Swipe dismissal check</title>
+<meta name="description" content="A page that checks the V2-1133 rule fires on a distance dismissal and passes on a velocity dismissal.">
+<meta property="og:title" content="Swipe dismissal check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+}
+body { font-size: 16px; line-height: 1.6; font-family: sans-serif; color: var(--color-ink); background: var(--color-bg); }
+</style>
+</head>
+<body>
+<h1>Swipe dismissal check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<div id="card">Swipe me</div>
+<script>card.addEventListener('pointerup', (e) => { const dx = e.clientX - startX; if (Math.abs(dx) > 100) dismissCard(); });</script>
+<script>card.addEventListener('pointerup', (e) => { const velocity = (e.clientX - startX) / (e.timeStamp - startTime); if (velocity > 0.11) dismissCard(); });</script>
+</body>
+</html>

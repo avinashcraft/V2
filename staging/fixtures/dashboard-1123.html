@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+<title>Dashboard numbers check</title>
+<meta name="description" content="A page that checks the V2-1123 rule fires on a localhost fetch and a dash placeholder.">
+<meta property="og:title" content="Dashboard numbers check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+}
+body { font-size: 16px; line-height: 1.6; font-family: sans-serif; color: var(--color-ink); background: var(--color-bg); }
+</style>
+</head>
+<body>
+<h1>Dashboard numbers check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<div class="kpi"><span class="kpi-label">Leads</span><span class="kpi-value">—</span></div>
+<script>fetch('http://localhost:3000/api/leads').then(r => r.json());</script>
+</body>
+</html>

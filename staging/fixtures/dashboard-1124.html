@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+<title>Dashboard status check</title>
+<meta name="description" content="A page that checks the V2-1124 rule fires on a red no-show state and passes on a grey one.">
+<meta property="og:title" content="Dashboard status check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+  --status-bad: #dc2626;
+  --status-muted: #6b7280;
+  --status-good: #007948;
+}
+body { font-size: 16px; line-height: 1.6; font-family: sans-serif; color: var(--color-ink); background: var(--color-bg); }
+.status-no-show { background-color: var(--status-bad); }
+.status-missed { color: var(--status-muted); }
+.status-booked { color: var(--status-good); }
+</style>
+</head>
+<body>
+<h1>Dashboard status check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<span class="status-no-show">No-show</span>
+<span class="status-missed">Missed</span>
+<span class="status-booked">Booked</span>
+</body>
+</html>

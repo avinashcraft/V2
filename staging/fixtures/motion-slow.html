@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+<title>Slow transition check</title>
+<meta name="description" content="A page that checks the over-500ms rule fires once.">
+<meta property="og:title" content="Slow transition check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+}
+.slow {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  padding: 16px;
+  transition: opacity 0.8s ease;
+}
+</style>
+</head>
+<body>
+<h1>Slow transition check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<div class="slow">Hello</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<title>Toast keyframes check</title>
+<meta name="description" content="A page that checks the V2-1129 rule fires on keyframes on a toast and passes on a transition.">
+<meta property="og:title" content="Toast keyframes check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+}
+body { font-size: 16px; line-height: 1.6; font-family: sans-serif; color: var(--color-ink); background: var(--color-bg); }
+@keyframes slide-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.toast { animation: slide-in 300ms ease-out; }
+.toast { transition: transform 200ms ease-out; }
+</style>
+</head>
+<body>
+<h1>Toast keyframes check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<div class="toast">Saved</div>
+</body>
+</html>

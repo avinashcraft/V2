@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<title>Two section settles check</title>
+<meta name="description" content="A page that checks the V2-161 rule fires once.">
+<meta property="og:title" content="Two section settles check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+}
+html.js .settle {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 250ms ease-out, transform 250ms ease-out;
+}
+html.js .settle.in {
+  opacity: 1;
+  transform: none;
+}
+</style>
+</head>
+<body>
+<h1>Two section settles check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<section><h2 class="settle">First section</h2><p>First.</p></section>
+<section><h2 class="settle">Second section</h2><p>Second.</p></section>
+</body>
+</html>

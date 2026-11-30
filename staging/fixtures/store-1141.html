@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Product card test page</title>
+<meta name="description" content="One real product card and one placeholder card.">
+<meta property="og:title" content="Product card test page">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+  --font-body: "Inter", sans-serif;
+}
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+body { font-size: 16px; line-height: 1.6; font-family: var(--font-body); color: var(--color-ink); background: var(--color-bg); }
+.products { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; }
+.product-card { border: 1px solid var(--color-ink); border-radius: 12px; padding: 20px; }
+.product-card img { width: 100%; }
+.price { font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Product card test page</h1>
+<p>One card shows a real product; the other shows you a placeholder instead of one.</p>
+<section class="products">
+  <article class="product-card">
+    <img src="hoodie.png" alt="Essential Hoodie" width="400" height="400">
+    <h2>Essential Hoodie</h2>
+    <p class="price">$59.99</p>
+    <button>Add to cart</button>
+  </article>
+  <article class="product-card">
+    <img src="" alt="Placeholder product">
+    <h2>[Product name]</h2>
+    <button>Add to cart</button>
+  </article>
+</section>
+</body>
+</html>

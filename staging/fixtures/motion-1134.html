@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<title>One entrance per container check</title>
+<meta name="description" content="A page that checks the V2-1134 rule fires on a parent entrance plus a child stagger and passes on an entrance alone.">
+<meta property="og:title" content="One entrance per container check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+}
+body { font-size: 16px; line-height: 1.6; font-family: sans-serif; color: var(--color-ink); background: var(--color-bg); }
+.reveal { transition: opacity 300ms ease-out; }
+.stagger-item { transition-delay: 40ms; }
+</style>
+</head>
+<body>
+<h1>One entrance per container check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<div class="reveal"><div class="stagger-item">First</div><div class="stagger-item">Second</div></div>
+<div class="reveal"><div>Plain</div><div>Plain</div></div>
+</body>
+</html>

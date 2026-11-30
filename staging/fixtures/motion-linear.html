@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+<title>Linear easing check</title>
+<meta name="description" content="A page that checks the linear-easing rule fires once.">
+<meta property="og:title" content="Linear easing check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+}
+.fade {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  padding: 16px;
+  transition: opacity 0.3s linear;
+}
+</style>
+</head>
+<body>
+<h1>Linear easing check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<div class="fade">Hello</div>
+</body>
+</html>

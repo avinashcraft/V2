@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<title>Nested CSS parsing check</title>
+<meta name="description" content="A page that checks the CSS parser reads nested rules and media blocks.">
+<meta property="og:title" content="Nested CSS parsing check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+}
+.card {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  padding: 16px;
+  /* background: linear-gradient(135deg, #7c3aed, #6366f1); */
+  .badge {
+    box-shadow: 0 0 48px rgba(124, 58, 237, 0.55);
+  }
+}
+@media (min-width: 768px) {
+  .card {
+    padding: 24px;
+    &:hover {
+      background: linear-gradient(135deg, violet, indigo);
+    }
+  }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hero {
+  animation: fade 0.3s ease;
+}
+</style>
+</head>
+<body>
+<h1>Nested CSS parsing check</h1>
+<p>Two real problems live in nested rules below, and one purple gradient lives only in a comment, so don't count it.</p>
+<div class="card"><span class="badge">New</span></div>
+<div class="hero">Hello</div>
+<button>Book a demo</button>
+</body>
+</html>

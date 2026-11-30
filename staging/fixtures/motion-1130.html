@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<title>Hover gate check</title>
+<meta name="description" content="A page that checks the V2-1130 rule fires on un-gated hover motion and passes on gated motion.">
+<meta property="og:title" content="Hover gate check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+}
+body { font-size: 16px; line-height: 1.6; font-family: sans-serif; color: var(--color-ink); background: var(--color-bg); }
+.btn:hover { transform: translateY(-2px); transition: transform 200ms ease-out; }
+@media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(-4px); } }
+</style>
+</head>
+<body>
+<h1>Hover gate check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<p>The gated card must stay quiet because on a touch device a hover that sticks after a tap is a bug rather than a feature, and the gate exists to keep motion where a real pointer can hover.</p>
+<button class="btn">Press me</button>
+<div class="card">Card</div>
+</body>
+</html>

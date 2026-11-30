@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<title>Active feedback check</title>
+<meta name="description" content="A page that checks the V2-1131 rule fires on a wrong active scale and duration and passes on the token.">
+<meta property="og:title" content="Active feedback check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+}
+body { font-size: 16px; line-height: 1.6; font-family: sans-serif; color: var(--color-ink); background: var(--color-bg); }
+.btn:active {
+  transform: scale(0.9);
+  transition: transform 300ms ease-out;
+}
+.btn-primary:active {
+  transform: scale(0.97);
+  transition: transform 120ms ease-out;
+}
+</style>
+</head>
+<body>
+<h1>Active feedback check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<button class="btn">Press me</button>
+<button class="btn-primary">Press me</button>
+</body>
+</html>
