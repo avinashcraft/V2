@@ -45,6 +45,10 @@ jobs:
             echo "Expected the slop deep scan to fail (exit 1), but it exited 0."
             exit 1
           fi
+          if [ ! -f /tmp/slop-deep.json ]; then
+            echo "Deep scan produced no JSON report (Playwright/axe-core missing or the scan crashed before writing it)."
+            exit 1
+          fi
           node -e "const j = require('/tmp/slop-deep.json'); if (j.fails !== 3) { console.error('Expected 3 FAIL on the slop deep scan, got ' + j.fails); process.exit(1); } console.log('slop deep scan FAILs: ' + j.fails + ' (as verified)');"
       - name: Deep scan clean fixture (report generated, 0 FAIL expected)
         # The clean fixture is clean to the deep scan too (fixed by
