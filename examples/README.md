@@ -1,6 +1,6 @@
 # Examples
 
-Example checks will live here once the rules are locked.
+Rules are locked (907 rules, v0.4.0). Example reports land here next.
 
 Planned:
 
