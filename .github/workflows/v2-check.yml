@@ -1,0 +1,61 @@
+# V2 check — runs the checker tests and smoke-tests the checker itself.
+# Zero dependencies beyond Node; no build step, no invented steps.
+
+name: v2-check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run checker + theme-applier tests
+        run: node --test scripts/check.test.mjs
+      - name: Smoke test — clean fixture scores 100 (exit 0)
+        run: node scripts/check.mjs --score staging/fixtures/clean.html
+      - name: Smoke test — slop fixture fails (exit 1)
+        run: |
+          if node scripts/check.mjs staging/fixtures/slop.html; then
+            echo "Expected the slop fixture to fail (exit 1), but the checker exited 0."
+            exit 1
+          fi
+
+  deep-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies (Playwright + axe-core are optional deps)
+        run: npm ci
+      - name: Install Chromium for Playwright
+        run: npx playwright install chromium --with-deps
+      - name: Deep scan slop fixture (must fail, exit 1, 3 FAIL)
+        run: |
+          if node scripts/deep-scan.mjs staging/fixtures/slop.html --score --report /tmp/slop-deep.md --json /tmp/slop-deep.json; then
+            echo "Expected the slop deep scan to fail (exit 1), but it exited 0."
+            exit 1
+          fi
+          node -e "const j = require('/tmp/slop-deep.json'); if (j.fails !== 3) { console.error('Expected 3 FAIL on the slop deep scan, got ' + j.fails); process.exit(1); } console.log('slop deep scan FAILs: ' + j.fails + ' (as verified)');"
+      - name: Deep scan clean fixture (report generated, 0 FAIL expected)
+        # The clean fixture is clean to the deep scan too (fixed by
+        # the coordinator: darker button red, styled link colour,
+        # lang attribute, hover style), so it exits 0 with 0 FAIL.
+        # This step pins that: the report must exist and the FAIL
+        # count must be exactly 0.
+        run: |
+          node scripts/deep-scan.mjs staging/fixtures/clean.html --score --report /tmp/clean-deep.md --json /tmp/clean-deep.json || true
+          test -f /tmp/clean-deep.md || { echo "Expected a clean deep-scan report at /tmp/clean-deep.md."; exit 1; }
+          test -f /tmp/clean-deep.json || { echo "Expected clean deep-scan JSON at /tmp/clean-deep.json."; exit 1; }
+          node -e "const j = require('/tmp/clean-deep.json'); console.log('clean deep scan FAILs: ' + j.fails); if (j.fails !== 0) { console.error('Expected 0 FAIL on the clean deep scan, got ' + j.fails + '.'); process.exit(1); }"
+      - name: Run deep-scan tests
+        run: node --test scripts/deep-scan.test.mjs
