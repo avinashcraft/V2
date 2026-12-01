@@ -4,7 +4,7 @@
 
 V2 looks at a design, copy through layout, and turns it into its Version 2: faster, cleaner UI, AI slop gone.
 
-> Status: **v0.4.0 — public.** 922 detection rules, 89 reference styles, 27 vibe entries. Scoring formula v1 is locked (2026-12-01).
+> Status: **v0.4.0 — public.** 926 detection rules, 89 reference styles, 27 vibe entries. Scoring formula v1 is locked (2026-12-01).
 
 Every file in this repo is in English. You can trigger V2 in Hinglish, for example by saying "checklist check karo". V2 understands the trigger and answers in English.
 
@@ -86,9 +86,9 @@ Two more rules that shape every theme:
 
 Per-rule severity is locked (FAIL / WARN / JUDGE). V2 judges strong visual identity first: typography, spacing, and colour theory carry the score. A page can pass every mechanical check and still fail V2 if it has no identity — no chosen type voice, no spacing system, no colour logic of its own.
 
-## Detection rules — 922 rules
+## Detection rules — 926 rules
 
-`references/detection-rules.md` holds **922 rules** in v0.4.0, written fresh in V2's own words, each in the form:
+`references/detection-rules.md` holds **926 rules** in v0.4.0, written fresh in V2's own words, each in the form:
 
 `V2-000 — Check. → Fix. [FAIL|WARN|JUDGE] (source)`
 
@@ -214,7 +214,7 @@ Honest limit: V2 can check what is visible on the website (notice, consent, with
 
 ## References
 
-- [references/detection-rules.md](references/detection-rules.md) — 922 detection rules.
+- [references/detection-rules.md](references/detection-rules.md) — 926 detection rules.
 - [references/vibe-map.md](references/vibe-map.md) + [references/vibe-map.json](references/vibe-map.json) — vibe words to a theme and a palette (27 entries). `v2 vibe <words>` looks one up.
 - [references/fonts.md](references/fonts.md) — paid font to free font map, plus the tell-first font rule.
 - [references/motion.md](references/motion.md) — GSAP and Lenis motion recipes.

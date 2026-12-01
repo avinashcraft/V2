@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Avinash Chawre
   repo: https://github.com/avinashcraft/V2
-  status: "v0.4.0 — scan v2: text scan plus deep scan, 89 themes, 922 rules, scoring formula v1 (locked 2026-12-01)"
+  status: "v0.4.0 — scan v2: text scan plus deep scan, 89 themes, 926 rules, scoring formula v1 (locked 2026-12-01)"
 ---
 
 # V2
@@ -19,7 +19,7 @@ trigger and answers in English.
 ## Status
 
 Scan v2 (v0.4.0). The checker runs in two steps: a text scan first, a
-deep scan second. The repo holds 89 reference styles and 922 detection
+deep scan second. The repo holds 89 reference styles and 926 detection
 rules. Scoring follows formula v1, locked 2026-12-01 by the owner —
 see `references/scoring.md`.
 
@@ -123,7 +123,7 @@ Part O V2-1020–V2-1026.
 
 Judgment rules (identity, taste, "does it feel generic") are NOT run by
 either script. They need the agent plus the full rules file:
-`references/detection-rules.md` (922 rules). After both scans, read the
+`references/detection-rules.md` (926 rules). After both scans, read the
 findings against the judgment rules and flag what the scripts could not
 decide. A page with no type voice, no spacing system, and no colour
 logic of its own fails V2 on identity even if every mechanical check
@@ -328,7 +328,8 @@ references first (Part W, V2-1146–V2-1159) was wired in §32; CollectUI
 industry patterns (Part X, V2-1160–V2-1166) were wired in §33;
 CollectUI patterns applied (Part Y, V2-1167–V2-1174) were wired in
 §34; Supplements patterns applied (Part Z, V2-1175–V2-1181) were wired
-in §36; counts are 922, new rules start at V2-1182.
+in §36; UX laws + appeal (Part AA, V2-1182–V2-1185) were wired in
+§37; counts are 926, new rules start at V2-1186.
 
 ## Design workflow — sitemap to final check (Avinash, 2026-11-29)
 
@@ -380,9 +381,9 @@ use bhi ho". And the rule behind the whole round: gaps get FIXED, not
 just named — if a resource is ever missing for a fix, ask Avinash for
 it.
 
-## Detection rules — 922 rules
+## Detection rules — 926 rules
 
-`references/detection-rules.md` holds **922 rules**, each in the form:
+`references/detection-rules.md` holds **926 rules**, each in the form:
 
 `V2-000 — Check. → Fix. [FAIL|WARN|JUDGE] (source)`
 
@@ -449,7 +450,7 @@ node scripts/dpdp-check.mjs <url> [--list] [--area A|B|C|F]
 ```
 
 See [references/detection-rules.md](references/detection-rules.md) for
-the 922 detection rules,
+the 926 detection rules,
 [references/scoring.md](references/scoring.md) for the locked scoring formula,
 and [references/dpdp-checklist.md](references/dpdp-checklist.md) for the
 full DPDP checklist.
