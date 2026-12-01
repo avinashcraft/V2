@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<title>Postel tel ok check</title>
+<meta name="description" content="A page that checks the Postel's-law rule stays silent on a permissive tel pattern.">
+<meta property="og:title" content="Postel tel ok check">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+}
+</style>
+</head>
+<body>
+<h1>Postel tel ok check</h1>
+<p>This page checks one thing, so don't expect more.</p>
+<form>
+<label for="phone">Phone</label>
+<input id="phone" name="phone" type="tel" autocomplete="tel" pattern="\+?[0-9 ()-]{7,15}" required>
+</form>
+</body>
+</html>
