@@ -1,4 +1,4 @@
-# V2 detection rules v1 — 922 rules
+# V2 detection rules v1 — 926 rules
 
 Status: v0.4.0 — published 2026-11-30. Built 2026-11-26 from
 `staging/detection-inventory.md` (all 12 skills) + Avinash's own list of
@@ -3966,3 +3966,12 @@ apply when promoted, and change no build until then (V2-1181).
   and no captions, progress steps with no labels, and the rest) are
   not page-grounded. Add them only from a stated source, never from
   habit.
+
+## Part AA — UX laws + appeal (§37, V2-1182–V2-1185)
+
+Four principles Avinash named 2026-12-01 that V2 did not have: three UX laws (Postel, Jakob, Miller) and the twelfth animation principle (appeal). Written fresh in V2's own words; the laws themselves are public knowledge, no source text is copied. Two of them have mechanical checks in `scripts/check.mjs` — the primary-nav count (V2-1184) and strict tel patterns (V2-1182) — with fixtures and tests; the other two are agent checks, listed in the deep-scan report's agent-checks section and in `references/scoring.md`. These laws are applied, not stored: the generator already emits booking-form inputs with the right types and autocomplete (V2-1182), builds navigation from recorded patterns instead of inventing it (V2-1183), and the checker enforces the nav count (V2-1184); appeal (V2-1185) is judged by the agent on every build, like identity and taste.
+
+- **V2-1182 — Postel's law: a form that rejects input the system could safely accept — a phone number with spaces, a +91 prefix or brackets; an email with capitals or trailing whitespace; a date in a common format. → Be liberal in what you accept, conservative in what you send: accept the common variants, trim whitespace, normalise case, and reject only what is genuinely unusable — with an error that says what was expected. A `tel` input whose `pattern` only allows bare digits is the same violation in code. The generator's booking form already emits `tel`/`email`/`date` inputs with autocomplete. [WARN] (ux-laws 21)**
+- **V2-1183 — Jakob's law: a page that reinvents a familiar pattern — a cart hidden somewhere unusual, a logo that does not link home, an unlabeled icon where every other site uses a word, a checkout flow in a new order. → Users spend most of their time on other sites: use the pattern they already know (logo top-left links home, cart top-right, underlines on links, standard icons with labels). The generator applies this by building navigation and flows from recorded patterns, never inventing them. Novelty is allowed only where it costs no comprehension. [JUDGE] (ux-laws 22)**
+- **V2-1184 — Miller's law: an ungrouped set of more than seven items — a nav with nine links, a filter list with twelve options, a form section with no grouping. → Working memory holds about seven items, give or take two: keep any ungrouped set to seven or fewer, and chunk longer lists into named groups. The script checks the primary nav; every other set is agent-checked. [WARN] (ux-laws 23)**
+- **V2-1185 — Appeal: a page that is correct on every mechanical rule but still looks assembled from defaults — no character, no pleasing proportion, nothing that makes someone want to keep looking. → Appeal is the twelfth animation principle and the sum of the rest: clear hierarchy, pleasing proportions, consistent character in type, colour and motion. A page that reads as generic fails appeal even if nothing else fails (see NO-GENERIC). [JUDGE] (ux-laws 24)**
