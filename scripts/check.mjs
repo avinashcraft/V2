@@ -5,11 +5,11 @@
  * general rules a script can verify) against local files or a URL.
  * Judgment rules (identity, taste, "does it feel generic") are NOT run
  * here — they need the agent and the full rules file:
- * references/detection-rules.md (907 rules, v1).
- * Scoring formula v1 (a PROPOSAL, pending Avinash's review — see
+ * references/detection-rules.md (922 rules, v1).
+ * Scoring formula v1 (LOCKED 2026-12-01 by Avinash — see
  * staging/references/scoring.md): start at 100; FAIL -5 each,
  * WARN -2 each; a V2-300 FAIL costs 15; a Part A identity FAIL costs
- * 10 and any Part A FAIL caps the score at 49; a Hallmark Floor FAIL
+ * 10 and any Part A FAIL fails the page outright (score 0); a Hallmark Floor FAIL
  * (V2-010, V2-027, V2-044, V2-047, V2-111, V2-142, V2-200, V2-201,
  * V2-1138, V2-1139) caps the score at 89 — no "ship it" while a Floor
  * item fails (GAP-7, §31); floor 0.
@@ -36,6 +36,7 @@ import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 import { parseCss, parseDeclarations, valueWithoutStrings } from './css-parse.mjs';
 import { loadBaseline, saveBaseline, filterNew, resolveBaselinePath } from './baseline.mjs';
+import { mergeSupplements } from './industry-patterns.mjs';
 
 const args = process.argv.slice(2);
 let target = null;
@@ -207,7 +208,7 @@ const CHECKS = [
   ['V2-187', 'Image with no explicit width and height', 'url'],
   ['V2-LINK', 'Broken/unreachable links', 'url'],
   ['V2-1123', 'Dashboard numbers fetched, not baked', 'all'],
-  ['V2-1124', 'Missed/late/no-show in red or amber', 'all'],
+  ['V2-1124', 'Missed/late/no-show in grey, not red/amber', 'all'],
   ['V2-1125', 'Workflow-health numbers with no source', 'all'],
   ['V2-1126', 'Pipeline/revenue from an unpinned formula', 'all'],
   ['V2-1127', 'Dashboard nav item landing nowhere', 'all'],
@@ -232,9 +233,12 @@ const CHECKS = [
   ['V2-1158', 'Named reference tokens not applied', 'all'],
   ['V2-1159', 'Unknown or unnamed reference', 'all'],
   ['V2-1162', 'Unknown or unnamed industry pattern', 'all'],
+  ['V2-1170', 'Patterns line and page markers disagree', 'all'],
+  ['V2-1171', 'Pattern from another industry rendered', 'all'],
+  ['V2-1172', 'Copied example data in an applied variant', 'all'],
 ];
 
-/* ---------- scoring formula v1 (proposal, pending Avinash's review) ---------- */
+/* ---------- scoring formula v1 (locked 2026-12-01 — Avinash's answers) ---------- */
 const PART_A = new Set(['V2-001', 'V2-002', 'V2-003', 'V2-004', 'V2-005', 'V2-006', 'V2-007']);
 /* Hallmark Floor items with a V2 FAIL rule (GAP-7, §31): the Floor is
  * not waivable, so a page failing any of these cannot be "ship it" —
@@ -253,7 +257,7 @@ function computeScore() {
     else if (f.sev === 'WARN') score -= 2;
     if (f.sev === 'FAIL' && FLOOR_FAILS.has(f.rule)) floorFail = true;
   }
-  if (partAFail && score > 49) score = 49;
+  if (partAFail) score = 0;
   if (floorFail && score > 89) score = 89;
   if (score < 0) score = 0;
   return { score, grade: gradeFor(score) };
@@ -552,12 +556,13 @@ function checkText(text, where) {
       add('FAIL', 'V2-1123', `${where}:${lineOf(scriptless, m.index)}`, 'Dashboard number shown as a "—" placeholder until JavaScript runs — render the number into the HTML itself, or show a real error state.');
     }
   }
-  // V2-1124 — a missed, late or no-show state in red or amber. Reads
-  // parsed CSS: a rule whose selector names a missed/late/no-show
-  // status and whose colour/background is red or amber — a named
-  // colour, a hex, or an rgba() value, resolved through one level of
-  // var(--token) against the file's own :root block (dashboards keep
-  // their colours in tokens). Grey and the one green never fire.
+  // V2-1124 — a missed, late or no-show state in grey (no red/amber
+  // signal). Reads parsed CSS: a rule whose selector names a
+  // missed/late/no-show status and whose colour/background is a grey
+  // or muted tone — a named grey, a greyscale or near-greyscale hex,
+  // or an rgba() value, resolved through one level of var(--token)
+  // against the file's own :root block (dashboards keep their colours
+  // in tokens). Red, amber and the one green never fire.
   if (isDashboard) {
     const rootVars = new Map();
     for (const rule of cssRules) {
@@ -572,24 +577,21 @@ function checkText(text, where) {
       if (m && rootVars.has(m[1])) out = out.replace(m[0], rootVars.get(m[1]));
       return out;
     };
-    const isRedAmber = (v) => {
+    const isGrey = (v) => {
       const s = resolveColor(v).toLowerCase();
-      if (/\b(red|orangered|darkred|crimson|tomato|orange|amber|darkorange)\b/.test(s)) return true;
+      if (/grey|gray|silver|gainsboro/.test(s)) return true;
+      const greyish = (r, g, b) => {
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        return mx - mn <= 32 && mx >= 60 && mx <= 240; // muted mid-tone, not black/white
+      };
       const hex = s.match(/#([0-9a-f]{6}|[0-9a-f]{3})\b/);
       if (hex) {
         let h = hex[1];
         if (h.length === 3) h = h.split('').map((c) => c + c).join('');
-        const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
-        if (r >= 150 && g <= 120 && b <= 120) return true; // red
-        if (r >= 170 && g >= 90 && g <= 190 && b <= 110) return true; // amber
-        return false;
+        return greyish(parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16));
       }
       const rgba = s.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
-      if (rgba) {
-        const r = +rgba[1], g = +rgba[2], b = +rgba[3];
-        if (r >= 150 && g <= 120 && b <= 120) return true;
-        if (r >= 170 && g >= 90 && g <= 190 && b <= 110) return true;
-      }
+      if (rgba) return greyish(+rgba[1], +rgba[2], +rgba[3]);
       return false;
     };
     const STATUS_SEL = /\b(missed|no[-_]?show|late)\b/i;
@@ -597,8 +599,8 @@ function checkText(text, where) {
       if (!STATUS_SEL.test(rule.selector || '')) continue;
       for (const d of rule.declarations) {
         if (!/(^|-)color$/.test(d.prop) && !/(^|-)background(-color)?$/.test(d.prop)) continue;
-        if (isRedAmber(d.value))
-          cssAdd('FAIL', 'V2-1124', d.line, 'Missed, late or no-show state in red or amber — grey; one green does every signal. A missed visit is an absence, not an alarm.');
+        if (isGrey(d.value))
+          cssAdd('FAIL', 'V2-1124', d.line, 'Missed, late or no-show state in grey — red or amber; a missed visit is an absence that needs action now, and grey hides it.');
       }
     }
   }
@@ -1107,6 +1109,10 @@ function checkText(text, where) {
       let index = null;
       try {
         index = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'staging', 'references', 'industry-patterns.json'), 'utf8'));
+        // §36 (V2-1180): the checker reads the same merged index
+        // the generator uses — main file overlaid with the
+        // supplements file, so supp- ids are known ids too.
+        index = mergeSupplements(index);
       } catch { /* Index unreadable — skip; the generator owns it. */ }
       if (index) {
         const industries = index.industries || [];
@@ -1122,11 +1128,136 @@ function checkText(text, where) {
             }
           }
           for (const u of index.unassigned || []) if (u.id) known.add(u.id);
-          const named = [...text.matchAll(/collectui-[a-z0-9-]+/g)].map((m) => m[0]);
+          const named = [...text.matchAll(/(?:collectui|supp)-[a-z0-9-]+/g)].map((m) => m[0]);
           for (const id of [...new Set(named)]) {
             if (!known.has(id)) {
               add('FAIL', 'V2-1162', where, `Output names pattern "${id}", but the pattern index does not know it — use a recorded pattern id or record the pattern first.`);
             }
+          }
+        }
+      }
+    }
+  }
+  // V2-1170 / V2-1171 / V2-1172 — applied patterns must be true (§34).
+  // The Patterns line claims which patterns are applied ("<id> →
+  // <variant>"); the page proves it with data-pattern markers on the
+  // part's own element (body for landing, the hero section, header,
+  // footer, CTA section), and an applied variant carries no copied
+  // example data from the recorded design. A build that claims an
+  // application it did not render, renders a pattern from another
+  // industry, or ships the recorded example prices/stats/copy fails
+  // — the generator owns these, but the check catches a hand-edited
+  // or stale page. When the index cannot be read, V2-1171 skips
+  // quietly (the generator owns it); V2-1170 and V2-1172 need no index.
+  {
+    const patMatch = text.match(/Patterns:\s*([a-z0-9-]+)\s*[—-]/);
+    if (patMatch && !/no industry entry matches/.test(text)) {
+      const indId = patMatch[1];
+      // The applied set: "<part> <id> → <variant>" segments.
+      const claimed = new Map();
+      for (const m of text.matchAll(/\b(landing|hero|navigation|footer|cta)\s+((?:collectui|supp)-[a-z0-9-]+)\s*→\s*([a-z-]+)/g)) {
+        claimed.set(m[1], { id: m[2], variant: m[3] });
+      }
+      // The rendered markers, per element. Each part's element carries
+      // data-pattern="<id>"; the variant rides on the part's own
+      // attribute (data-landing / data-hero / data-nav / data-footer /
+      // data-cta) on the same tag.
+      const rendered = new Map();
+      const tagAttr = (tag, attr) => { const m = tag.match(new RegExp(`${attr}\\s*=\\s*"([^"]+)"`)); return m ? m[1] : null; };
+      const scanTag = (re, part, variantAttr) => {
+        const m = text.match(re);
+        if (!m) return;
+        const id = tagAttr(m[0], 'data-pattern');
+        const variant = tagAttr(m[0], variantAttr);
+        if (id && variant) rendered.set(part, { id, variant });
+      };
+      scanTag(/<body\b[^>]*>/i, 'landing', 'data-landing');
+      scanTag(/<section\b[^>]*\bclass\s*=\s*"[^"]*\bhero\b[^"]*"[^>]*>/i, 'hero', 'data-hero');
+      scanTag(/<header\b[^>]*>/i, 'navigation', 'data-nav');
+      // The page footer is the LAST <footer> in the document — a
+      // testimonial <blockquote> carries a <footer> citation first,
+      // and that is not the page footer.
+      const footerTags = [...text.matchAll(/<footer\b[^>]*>/gi)].map((m) => m[0]);
+      const footerTag = footerTags.find((t) => tagAttr(t, 'data-pattern')) || footerTags[footerTags.length - 1] || null;
+      if (footerTag) {
+        const id = tagAttr(footerTag, 'data-pattern');
+        const variant = tagAttr(footerTag, 'data-footer');
+        if (id && variant) rendered.set('footer', { id, variant });
+      }
+      scanTag(/<section\b[^>]*\bclass\s*=\s*"[^"]*\bcta\b[^"]*"[^>]*>/i, 'cta', 'data-cta');
+      // V2-1170 — the line's applied set and the page's markers agree.
+      for (const [part, c] of claimed) {
+        const r = rendered.get(part);
+        if (!r) {
+          add('FAIL', 'V2-1170', where, `Patterns line claims ${part} applies "${c.id}" as "${c.variant}", but the page carries no ${part} marker — render the pattern or stop claiming it.`);
+        } else if (r.id !== c.id || r.variant !== c.variant) {
+          add('FAIL', 'V2-1170', where, `Patterns line claims ${part} applies "${c.id}" as "${c.variant}", but the page marks ${part} as "${r.id}" / "${r.variant}" — the line and the page disagree.`);
+        }
+      }
+      for (const [part, r] of rendered) {
+        if (!claimed.has(part)) {
+          add('FAIL', 'V2-1170', where, `Page marks ${part} as pattern "${r.id}" ("${r.variant}"), but the Patterns line does not claim it — name what the page renders.`);
+        }
+      }
+      // V2-1171 — every rendered pattern belongs to the named industry.
+      let index = null;
+      try {
+        index = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'staging', 'references', 'industry-patterns.json'), 'utf8'));
+        // §36 (V2-1180): the merged index, as above — a rendered
+        // supp- pattern belongs to its industry the same way.
+        index = mergeSupplements(index);
+      } catch { /* Index unreadable — skip; the generator owns it. */ }
+      const industry = index ? (index.industries || []).find((i) => i.id === indId) : null;
+      if (industry) {
+        const own = new Set();
+        for (const part of ['landing', 'hero', 'navigation', 'footer', 'cta']) {
+          const p = industry.patterns && industry.patterns[part];
+          if (p && p.id) own.add(p.id);
+        }
+        for (const [part, r] of rendered) {
+          if (!own.has(r.id)) {
+            add('FAIL', 'V2-1171', where, `Page renders ${part} pattern "${r.id}", but industry "${indId}" does not record it — a part never borrows another industry's pattern silently.`);
+          }
+        }
+      }
+      // V2-1172 — no copied example data from the recorded designs.
+      // Checked inside the variant's own section only, so a real
+      // price elsewhere on the page (a $24 product) never trips it.
+      const sectionText = (cls) => {
+        const m = scriptless.match(new RegExp(`<section\\b[^>]*\\bclass\\s*=\\s*"[^"]*\\b${cls}\\b[^"]*"[^>]*>([\\s\\S]*?)<\\/section>`, 'i'));
+        return m ? m[1].replace(/<[^>]+>/g, ' ') : '';
+      };
+      const EXAMPLE_DATA = {
+        'pricing-offer': { scope: 'cta', values: ['$24', '$39', '$149'] },
+        'progress-card': { scope: 'cta', values: ['17% Completed'] },
+        'terminal-hero': { scope: 'cta', values: ['$200 free credit'] },
+        'approval-modal': { scope: 'cta', values: ['300 USDC', '$12,260.10', '+4.90%'] },
+        modal: { scope: 'cta', values: ['Your session is live!'] },
+        'banner-cards': { scope: 'cta', values: ['Build the Perfect Card', 'THE FUTURE OF CARD ISSUING, TODAY'] },
+        'app-banner': { scope: 'cta', values: ['Dont Just Listen'] },
+        'duo-cards': { scope: 'cta', values: ['Meditation without the mysticism'] },
+        'full-bleed-frame': { scope: 'landing-panel', values: ['Meet Stacker'] },
+        /* §36 (V2-1172): the new variants' recorded example data.
+         * Footer variants carry no blocklist entry — the checker
+         * scopes by <section>, and a footer is not one (§34 left
+         * them unguarded the same way; their templates use
+         * placeholders only). */
+        'product-hero': { scope: 'landing-panel', values: ['MORE PROTEIN ICED MATCHA', 'Born to Create', 'Pre-orders are launching soon'] },
+        'framed-photo-hero': { scope: 'landing-panel', values: ['FIND YOUR PROGRAM', 'MUSCLE BUILDING PROGRAM'] },
+        'phone-hero': { scope: 'landing-panel', values: ['Cut your screen time. In one scan.', 'Your journeys, beautifully told'] },
+        'image-card': { scope: 'cta', values: ["Live the Paris you've only seen on screen."] },
+        'newsletter-signup': { scope: 'cta', values: ["VICTORIA'S PLOTTING SHED", 'Fall in love laughing.'] },
+        'photo-phones': { scope: 'hero', values: ['Share your moments', 'Plan your trips', 'Find destinations'] },
+        wireframe: { scope: 'hero', values: ["Professors shape the future. We're building alongside them."] },
+        photo: { scope: 'hero', values: ['We craft films that stay with people.'] },
+      };
+      for (const [part, r] of rendered) {
+        const banned = EXAMPLE_DATA[r.variant];
+        if (!banned) continue;
+        const scopeText = sectionText(banned.scope);
+        for (const s of banned.values) {
+          if (scopeText.includes(s)) {
+            add('FAIL', 'V2-1172', where, `Applied ${part} variant "${r.variant}" copies the recorded design's example data ("${s}") — structure only; use the page's own copy.`);
           }
         }
       }
@@ -1605,5 +1736,5 @@ if (reportPath) {
     console.error(`Could not write report ${reportPath}: ${e.message}`);
   }
 }
-console.log('This script does not run the agent checks: identity (Part A), taste, live-link hover, mobile 375px, or the style-specific checks (Part M) unless a style is named. Scoring formula v1 is a proposal waiting on Avinash\'s review — see staging/references/scoring.md.');
+console.log('This script does not run the agent checks: identity (Part A), taste, live-link hover, mobile 375px, or the style-specific checks (Part M) unless a style is named. Scoring formula v1 is locked (Avinash, 2026-12-01) — see staging/references/scoring.md.');
 process.exit(fails ? 1 : 0);

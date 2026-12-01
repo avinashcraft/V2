@@ -297,7 +297,7 @@ describe('dashboard truth + motion tokens (V2-1123–V2-1137)', () => {
     assert.match(r.stdout, /Summary: 2 FAIL, 0 WARN/, `expected "Summary: 2 FAIL, 0 WARN":\n${r.stdout}`);
   });
 
-  it('V2-1124 fires once on a red no-show state and passes on grey', () => {
+  it('V2-1124 fires once on a grey missed state and passes on red', () => {
     const r = runChecker([dashboard(1124)]);
     assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
     assert.equal((r.stdout.match(/FAIL V2-1124/g) || []).length, 1, `expected exactly 1 FAIL V2-1124:\n${r.stdout}`);
@@ -520,6 +520,119 @@ describe('industry patterns (V2-1162)', () => {
   it('V2-1162 passes on the real crypto pattern ids', () => {
     const r = runChecker([join(fixtures, 'pat-1162-crypto.html')]);
     assert.doesNotMatch(r.stdout, /FAIL V2-1162/);
+  });
+
+  it('V2-1162 fires on a supplements pattern id the index does not know (§36)', () => {
+    const r = runChecker([join(fixtures, 'pat-1162-supp-unknown.html')]);
+    assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/FAIL V2-1162/g) || []).length, 1, `expected exactly 1 FAIL V2-1162:\n${r.stdout}`);
+    assert.match(r.stdout, /Output names pattern "supp-land-p99-99", but the pattern index does not know it/);
+  });
+
+  it('V2-1162 passes on a real supplements pattern id (§36)', () => {
+    const r = runChecker([join(fixtures, 'pat-1172-supp-scope.html')]);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1162/);
+  });
+});
+
+describe('applied patterns must be true (V2-1170–V2-1172, §34)', () => {
+  // Same fixture caveat as the V2-1162 block: the <style> block has
+  // no overflow-x: clip, so V2-1139 fires alongside — assert the
+  // count of the target rule only, not the summary.
+  it('V2-1170 fires when the line claims an application the page never renders', () => {
+    const r = runChecker([join(fixtures, 'pat-1170-claim-no-marker.html')]);
+    assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/FAIL V2-1170/g) || []).length, 1, `expected exactly 1 FAIL V2-1170:\n${r.stdout}`);
+    assert.match(r.stdout, /claims cta applies "collectui-cta-saas-01" as "pricing-offer", but the page carries no cta marker/);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1171/);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1172/);
+  });
+
+  it('V2-1170 fires when the page marks a pattern the line never claims', () => {
+    const r = runChecker([join(fixtures, 'pat-1170-marker-no-claim.html')]);
+    assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/FAIL V2-1170/g) || []).length, 1, `expected exactly 1 FAIL V2-1170:\n${r.stdout}`);
+    assert.match(r.stdout, /Page marks footer as pattern "collectui-footer-saas-01"/);
+  });
+
+  it('V2-1170 fires when the line and the marker disagree on the variant', () => {
+    const r = runChecker([join(fixtures, 'pat-1170-mismatch.html')]);
+    assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/FAIL V2-1170/g) || []).length, 1, `expected exactly 1 FAIL V2-1170:\n${r.stdout}`);
+    assert.match(r.stdout, /marks footer as "collectui-footer-saas-01" \/ "giant-striped-wordmark"/);
+  });
+
+  it('V2-1170 does not trip on a testimonial blockquote <footer> before the page footer', () => {
+    const r = runChecker([join(fixtures, 'pat-1170-blockquote-footer.html')]);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1170/);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1171/);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1172/);
+  });
+
+  it('V2-1171 fires when a rendered pattern belongs to another industry', () => {
+    const r = runChecker([join(fixtures, 'pat-1171-foreign.html')]);
+    assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/FAIL V2-1171/g) || []).length, 1, `expected exactly 1 FAIL V2-1171:\n${r.stdout}`);
+    assert.match(r.stdout, /renders footer pattern "collectui-footer-finance-01", but industry "saas" does not record it/);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1170/);
+  });
+
+  it('V2-1172 fires on the recorded design\u2019s example price inside the applied variant', () => {
+    const r = runChecker([join(fixtures, 'pat-1172-example-data.html')]);
+    assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/FAIL V2-1172/g) || []).length, 1, `expected exactly 1 FAIL V2-1172:\n${r.stdout}`);
+    assert.match(r.stdout, /copies the recorded design's example data \("\$24"\)/);
+  });
+
+  it('V2-1170–V2-1172 pass on a true claim, and a real $24 price outside the variant never trips V2-1172', () => {
+    const r = runChecker([join(fixtures, 'pat-1172-scope.html')]);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1170/);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1171/);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1172/);
+  });
+
+  it('V2-1170 fires when the line claims a supplements application the page never renders (§36)', () => {
+    const r = runChecker([join(fixtures, 'pat-1170-supp-claim-no-marker.html')]);
+    assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/FAIL V2-1170/g) || []).length, 1, `expected exactly 1 FAIL V2-1170:\n${r.stdout}`);
+    assert.match(r.stdout, /supp-land-p12-05/);
+  });
+
+  it('V2-1170 fires when the page marks a supplements pattern the line never claims (§36)', () => {
+    const r = runChecker([join(fixtures, 'pat-1170-supp-marker-no-claim.html')]);
+    assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/FAIL V2-1170/g) || []).length, 1, `expected exactly 1 FAIL V2-1170:\n${r.stdout}`);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1171/);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1172/);
+  });
+
+  it('V2-1171 fires when a rendered supplements pattern belongs to another industry (§36)', () => {
+    const r = runChecker([join(fixtures, 'pat-1171-supp-foreign.html')]);
+    assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/FAIL V2-1171/g) || []).length, 1, `expected exactly 1 FAIL V2-1171:\n${r.stdout}`);
+    assert.match(r.stdout, /renders landing pattern "supp-land-p12-05", but industry "travel" does not record it/);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1170/);
+  });
+
+  it('V2-1172 fires on a product-hero section copying the recorded headline (§36)', () => {
+    const r = runChecker([join(fixtures, 'pat-1172-product-hero.html')]);
+    assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/FAIL V2-1172/g) || []).length, 1, `expected exactly 1 FAIL V2-1172:\n${r.stdout}`);
+    assert.match(r.stdout, /copies the recorded design's example data \("MORE PROTEIN ICED MATCHA"\)/);
+  });
+
+  it('V2-1172 fires on an image-card CTA copying the recorded tagline (§36)', () => {
+    const r = runChecker([join(fixtures, 'pat-1172-image-card.html')]);
+    assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/FAIL V2-1172/g) || []).length, 1, `expected exactly 1 FAIL V2-1172:\n${r.stdout}`);
+    assert.match(r.stdout, /copies the recorded design's example data \("Live the Paris you've only seen on screen\."\)/);
+  });
+
+  it('V2-1170–V2-1172 pass on a true supplements claim with the page\'s own copy (§36)', () => {
+    const r = runChecker([join(fixtures, 'pat-1172-supp-scope.html')]);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1170/);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1171/);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1172/);
   });
 });
 

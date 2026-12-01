@@ -434,6 +434,17 @@ function landingHead(entry, opts, outFile, palette, paletteLine, extraCss, ogOve
   const paletteComment = paletteLine
     ? `${paletteLine} — exact as printed (V2-1064); combos carry no OKLCH and no fonts.`
     : `Palette 60-30-10: ${p.dominant.name} ${p.dominant.hex} / ${p.secondary.name} ${p.secondary.hex} / ${p.accent.name} ${accent}. OKLCH: ${oklchNote || 'n/a'}.`;
+  /* §34, V2-1167: the landing variant is page-level, so its marker
+     rides on <body> (data-landing + data-pattern); a sidebar nav
+     also needs the body offset class. Stores never carry either —
+     entry.landing is unset and the store chrome ignores entry.nav.
+     §36: the collapsible sidebar shares the sidebar offset (it
+     collapses to icons, and the body offset follows via JS); the
+     dual sidebar needs the wider offset; the TOC aside needs its
+     own offset. */
+  const landingApplied = opts.patterns && opts.patterns.applied ? opts.patterns.applied.find((a) => a.part === 'landing') : null;
+  const bodyClass = entry.nav === 'sidebar' || entry.nav === 'collapsible-sidebar' ? 'has-sidebar' : entry.nav === 'dual-sidebar' ? 'has-dual-sidebar' : entry.nav === 'toc' ? 'has-toc' : '';
+  const bodyAttrs = `${bodyClass ? ` class="${bodyClass}"` : ''}${landingApplied ? ` data-landing="${landingApplied.variant}" data-pattern="${landingApplied.id}"` : ''}`;
   return {
     html: `<!DOCTYPE html>
 <html lang="en"${motion && !motion.lenis ? ' class="no-lenis"' : ''}>
@@ -459,6 +470,7 @@ ${gf ? `<link href="${gf}" rel="stylesheet">` : ''}
   --color-accent: ${accent};
   --color-on-accent: ${btn.color};
   --color-accent-ink: ${btn.color};
+  --color-danger: #dc2626; /* semantic no-show red (V2-1124) — same value as the rule fixture's --status-bad, not a theme colour */
   ${accent2 ? `--color-accent-2: ${accent2};` : ''}
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -558,7 +570,7 @@ header .btn-nav { padding: 12px 20px; }
 }
 ${extraCss}</style>
 </head>
-<body>
+<body${bodyAttrs}>
 `,
     fontsNote,
     buttonRatio: btn.ratio,
@@ -577,8 +589,9 @@ ${extraCss}</style>
    every lib is guarded by a window check — a failed download leaves
    the content visible, never hidden. The store page appends its own
    interactions in a second script block. */
-function landingScript(motion) {
+function landingScript(motion, patternJs) {
   motion = motion || { lenis: false, extra: null };
+  patternJs = patternJs || '';
   const lenisTag = motion.lenis ? `<script src="assets/lenis.min.js"></script>\n` : '';
   const gsapTags = motion.extra && motion.extra.kind === 'gsap'
     ? `<script src="assets/gsap.min.js"></script>\n<script src="assets/ScrollTrigger.min.js"></script>\n` : '';
@@ -668,9 +681,788 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if (!(window.gsap && window.ScrollTrigger)) {
         (function raf(time) { lenis.raf(time); requestAnimationFrame(raf); })(0);
       }
-    }${gsapInit}${motionInit}
+    }${gsapInit}${motionInit}${patternJs ? `\n${patternJs}` : ''}
   })();
 </script>`;
+}
+
+/* ---------- CollectUI pattern variants (§34, V2-1167–V2-1174) ----------
+ * The recorded designs are applied, not just named. Every variant is
+ * built from the recorded design's own layout/distinct fields; the
+ * structure comes from the design, the tokens (colours, fonts) come
+ * from the page's own palette (V2-1174) — never the source design's
+ * colours, prices, stats or example copy (V2-1173). A part with no
+ * recorded pattern keeps the vibe defaults and is named as a gap;
+ * a pattern with no variant yet is a named type gap (V2-1174).
+ * Each applied part's element carries data-pattern="<id>" so the
+ * check can prove the Patterns line tells the truth (V2-1170–V2-1172). */
+function appliedByPart(opts) {
+  const applied = (opts.patterns && opts.patterns.applied) || [];
+  return Object.fromEntries(applied.map((a) => [a.part, a]));
+}
+
+function patternMarker(applied, part) {
+  return applied[part] ? ` data-pattern="${applied[part].id}"` : '';
+}
+
+function hexA(hex, alpha) {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex || '');
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
+/* The three standard nav links (with the gate's icons), shared by
+ * the standard nav and the command-palette variant. */
+const NAV_LINKS = [
+  { href: '#features', label: 'What you get', icon: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>', imgKey: 'features' },
+  { href: '#proof', label: 'Results', icon: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20v-6M11 20V6M17 20v-9M3 20h18"/></svg>', imgKey: 'proof' },
+  { href: '#book', label: 'Book', icon: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>', imgKey: 'cta' },
+];
+
+function navInnerHtml(applied, assets) {
+  if (applied.navigation && applied.navigation.variant === 'media-dropdown') {
+    return NAV_LINKS.map((l) => {
+      const img = assets && assets.sections ? assets.sections[l.imgKey] : null;
+      return `<span class="nav-item"><a href="${l.href}">${l.icon}${l.label}</a><span class="nav-drop">${img ? `<figure><img src="${img.src}" alt="${escapeHtml(img.alt)}"${dimsAttrs(img)} loading="lazy"></figure>` : `<span class="drop-panel">${l.label}</span>`}<p>[One line about this section.]</p></span></span>`;
+    }).join('\n    ');
+  }
+  if (applied.navigation && applied.navigation.variant === 'mega-menu') {
+    // §36: the first link carries the icon-led dropdown panel (a
+    // 2×2 grid of feature links, each with the gate's icon); the
+    // other two links stay plain. The dropdown opens on hover and
+    // on keyboard focus, like the media dropdown.
+    const item = (n) => `<a href="#features">${NAV_LINKS[0].icon}<span><strong>[Feature ${n}]</strong><small>[One line about this feature.]</small></span></a>`;
+    return NAV_LINKS.map((l, i) => {
+      if (i === 0) return `<span class="nav-item"><a href="${l.href}">${l.icon}${l.label}</a><span class="nav-drop"><span class="mega-grid">${item('one')}${item('two')}${item('three')}${item('four')}</span></span></span>`;
+      return `<a href="${l.href}">${l.icon}${l.label}</a>`;
+    }).join('\n    ');
+  }
+  if (applied.navigation && applied.navigation.variant === 'collapsible-sidebar') {
+    return NAV_LINKS.map((l) => `<a href="${l.href}">${l.icon}<span class="nav-label">${l.label}</span></a>`).join('\n    ');
+  }
+  let inner = NAV_LINKS.map((l) => `<a href="${l.href}">${l.icon}${l.label}</a>`).join('\n    ');
+  if (applied.navigation && applied.navigation.variant === 'command-palette') {
+    inner += '\n    <button type="button" class="palette-trigger" data-palette-open>Search <kbd>⌘K</kbd></button>';
+  }
+  return inner;
+}
+
+function paletteHtml(applied) {
+  if (!applied.navigation || applied.navigation.variant !== 'command-palette') return '';
+  return `
+<div class="palette" data-palette hidden>
+  <div class="palette-box" role="dialog" aria-label="Search">
+    <input type="search" placeholder="Search this page..." aria-label="Search this page">
+    <ul>
+      <li><a href="#features">What you get</a></li>
+      <li><a href="#proof">Results</a></li>
+      <li><a href="#book">Book</a></li>
+    </ul>
+  </div>
+</div>`;
+}
+
+function patternCss(applied, palette) {
+  const blocks = [];
+  blocks.push('.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }');
+  /* Landing variants (V2-1167). */
+  if (applied.landing && (applied.landing.variant === 'full-bleed-frame' || applied.landing.variant === 'panel-hero')) {
+    const v = applied.landing.variant;
+    blocks.push(`body[data-landing="${v}"] .hero { background: var(--color-accent); color: var(--color-on-accent); border-radius: 16px; margin: 24px auto; padding: 64px 32px; max-width: 1120px; }`);
+    blocks.push(`body[data-landing="${v}"] .hero .btn { background: var(--color-secondary); color: var(--color-dominant); }`);
+    blocks.push('.landing-mockup { text-align: left; }');
+    blocks.push('.mockup { background: var(--color-dominant); color: var(--color-secondary); border: 1px solid var(--color-secondary); border-radius: 12px; padding: 24px; }');
+    blocks.push('.mockup-tilt { transform: perspective(1200px) rotateX(6deg) rotateY(-4deg); }');
+    blocks.push('.mockup-label { margin: 0 0 16px; font-size: 0.95rem; opacity: 0.85; }');
+    blocks.push('.mockup-bars { display: flex; gap: 8px; }');
+    blocks.push('.mockup-bars span { flex: 1; height: 12px; border-radius: 8px; background: var(--color-secondary); }');
+    blocks.push('.logo-strip { text-align: center; }');
+    blocks.push('.logo-strip .logos { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; }');
+    blocks.push('.logo-strip .logos span { opacity: 0.6; font-weight: 700; }');
+    blocks.push('.landing-panel { background: var(--color-accent); color: var(--color-on-accent); border-radius: 16px; text-align: center; }');
+    blocks.push('.landing-panel h2 { font-family: var(--font-display); font-size: 2.2rem; margin: 0 0 12px; text-wrap: balance; }');
+  }
+  if (applied.landing && applied.landing.variant === 'ribbon-dashboard') {
+    blocks.push('body[data-landing="ribbon-dashboard"] .hero { background: var(--color-secondary); color: var(--color-dominant); }');
+    blocks.push('.landing-ribbon { padding-top: 0; }');
+    blocks.push('.landing-ribbon svg { display: block; width: 100%; height: 120px; }');
+    blocks.push('.dash-mockup { margin-top: -48px; background: var(--color-secondary); color: var(--color-dominant); border: 1px solid var(--color-dominant); border-radius: 12px; padding: 24px; position: relative; }');
+    blocks.push('.dash-mockup .mockup-label { color: var(--color-dominant); }');
+    blocks.push('.dash-bars { display: flex; gap: 8px; align-items: flex-end; margin-top: 16px; }');
+    blocks.push('.dash-bars span { flex: 1; background: var(--color-accent); border-radius: 4px 4px 0 0; }');
+  }
+  if (applied.landing && applied.landing.variant === 'illustration-border') {
+    blocks.push('body[data-landing="illustration-border"] .hero { border: 3px solid var(--color-secondary); outline: 1px solid var(--color-secondary); outline-offset: 8px; border-radius: 4px; }');
+    blocks.push('.landing-frame { border: 3px solid var(--color-secondary); outline: 1px solid var(--color-secondary); outline-offset: 8px; border-radius: 4px; text-align: center; }');
+    blocks.push('.frame-wordmark { font-family: var(--font-display); font-size: clamp(3rem, 12vw, 8rem); line-height: 1; margin: 0 0 24px; }');
+    blocks.push('.frame-art { border: 1px solid var(--color-secondary); border-radius: 8px; padding: 48px 24px; }');
+    blocks.push('.frame-art img { width: 100%; height: auto; display: block; border-radius: 8px; object-fit: cover; }');
+  }
+  if (applied.landing && applied.landing.variant === 'black-type-hero') {
+    blocks.push('body[data-landing="black-type-hero"] .hero { background: var(--color-secondary); color: var(--color-dominant); }');
+    blocks.push('body[data-landing="black-type-hero"] .hero h1 { font-size: clamp(3.6rem, 11vw, 8rem); }');
+  }
+  if (applied.landing && applied.landing.variant === 'waitlist-photo-hero') {
+    blocks.push('.landing-waitlist { text-align: center; }');
+    blocks.push('.landing-waitlist h2 { font-family: var(--font-display); font-size: 2.2rem; margin: 0 0 12px; text-wrap: balance; }');
+    blocks.push('.pill { display: inline-block; border: 1px solid var(--color-secondary); border-radius: 999px; padding: 8px 16px; }');
+    blocks.push('.waitlist-form { display: flex; gap: 12px; justify-content: center; max-width: 480px; margin: 24px auto; }');
+    blocks.push('.waitlist-form input { flex: 1; padding: 12px; font: inherit; border: 1px solid var(--color-secondary); border-radius: 8px; background: transparent; color: inherit; }');
+    blocks.push('.waitlist-form input::placeholder { color: inherit; opacity: 0.7; }');
+    blocks.push('.social-proof { font-size: 0.95rem; opacity: 0.85; }');
+    blocks.push('.photo-prompt { position: relative; margin: 32px 0; }');
+    blocks.push('.photo-prompt img { width: 100%; height: auto; display: block; border-radius: 12px; object-fit: cover; }');
+    blocks.push('.photo-placeholder { border: 1px solid var(--color-secondary); border-radius: 12px; padding: 96px 24px; text-align: center; }');
+    blocks.push(`.prompt-box { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(560px, calc(100% - 48px)); background: ${hexA(palette.dominant.hex, 0.88)}; border: 1px solid var(--color-secondary); border-radius: 12px; padding: 16px 20px; text-align: left; }`);
+    blocks.push('.prompt-box p { margin: 0; }');
+    blocks.push('.prompt-box .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; }');
+    blocks.push('.prompt-box .chips span { border: 1px solid var(--color-secondary); border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; }');
+    blocks.push('.landing-waitlist .logos { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; }');
+    blocks.push('.landing-waitlist .logos span { opacity: 0.6; font-weight: 700; }');
+  }
+  /* §36 landing variants (V2-1175). The signature section carries
+   * class "landing-panel" as the V2-1172 scope hook (the checker
+   * reads the variant's own section by that class); the variant's
+   * own class carries the styling. Colours and fonts are the page's
+   * own tokens, never the source design's (V2-1174). */
+  if (applied.landing && applied.landing.variant === 'product-grid') {
+    blocks.push('.product-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; text-align: left; margin-top: 32px; }');
+    blocks.push('.product-tile { border: 1px solid var(--color-secondary); border-radius: 12px; overflow: hidden; }');
+    blocks.push('.product-tile .tile-media { aspect-ratio: 4 / 3; background: var(--color-accent); color: var(--color-on-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; }');
+    blocks.push('.product-tile h3 { font-family: var(--font-display); margin: 16px 16px 4px; }');
+    blocks.push('.product-tile .tile-price { margin: 0 16px 16px; }');
+    blocks.push('.product-grid h2 { font-family: var(--font-display); font-size: 2.2rem; margin: 0 0 12px; text-wrap: balance; }');
+  }
+  if (applied.landing && applied.landing.variant === 'product-hero') {
+    blocks.push('body[data-landing="product-hero"] .hero { text-align: center; }');
+    blocks.push('body[data-landing="product-hero"] .hero p.lede { margin-left: auto; margin-right: auto; }');
+    blocks.push('.product-showcase { max-width: 560px; margin: 0 auto; border: 1px solid var(--color-secondary); border-radius: 16px; overflow: hidden; text-align: left; }');
+    blocks.push('.product-showcase img { width: 100%; height: auto; display: block; object-fit: cover; }');
+    blocks.push('.product-showcase .card-body { padding: 24px; }');
+    blocks.push('.product-showcase h2 { font-family: var(--font-display); font-size: 1.8rem; margin: 0 0 8px; }');
+    blocks.push('.product-showcase .showcase-price { font-weight: 700; }');
+    blocks.push('.photo-placeholder { border: 1px solid var(--color-secondary); border-radius: 12px; padding: 96px 24px; text-align: center; }');
+  }
+  if (applied.landing && applied.landing.variant === 'framed-photo-hero') {
+    blocks.push('.framed-photo { border: 3px solid var(--color-accent); outline: 1px solid var(--color-accent); outline-offset: 8px; border-radius: 4px; }');
+    blocks.push('.framed-photo img { width: 100%; height: auto; display: block; border-radius: 4px; object-fit: cover; }');
+    blocks.push('.framed-photo h2 { font-family: var(--font-display); font-size: 2rem; margin: 24px 0 8px; text-align: center; }');
+    blocks.push('.framed-photo p { text-align: center; }');
+    blocks.push('.photo-placeholder { border: 1px solid var(--color-secondary); border-radius: 12px; padding: 96px 24px; text-align: center; }');
+  }
+  if (applied.landing && applied.landing.variant === 'phone-hero') {
+    blocks.push('.phone-hero { text-align: center; }');
+    blocks.push('.phone-hero h2 { font-family: var(--font-display); font-size: 2rem; margin: 0 0 12px; }');
+    blocks.push('.phone-hero .phone { width: 280px; max-width: 100%; margin: 32px auto 0; border: 2px solid var(--color-secondary); border-radius: 32px; padding: 12px; background: var(--color-dominant); }');
+    blocks.push('.phone-hero .phone-screen { min-height: 480px; border: 1px solid var(--color-secondary); border-radius: 24px; padding: 24px 16px; text-align: left; }');
+    blocks.push('.phone-hero .phone-screen p { margin: 0 0 12px; }');
+  }
+  if (applied.landing && applied.landing.variant === 'photo-hero') {
+    blocks.push('.photo-hero-panel img { width: 100%; height: auto; display: block; border-radius: 12px; object-fit: cover; }');
+    blocks.push('.photo-hero-panel h2 { font-family: var(--font-display); font-size: 2rem; margin: 24px 0 8px; text-align: center; }');
+    blocks.push('.photo-hero-panel p { text-align: center; }');
+    blocks.push('.photo-placeholder { border: 1px solid var(--color-secondary); border-radius: 12px; padding: 96px 24px; text-align: center; }');
+  }
+  /* §36 hero variants (V2-1177). The hero section carries
+   * data-hero="<variant>" (the application block sets entry.hero);
+   * the phone frames and the photo placeholder are scoped to the
+   * variant so a landing phone-hero on the same page keeps its own
+   * sizing. The photo hero's overlay is a scrim of the page's own
+   * secondary token fading to transparent, with the dominant token
+   * as the text — the photo is arbitrary, so the overlay text uses
+   * the page's contrast pair, never a literal colour (V2-013,
+   * V2-027). */
+  if (applied.hero && applied.hero.variant === 'photo-phones') {
+    blocks.push('.hero-photo-phones .hero-photo img { width: 100%; height: auto; display: block; border-radius: 12px; object-fit: cover; }');
+    blocks.push('.hero-phones { display: flex; gap: 16px; justify-content: center; margin-top: -64px; position: relative; }');
+    blocks.push('.hero-phones .phone { flex: 0 1 200px; width: 200px; max-width: 100%; margin: 0; border: 2px solid var(--color-secondary); border-radius: 32px; padding: 12px; background: var(--color-dominant); }');
+    blocks.push('.hero-phones .phone-screen { min-height: 320px; border: 1px solid var(--color-secondary); border-radius: 24px; padding: 24px 16px; text-align: left; }');
+    blocks.push('.hero-phones .phone-screen p { margin: 0 0 12px; }');
+    blocks.push('.photo-placeholder { border: 1px solid var(--color-secondary); border-radius: 12px; padding: 96px 24px; text-align: center; }');
+    blocks.push('@media (max-width: 720px) { .hero-phones { margin-top: 24px; flex-direction: column; align-items: center; } }');
+  }
+  if (applied.hero && applied.hero.variant === 'photo-trio') {
+    blocks.push('.hero-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }');
+    blocks.push('.hero-trio img { width: 100%; height: 100%; display: block; border-radius: 12px; object-fit: cover; aspect-ratio: 4 / 3; }');
+    blocks.push('.photo-placeholder { border: 1px solid var(--color-secondary); border-radius: 12px; padding: 96px 24px; text-align: center; }');
+    blocks.push('@media (max-width: 720px) { .hero-trio { grid-template-columns: 1fr; } }');
+  }
+  if (applied.hero && applied.hero.variant === 'wireframe') {
+    blocks.push('.hero-wireframe { position: relative; overflow: hidden; }');
+    blocks.push('.wireframe-bg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.4; }');
+    blocks.push('.hero-wireframe h1, .hero-wireframe p { position: relative; }');
+  }
+  if (applied.hero && applied.hero.variant === 'photo') {
+    blocks.push('.hero-photo { position: relative; padding: 0; overflow: hidden; }');
+    blocks.push('.hero-photo .hero-photo-full { margin: 0; }');
+    blocks.push('.hero-photo .hero-photo-full img { width: 100%; height: auto; display: block; object-fit: cover; }');
+    blocks.push(`.hero-photo .hero-overlay { position: absolute; inset: auto 0 0 0; padding: 96px 48px 48px; background: linear-gradient(to top, ${hexA(palette.secondary.hex, 0.78)}, transparent); color: var(--color-dominant); }`);
+    blocks.push('.photo-placeholder { border: 1px solid var(--color-secondary); border-radius: 12px; padding: 96px 24px; text-align: center; }');
+    blocks.push('@media (max-width: 720px) { .hero-photo .hero-overlay { padding: 64px 24px 24px; } }');
+  }
+  /* Nav variants (V2-1163, V2-1170). */
+  if (applied.navigation && applied.navigation.variant === 'sidebar') {
+    blocks.push('header[data-nav="sidebar"] { position: fixed; left: 0; top: 0; bottom: 0; width: 240px; max-width: none; margin: 0; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 24px 20px; border-right: 1px solid var(--color-secondary); background: var(--color-dominant); z-index: 10; }');
+    blocks.push('header[data-nav="sidebar"] nav { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }');
+    blocks.push('header[data-nav="sidebar"] nav a { margin: 12px 0 0; }');
+    blocks.push('body.has-sidebar { padding-left: 240px; }');
+    blocks.push('@media (max-width: 720px) { header[data-nav="sidebar"] { position: static; width: auto; max-width: 1120px; margin: 0 auto; flex-direction: row; align-items: center; padding: 24px; border-right: 0; } body.has-sidebar { padding-left: 0; } }');
+  }
+  if (applied.navigation && applied.navigation.variant === 'floating-pill') {
+    blocks.push('header[data-nav="floating-pill"] { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 8px 8px 8px 20px; border-radius: 999px; background: var(--color-secondary); color: var(--color-dominant); gap: 12px; z-index: 10; }');
+    blocks.push('header[data-nav="floating-pill"] nav a { color: var(--color-dominant); }');
+    blocks.push('header[data-nav="floating-pill"] .nav-toggle { border-color: var(--color-dominant); }');
+    blocks.push('header[data-nav="floating-pill"] .nav-clock { font-size: 0.9rem; opacity: 0.85; }');
+    blocks.push('@media (max-width: 720px) { header[data-nav="floating-pill"] .nav-clock { display: none; } }');
+  }
+  if (applied.navigation && applied.navigation.variant === 'media-dropdown') {
+    blocks.push('header[data-nav="media-dropdown"] { border-radius: 999px; border: 1px solid var(--color-secondary); padding: 8px 8px 8px 20px; width: max-content; max-width: calc(100% - 32px); margin: 0 auto; }');
+    blocks.push('.nav-item { position: relative; display: inline-block; }');
+    blocks.push('.nav-drop { display: none; position: absolute; top: calc(100% + 12px); left: 0; width: 280px; background: var(--color-dominant); border: 1px solid var(--color-secondary); border-radius: 12px; overflow: hidden; z-index: 20; text-align: left; }');
+    blocks.push('.nav-item:focus-within .nav-drop { display: block; }');
+    blocks.push('.nav-drop figure { margin: 0; }');
+    blocks.push('.nav-drop img { width: 100%; height: 160px; object-fit: cover; display: block; }');
+    blocks.push('.drop-panel { display: flex; align-items: center; justify-content: center; height: 160px; background: var(--color-accent); color: var(--color-on-accent); font-weight: 700; }');
+    blocks.push('.nav-drop p { margin: 0; padding: 12px 16px; }');
+    blocks.push('@media (hover: hover) and (pointer: fine) { .nav-item:hover .nav-drop { display: block; } }');
+  }
+  if (applied.navigation && applied.navigation.variant === 'command-palette') {
+    blocks.push('.palette-trigger { background: transparent; border: 1px solid var(--color-secondary); border-radius: 8px; color: inherit; padding: 8px 12px; cursor: pointer; font: inherit; display: inline-flex; align-items: center; gap: 8px; margin-left: 28px; }');
+    blocks.push('.palette-trigger kbd { border: 1px solid currentColor; border-radius: 4px; padding: 0 8px; font: inherit; }');
+    blocks.push('.palette-trigger:active { transform: scale(0.97); }');
+    blocks.push('.palette { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 15vh 16px 16px; }');
+    blocks.push('.palette[hidden] { display: none; }');
+    blocks.push('.palette-box { background: var(--color-dominant); color: var(--color-secondary); border: 1px solid var(--color-secondary); border-radius: 12px; padding: 16px; width: min(560px, 100%); }');
+    blocks.push('.palette-box input { width: 100%; padding: 12px; font: inherit; border: 1px solid var(--color-secondary); border-radius: 8px; background: transparent; color: inherit; }');
+    blocks.push('.palette-box ul { list-style: none; margin: 12px 0 0; padding: 0; }');
+    blocks.push('.palette-box li a { display: block; padding: 12px; border-radius: 8px; color: inherit; text-decoration: none; }');
+    blocks.push('@media (hover: hover) and (pointer: fine) { .palette-box li a:hover { background: var(--color-accent); color: var(--color-on-accent); } }');
+  }
+  /* §36 nav variants (V2-1178). The TOC aside and the dual rail
+   * are fixed side elements with a body offset class, like the
+   * sidebar; on a narrow screen they go static above the page. */
+  if (applied.navigation && applied.navigation.variant === 'toc') {
+    blocks.push('.toc-nav { position: fixed; left: 0; top: 0; bottom: 0; width: 240px; padding: 24px 20px; border-right: 1px solid var(--color-secondary); background: var(--color-dominant); z-index: 10; }');
+    blocks.push('.toc-nav p { font-size: 0.9rem; opacity: 0.7; margin: 0 0 12px; }');
+    blocks.push('.toc-nav a { display: block; margin: 12px 0 0; color: inherit; text-decoration: none; }');
+    blocks.push('body.has-toc { padding-left: 240px; }');
+    blocks.push('@media (max-width: 720px) { .toc-nav { position: static; width: auto; border-right: 0; border-bottom: 1px solid var(--color-secondary); padding: 24px; } body.has-toc { padding-left: 0; } }');
+  }
+  if (applied.navigation && applied.navigation.variant === 'mega-menu') {
+    blocks.push('header[data-nav="mega-menu"] { border-radius: 999px; background: var(--color-secondary); color: var(--color-dominant); padding: 8px 8px 8px 20px; width: max-content; max-width: calc(100% - 32px); margin: 0 auto; }');
+    blocks.push('header[data-nav="mega-menu"] nav a { color: var(--color-dominant); }');
+    blocks.push('header[data-nav="mega-menu"] .nav-toggle { border-color: var(--color-dominant); }');
+    blocks.push('header[data-nav="mega-menu"] .nav-item { position: relative; display: inline-block; }');
+    blocks.push('header[data-nav="mega-menu"] .nav-drop { display: none; position: absolute; top: calc(100% + 12px); left: 0; width: 480px; max-width: calc(100vw - 48px); background: var(--color-dominant); border: 1px solid var(--color-secondary); border-radius: 12px; overflow: hidden; z-index: 20; text-align: left; }');
+    blocks.push('header[data-nav="mega-menu"] .nav-item:focus-within .nav-drop { display: block; }');
+    blocks.push('.mega-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 8px; }');
+    blocks.push('.mega-grid a { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 8px; color: var(--color-secondary); text-decoration: none; }');
+    blocks.push('.mega-grid a span { display: block; }');
+    blocks.push('.mega-grid a strong { display: block; }');
+    blocks.push('.mega-grid a small { opacity: 0.75; }');
+    blocks.push('@media (hover: hover) and (pointer: fine) { header[data-nav="mega-menu"] .nav-item:hover .nav-drop { display: block; } .mega-grid a:hover { background: var(--color-accent); color: var(--color-on-accent); } }');
+  }
+  if (applied.navigation && applied.navigation.variant === 'dual-sidebar') {
+    blocks.push('.dual-rail { position: fixed; left: 0; top: 0; bottom: 0; width: 56px; padding: 24px 0; border-right: 1px solid var(--color-secondary); background: var(--color-dominant); z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 16px; }');
+    blocks.push('.dual-rail a { color: inherit; }');
+    blocks.push('header[data-nav="dual-sidebar"] { position: fixed; left: 56px; top: 0; bottom: 0; width: 240px; max-width: none; margin: 0; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 24px 20px; border-right: 1px solid var(--color-secondary); background: var(--color-dominant); z-index: 10; }');
+    blocks.push('header[data-nav="dual-sidebar"] nav { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }');
+    blocks.push('header[data-nav="dual-sidebar"] nav a { margin: 12px 0 0; }');
+    blocks.push('body.has-dual-sidebar { padding-left: 312px; }');
+    blocks.push('@media (max-width: 720px) { .dual-rail { position: static; width: auto; flex-direction: row; padding: 12px 24px; border-right: 0; border-bottom: 1px solid var(--color-secondary); } header[data-nav="dual-sidebar"] { position: static; left: auto; width: auto; max-width: 1120px; margin: 0 auto; flex-direction: row; align-items: center; padding: 24px; border-right: 0; } body.has-dual-sidebar { padding-left: 0; } }');
+  }
+  if (applied.navigation && applied.navigation.variant === 'collapsible-sidebar') {
+    blocks.push('header[data-nav="collapsible-sidebar"] { position: fixed; left: 0; top: 0; bottom: 0; width: 240px; max-width: none; margin: 0; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 24px 20px; border-right: 1px solid var(--color-secondary); background: var(--color-dominant); z-index: 10; }');
+    blocks.push('header[data-nav="collapsible-sidebar"] nav { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }');
+    blocks.push('header[data-nav="collapsible-sidebar"] nav a { margin: 12px 0 0; display: inline-flex; align-items: center; gap: 8px; }');
+    blocks.push('header[data-nav="collapsible-sidebar"].collapsed { width: 72px; padding: 24px 12px; }');
+    blocks.push('header[data-nav="collapsible-sidebar"].collapsed .brand, header[data-nav="collapsible-sidebar"].collapsed .nav-label { display: none; }');
+    blocks.push('.sidebar-toggle { background: transparent; border: 1px solid var(--color-secondary); border-radius: 8px; color: inherit; padding: 8px; cursor: pointer; font: inherit; margin-top: 24px; }');
+    blocks.push('body.has-sidebar { padding-left: 240px; }');
+    blocks.push('body.has-sidebar-collapsed { padding-left: 72px; }');
+    blocks.push('@media (max-width: 720px) { header[data-nav="collapsible-sidebar"] { position: static; width: auto; max-width: 1120px; margin: 0 auto; flex-direction: row; align-items: center; padding: 24px; border-right: 0; } header[data-nav="collapsible-sidebar"].collapsed { width: auto; } header[data-nav="collapsible-sidebar"].collapsed .brand, header[data-nav="collapsible-sidebar"].collapsed .nav-label { display: inline; } body.has-sidebar, body.has-sidebar-collapsed { padding-left: 0; } }');
+  }
+  /* Footer variants (V2-1168). */
+  if (applied.footer && (applied.footer.variant === 'giant-wordmark' || applied.footer.variant === 'giant-striped-wordmark')) {
+    blocks.push(`footer[data-footer="${applied.footer.variant}"] { overflow: hidden; padding-bottom: 24px; }`);
+    blocks.push(`footer[data-footer="${applied.footer.variant}"] .wordmark { font-family: var(--font-display); font-size: clamp(4rem, 18vw, 12rem); line-height: 0.8; margin: 0 0 24px; white-space: nowrap; }`);
+    if (applied.footer.variant === 'giant-striped-wordmark') {
+      blocks.push('footer[data-footer="giant-striped-wordmark"] .wordmark { background: repeating-linear-gradient(180deg, var(--color-secondary) 0 6px, transparent 6px 12px); -webkit-background-clip: text; background-clip: text; color: transparent; }');
+    }
+  }
+  if (applied.footer && (applied.footer.variant === 'newsletter-sitemap' || applied.footer.variant === 'band' || applied.footer.variant === 'landmark-band')) {
+    const v = applied.footer.variant;
+    blocks.push(`footer[data-footer="${v}"] { max-width: none; background: var(--color-accent); color: var(--color-on-accent); opacity: 1; padding: 56px 24px 40px; }`);
+    blocks.push(`footer[data-footer="${v}"] .footer-inner { max-width: 1120px; margin: 0 auto; }`);
+    blocks.push('.sitemap { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 32px 0; }');
+    blocks.push('.sitemap a { color: inherit; }');
+    blocks.push('.line-art { display: block; width: 100%; height: 60px; margin: 32px 0 0; }');
+    if (v === 'newsletter-sitemap') {
+      blocks.push('footer[data-footer="newsletter-sitemap"] .btn { background: var(--color-secondary); color: var(--color-dominant); }');
+      blocks.push('.footer-news h2 { font-family: var(--font-display); font-size: 1.8rem; margin: 0 0 8px; text-wrap: balance; }');
+      blocks.push('.footer-news form { display: flex; gap: 12px; max-width: 480px; margin-top: 16px; }');
+      blocks.push('.footer-news input { flex: 1; padding: 12px; font: inherit; border: 1px solid var(--color-on-accent); border-radius: 8px; background: transparent; color: inherit; }');
+      blocks.push('.footer-news input::placeholder { color: inherit; opacity: 0.7; }');
+    }
+  }
+  if (applied.footer && applied.footer.variant === 'cta-sitemap') {
+    blocks.push('footer[data-footer="cta-sitemap"] .footer-cta { text-align: center; margin-bottom: 32px; }');
+    blocks.push('footer[data-footer="cta-sitemap"] .footer-cta h2 { font-family: var(--font-display); font-size: 2rem; margin: 0 0 16px; text-wrap: balance; }');
+    blocks.push('footer[data-footer="cta-sitemap"] .sitemap { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 32px 0; }');
+    blocks.push('footer[data-footer="cta-sitemap"] .sitemap a { color: inherit; }');
+  }
+  /* §36 footer variants (V2-1176). */
+  if (applied.footer && applied.footer.variant === 'photo-sitemap') {
+    blocks.push('.footer-photo { margin-bottom: 32px; }');
+    blocks.push('.footer-photo img { width: 100%; height: auto; display: block; border-radius: 12px; object-fit: cover; }');
+    blocks.push('.footer-photo h2 { font-family: var(--font-display); font-size: 2rem; margin: 24px 0 8px; }');
+    blocks.push('.sitemap { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 32px 0; }');
+    blocks.push('.sitemap a { color: inherit; }');
+    blocks.push('.photo-placeholder { border: 1px solid var(--color-secondary); border-radius: 12px; padding: 96px 24px; text-align: center; }');
+  }
+  if (applied.footer && applied.footer.variant === 'sitemap-columns') {
+    blocks.push('footer[data-footer="sitemap-columns"] .sitemap { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 32px 0; }');
+    blocks.push('footer[data-footer="sitemap-columns"] .sitemap a { color: inherit; }');
+  }
+  if (applied.footer && applied.footer.variant === 'giant-wordmark-newsletter') {
+    blocks.push('footer[data-footer="giant-wordmark-newsletter"] { overflow: hidden; padding-bottom: 24px; }');
+    blocks.push('footer[data-footer="giant-wordmark-newsletter"] .wordmark { font-family: var(--font-display); font-size: clamp(4rem, 18vw, 12rem); line-height: 0.8; margin: 0 0 24px; white-space: nowrap; }');
+    blocks.push('.footer-news h2 { font-family: var(--font-display); font-size: 1.8rem; margin: 0 0 8px; text-wrap: balance; }');
+    blocks.push('.footer-news form { display: flex; gap: 12px; max-width: 480px; margin-top: 16px; }');
+    blocks.push('.footer-news input { flex: 1; padding: 12px; font: inherit; border: 1px solid var(--color-secondary); border-radius: 8px; background: transparent; color: inherit; }');
+    blocks.push('.footer-news input::placeholder { color: inherit; opacity: 0.7; }');
+    blocks.push('footer[data-footer="giant-wordmark-newsletter"] .sitemap { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 32px 0; }');
+    blocks.push('footer[data-footer="giant-wordmark-newsletter"] .sitemap a { color: inherit; }');
+  }
+  /* CTA variants (V2-1169). */
+  if (applied.cta && applied.cta.variant === 'button-pair') {
+    blocks.push('section.cta[data-cta="button-pair"] { border: 2px dashed var(--color-secondary); border-radius: 24px; }');
+    blocks.push('section.cta[data-cta="button-pair"] .btn-stack { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 24px; }');
+    blocks.push('.btn-gloss { display: inline-block; border-radius: 999px; padding: 16px 28px; font-weight: 700; text-decoration: none; cursor: pointer; border: 0; background: var(--color-accent); color: var(--color-on-accent); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.12); }');
+    blocks.push('.btn-gloss.alt { background: var(--color-secondary); color: var(--color-dominant); }');
+    blocks.push('.btn-gloss:active { transform: scale(0.97); }');
+  }
+  if (applied.cta && applied.cta.variant === 'pricing-offer') {
+    blocks.push('.pricing-pill { display: inline-block; border: 1px solid var(--color-secondary); border-radius: 999px; padding: 8px 16px; }');
+    blocks.push('.billing-toggle { display: inline-flex; border: 1px solid var(--color-secondary); border-radius: 999px; padding: 4px; gap: 4px; margin: 24px 0; }');
+    blocks.push('.billing-toggle button { background: transparent; border: 0; border-radius: 999px; padding: 8px 16px; font: inherit; cursor: pointer; color: inherit; }');
+    blocks.push('.billing-toggle button[aria-pressed="true"] { background: var(--color-secondary); color: var(--color-dominant); }');
+    blocks.push('.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: left; margin-top: 8px; }');
+    blocks.push('.tier { border: 1px solid var(--color-secondary); border-radius: 12px; padding: 28px; }');
+    blocks.push('.tier.popular { border: 2px solid var(--color-accent); }');
+    blocks.push('.tier h3 { font-family: var(--font-display); margin: 0 0 8px; }');
+    blocks.push('.tier-price { font-size: 1.4rem; font-weight: 700; margin: 0 0 16px; }');
+    blocks.push('.tier ul { margin: 0 0 20px; padding-left: 20px; }');
+    blocks.push('.tier .tag { display: inline-block; background: var(--color-accent); color: var(--color-on-accent); border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; margin-bottom: 8px; }');
+    blocks.push('@media (max-width: 720px) { .tiers { grid-template-columns: 1fr; } }');
+  }
+  if (applied.cta && (applied.cta.variant === 'modal' || applied.cta.variant === 'approval-modal')) {
+    blocks.push('.modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }');
+    blocks.push('.modal[hidden] { display: none; }');
+    blocks.push('.modal-box { background: var(--color-dominant); color: var(--color-secondary); border: 1px solid var(--color-secondary); border-radius: 12px; padding: 28px; width: min(480px, 100%); }');
+    blocks.push('.modal-box h3 { font-family: var(--font-display); margin: 0 0 12px; }');
+    blocks.push('.modal-box input { width: 100%; padding: 12px; font: inherit; border: 1px solid var(--color-secondary); border-radius: 8px; background: transparent; color: inherit; margin: 12px 0; }');
+    blocks.push('.modal-box .modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }');
+    blocks.push('.modal-box button[type="button"]:not(.btn) { background: transparent; border: 1px solid var(--color-secondary); color: inherit; border-radius: 8px; padding: 12px 20px; font: inherit; cursor: pointer; }');
+    blocks.push('.modal-box button[type="button"]:not(.btn):active { transform: scale(0.97); }');
+  }
+  if (applied.cta && applied.cta.variant === 'approval-modal') {
+    blocks.push('.phone-mockup { max-width: 360px; margin: 0 auto; border: 1px solid var(--color-secondary); border-radius: 24px; padding: 24px; text-align: left; }');
+    blocks.push('.phone-mockup .phone-balance { font-size: 1.6rem; font-weight: 700; margin: 0 0 4px; }');
+  }
+  if (applied.cta && applied.cta.variant === 'banner-cards') {
+    blocks.push('.banner-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; text-align: left; }');
+    blocks.push('.banner-head h2 { margin: 0; }');
+    blocks.push('.banner-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: left; margin-top: 32px; }');
+    blocks.push('.banner-cards article { border: 1px solid var(--color-secondary); border-radius: 12px; padding: 28px; }');
+    blocks.push('.banner-cards h3 { font-family: var(--font-display); margin: 0 0 8px; }');
+    blocks.push('@media (max-width: 720px) { .banner-cards { grid-template-columns: 1fr; } }');
+  }
+  if (applied.cta && applied.cta.variant === 'progress-card') {
+    blocks.push('.progress-card { max-width: 560px; margin: 0 auto; border: 1px solid var(--color-secondary); border-radius: 12px; padding: 28px; }');
+    blocks.push('.progress-track { height: 12px; border-radius: 999px; border: 1px solid var(--color-secondary); overflow: hidden; margin: 16px 0 8px; background: repeating-linear-gradient(45deg, var(--color-secondary) 0 8px, transparent 8px 16px); opacity: 0.3; }');
+    blocks.push('.progress-fill { display: block; height: 100%; width: 0%; background: var(--color-accent); }');
+  }
+  if (applied.cta && applied.cta.variant === 'duo-cards') {
+    blocks.push('.duo-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; text-align: left; }');
+    blocks.push('.duo-card { border: 1px solid var(--color-secondary); border-radius: 12px; padding: 28px; }');
+    blocks.push('.duo-card h2 { font-family: var(--font-display); font-size: 2rem; margin: 0 0 12px; }');
+    blocks.push('.duo-visual { display: flex; align-items: center; justify-content: center; background: var(--color-accent); padding: 0; overflow: hidden; }');
+    blocks.push('.duo-visual svg { width: 100%; height: auto; display: block; }');
+    blocks.push('@media (max-width: 720px) { .duo-cards { grid-template-columns: 1fr; } }');
+  }
+  if (applied.cta && applied.cta.variant === 'terminal-hero') {
+    blocks.push('.terminal-hero { background: var(--color-secondary); color: var(--color-dominant); border-radius: 16px; padding: 32px; text-align: left; }');
+    blocks.push('.terminal-hero h2 { font-family: var(--font-display); font-size: 2rem; margin: 0 0 12px; }');
+    blocks.push('.terminal { background: var(--color-dominant); color: var(--color-secondary); border-radius: 8px; padding: 16px 20px; font-family: var(--font-mono, monospace); margin: 20px 0; }');
+    blocks.push('.terminal p { margin: 4px 0; }');
+  }
+  if (applied.cta && applied.cta.variant === 'app-banner') {
+    blocks.push('.app-banner { background: var(--color-accent); color: var(--color-on-accent); border-radius: 16px; padding: 40px 32px; }');
+    blocks.push('.app-banner h2 { font-family: var(--font-display); font-size: 2rem; margin: 0 0 12px; }');
+    blocks.push('.store-pills { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }');
+    blocks.push('.store-pill { display: inline-block; border: 1px solid var(--color-on-accent); border-radius: 8px; padding: 12px 20px; color: var(--color-on-accent); text-decoration: none; font-weight: 700; }');
+    blocks.push('.store-pill:active { transform: scale(0.97); }');
+  }
+  /* §36 CTA variants (V2-1179). */
+  if (applied.cta && applied.cta.variant === 'image-card') {
+    blocks.push('.image-card { max-width: 720px; margin: 0 auto; border: 1px solid var(--color-secondary); border-radius: 16px; overflow: hidden; text-align: left; }');
+    blocks.push('.image-card img { width: 100%; height: auto; display: block; object-fit: cover; }');
+    blocks.push('.image-card .card-body { padding: 32px; text-align: center; }');
+    blocks.push('.image-card h2 { font-family: var(--font-display); font-size: 2rem; margin: 0 0 12px; }');
+    blocks.push('.photo-placeholder { border: 1px solid var(--color-secondary); border-radius: 12px; padding: 96px 24px; text-align: center; }');
+  }
+  if (applied.cta && applied.cta.variant === 'newsletter-signup') {
+    blocks.push('.newsletter-signup { max-width: 560px; margin: 0 auto; border: 1px solid var(--color-secondary); border-radius: 16px; padding: 40px 32px; text-align: center; }');
+    blocks.push('.newsletter-signup h2 { font-family: var(--font-display); font-size: 2rem; margin: 0 0 12px; }');
+    blocks.push('.newsletter-signup form { display: flex; gap: 12px; margin-top: 24px; }');
+    blocks.push('.newsletter-signup input { flex: 1; padding: 12px; font: inherit; border: 1px solid var(--color-secondary); border-radius: 8px; background: transparent; color: inherit; }');
+    blocks.push('.newsletter-signup input::placeholder { color: inherit; opacity: 0.7; }');
+  }
+  return blocks.join('\n');
+}
+
+function patternScript(applied) {
+  const has = (v) => Object.values(applied).some((a) => a.variant === v);
+  const parts = ['var lastFocus = null;'];
+  if (has('modal') || has('approval-modal')) {
+    parts.push(`document.querySelectorAll('[data-modal-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var m = document.getElementById(btn.getAttribute('data-modal-open'));
+        if (!m) return;
+        lastFocus = document.activeElement;
+        m.hidden = false;
+        var focusable = m.querySelector('input, button, a');
+        if (focusable) focusable.focus();
+      });
+    });
+    var closeModal = function (m) { if (!m) return; m.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+    document.querySelectorAll('[data-modal-close]').forEach(function (btn) {
+      btn.addEventListener('click', function () { closeModal(btn.closest('.modal')); });
+    });
+    document.querySelectorAll('.modal').forEach(function (m) {
+      m.addEventListener('click', function (e) { if (e.target === m) closeModal(m); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') document.querySelectorAll('.modal:not([hidden])').forEach(closeModal);
+    });
+    document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var input = document.getElementById(btn.getAttribute('data-copy-link'));
+        if (!input) return;
+        input.select();
+        try { if (navigator.clipboard) navigator.clipboard.writeText(input.value); } catch (e) {}
+        btn.textContent = 'Copied';
+      });
+    });
+    document.querySelectorAll('[data-modal-approve]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var status = document.querySelector('[data-approval-status]');
+        if (status) status.textContent = '[Approved — wire this to your real flow.]';
+        var m = btn.closest('.modal');
+        if (m) m.hidden = true;
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      });
+    });`);
+  }
+  if (has('command-palette')) {
+    parts.push(`var palette = document.querySelector('[data-palette]');
+    var paletteInput = palette ? palette.querySelector('input') : null;
+    var openPalette = function () { if (!palette) return; lastFocus = document.activeElement; palette.hidden = false; if (paletteInput) paletteInput.focus(); };
+    var closePalette = function () { if (!palette) return; palette.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+    document.querySelectorAll('[data-palette-open]').forEach(function (btn) { btn.addEventListener('click', openPalette); });
+    if (palette) {
+      palette.addEventListener('click', function (e) { if (e.target === palette) closePalette(); });
+      if (paletteInput) {
+        paletteInput.addEventListener('input', function () {
+          var q = paletteInput.value.toLowerCase();
+          palette.querySelectorAll('li').forEach(function (li) { li.hidden = q !== '' && li.textContent.toLowerCase().indexOf(q) === -1; });
+        });
+      }
+    }
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (palette) { if (palette.hidden) openPalette(); else closePalette(); } }
+      if (e.key === 'Escape' && palette && !palette.hidden) closePalette();
+    });`);
+  }
+  if (has('floating-pill')) {
+    parts.push(`var clock = document.querySelector('[data-clock]');
+    if (clock) {
+      var tickClock = function () { clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
+      tickClock();
+      setInterval(tickClock, 60000);
+    }`);
+  }
+  if (has('newsletter-sitemap') || has('waitlist-photo-hero') || has('giant-wordmark-newsletter') || has('newsletter-signup')) {
+    parts.push(`document.querySelectorAll('.newsletter-form, .waitlist-form').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var done = form.parentElement ? form.parentElement.querySelector('.form-done') : null;
+        form.hidden = true;
+        if (done) done.hidden = false;
+      });
+    });`);
+  }
+  if (has('collapsible-sidebar')) {
+    parts.push(`document.querySelectorAll('[data-collapse-sidebar]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var header = btn.closest('header');
+        if (!header) return;
+        var collapsed = header.classList.toggle('collapsed');
+        document.body.classList.toggle('has-sidebar-collapsed', collapsed);
+        btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      });
+    });`);
+  }
+  if (has('pricing-offer')) {
+    parts.push(`document.querySelectorAll('[data-billing]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('[data-billing]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      });
+    });`);
+  }
+  if (parts.length === 1) return '';
+  return parts.join('\n    ');
+}
+
+function landingSignatureHtml(entry, opts, applied, assets, photo) {
+  const name = escapeHtml(opts.name);
+  if (!applied.landing) return '';
+  const v = applied.landing.variant;
+  const mockup = (tilted) => `<section class="landing-mockup reveal">
+  <div class="mockup${tilted ? ' mockup-tilt' : ''}">
+    <p class="mockup-label">[Your product, in the browser]</p>
+    <div class="mockup-bars"><span style="opacity:.25"></span><span style="opacity:.5"></span><span style="opacity:.75"></span><span style="opacity:1"></span></div>
+  </div>
+</section>`;
+  const logos = '<span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span>';
+  if (v === 'full-bleed-frame') {
+    return `${mockup(true)}
+<section class="logo-strip reveal">
+  <p>[Your clients:]</p>
+  <p class="logos">${logos}</p>
+</section>
+<section class="landing-panel reveal">
+  <h2>Meet ${name}</h2>
+  <p>[One line about what ${name} does.]</p>
+</section>`;
+  }
+  if (v === 'ribbon-dashboard') {
+    return `<section class="landing-ribbon reveal">
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 L1200 20" fill="none" style="stroke: var(--color-accent)" stroke-width="3"/><path d="M0 110 L1200 40" fill="none" style="stroke: var(--color-secondary)" stroke-width="2" opacity="0.5"/><path d="M0 80 L1200 0" fill="none" style="stroke: var(--color-accent)" stroke-width="2" opacity="0.35"/></svg>
+  <div class="dash-mockup">
+    <p class="mockup-label">[Your dashboard, live]</p>
+    <div class="dash-bars"><span style="height:40px"></span><span style="height:70px"></span><span style="height:55px"></span><span style="height:90px"></span><span style="height:65px"></span></div>
+  </div>
+</section>`;
+  }
+  if (v === 'illustration-border') {
+    return `<section class="landing-frame reveal">
+  <p class="frame-wordmark">${name}</p>
+  <div class="frame-art">${photo ? `<img src="${photo.src}" alt="${escapeHtml(photo.alt)}"${dimsAttrs(photo)} loading="lazy">` : '[Add your illustration with --assets]'}</div>
+</section>`;
+  }
+  if (v === 'panel-hero') return mockup(false);
+  if (v === 'waitlist-photo-hero') {
+    return `<section class="landing-waitlist reveal">
+  <p class="pill">[Announcement: one line]</p>
+  <h2>[Join the waitlist]</h2>
+  <p>[One line about what you get first.]</p>
+  <form class="waitlist-form" id="waitlist-form">
+    <label for="waitlist-email" class="sr-only">Email</label>
+    <input id="waitlist-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <button class="btn" type="submit">Join the waitlist</button>
+  </form>
+  <p class="form-done" hidden><strong>[Thanks — wire this form to your list.]</strong></p>
+  <p class="social-proof">[Social proof: one real number]</p>
+  <div class="photo-prompt">
+    ${photo ? `<img src="${photo.src}" alt="${escapeHtml(photo.alt)}"${dimsAttrs(photo)} loading="lazy">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>'}
+    <div class="prompt-box">
+      <p>[Ask anything...]</p>
+      <p class="chips"><span>[Chip 1]</span><span>[Chip 2]</span><span>[Chip 3]</span></p>
+    </div>
+  </div>
+  <p class="logos">${logos}</p>
+</section>`;
+  }
+  /* §36 landing variants (V2-1175). The section carries class
+   * "landing-panel" as the V2-1172 scope hook; the variant's own
+   * class carries the styling. Product tiles use labelled
+   * placeholders, never a faked product photo; the phone-hero
+   * renders one phone mockup (the recorded travel design shows
+   * two — the second phone is a count detail, and the travel hero
+   * variant already renders two phones with the lake photo). */
+  if (v === 'product-grid') {
+    const tile = (n) => `<article class="product-tile"><div class="tile-media">[Add your product image with --assets]</div><h3>[Product ${n}]</h3><p class="tile-price">[Price]</p></article>`;
+    return `<section class="landing-panel product-grid reveal">
+  <h2>[Shop the collection]</h2>
+  <p>[One line about what you sell.]</p>
+  <div class="product-tiles">${tile('one')}${tile('two')}${tile('three')}${tile('four')}</div>
+</section>`;
+  }
+  if (v === 'product-hero') {
+    const cta = escapeHtml(opts.cta);
+    return `<section class="landing-panel product-hero reveal">
+  <div class="product-showcase">
+    ${photo ? `<img src="${photo.src}" alt="${escapeHtml(photo.alt)}"${dimsAttrs(photo)} loading="lazy">` : '<div class="photo-placeholder">[Add your product photo with --assets]</div>'}
+    <div class="card-body">
+      <h2>[Product name]</h2>
+      <p>[One line about the product.]</p>
+      <p class="showcase-price">[Price]</p>
+      <p><a class="btn" href="#book">${cta}</a></p>
+    </div>
+  </div>
+</section>`;
+  }
+  if (v === 'framed-photo-hero') {
+    return `<section class="landing-panel framed-photo-hero reveal">
+  <div class="framed-photo">
+    ${photo ? `<img src="${photo.src}" alt="${escapeHtml(photo.alt)}"${dimsAttrs(photo)} loading="lazy">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>'}
+    <h2>[Your program headline]</h2>
+    <p>[One line about the program.]</p>
+  </div>
+</section>`;
+  }
+  if (v === 'phone-hero') {
+    return `<section class="landing-panel phone-hero reveal">
+  <h2>[Your app, on the phone]</h2>
+  <p>[One line about what the app does.]</p>
+  <div class="phone">
+    <div class="phone-screen">
+      <p><strong>[App name]</strong></p>
+      <p>[Your app's home screen.]</p>
+    </div>
+  </div>
+</section>`;
+  }
+  if (v === 'photo-hero') {
+    return `<section class="landing-panel photo-hero reveal">
+  <div class="photo-hero-panel">
+    ${photo ? `<img src="${photo.src}" alt="${escapeHtml(photo.alt)}"${dimsAttrs(photo)} loading="lazy">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>'}
+    <h2>[Your headline]</h2>
+    <p>[One line to go with it.]</p>
+  </div>
+</section>`;
+  }
+  return '';
+}
+
+function footerHtml(entry, opts, applied, actionHref, sitemapLinks, photo) {
+  const name = escapeHtml(opts.name);
+  const sitemap = `<nav class="sitemap" aria-label="Footer">${sitemapLinks.map((l) => `<a href="${l.href}">${l.label}</a>`).join('')}</nav>`;
+  const line = `<p>${name} | [Your city].</p>`;
+  if (!applied.footer) return line;
+  const v = applied.footer.variant;
+  if (v === 'giant-wordmark' || v === 'giant-striped-wordmark') {
+    return `<p class="wordmark" aria-hidden="true">${name}</p>${line}`;
+  }
+  if (v === 'newsletter-sitemap') {
+    return `<div class="footer-inner"><div class="footer-news">
+  <h2>[Join the list]</h2>
+  <p>[One line about what subscribers get.]</p>
+  <form class="newsletter-form" id="footer-nl-form">
+    <label for="footer-nl-email" class="sr-only">Email</label>
+    <input id="footer-nl-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <button class="btn" type="submit">Join the list</button>
+  </form>
+  <p class="form-done" hidden><strong>[Thanks — wire this form to your list.]</strong></p>
+</div>${sitemap}<svg class="line-art" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L150 20 L300 45 L450 10 L600 40 L750 15 L900 45 L1050 20 L1200 50" fill="none" style="stroke: var(--color-on-accent)" stroke-width="2" opacity="0.6"/></svg>${line}</div>`;
+  }
+  if (v === 'band') {
+    return `<div class="footer-inner">${sitemap}${line}</div>`;
+  }
+  if (v === 'landmark-band') {
+    return `<div class="footer-inner">${sitemap}<svg class="line-art" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L0 30 L60 30 L60 15 L120 15 L120 35 L200 35 L200 20 L280 20 L280 50 L360 50 L360 25 L440 25 L440 45 L520 45 L520 10 L600 10 L600 50 L680 50 L680 30 L760 30 L760 15 L840 15 L840 40 L920 40 L920 25 L1000 25 L1000 50 L1200 50" fill="none" style="stroke: var(--color-on-accent)" stroke-width="2" opacity="0.6"/></svg>${line}</div>`;
+  }
+  if (v === 'cta-sitemap') {
+    const cta = escapeHtml(opts.cta);
+    return `<div class="footer-cta"><h2>[Your call to action: one line, one button.]</h2><p><a class="btn" href="${actionHref}">${cta}</a></p></div>${sitemap}${line}`;
+  }
+  /* §36 footer variants (V2-1176). The photo-sitemap footer tops
+   * the sitemap columns with a photo band — the page photo, or a
+   * labelled placeholder when none was supplied. */
+  if (v === 'photo-sitemap') {
+    return `<div class="footer-photo">${photo ? `<img src="${photo.src}" alt="${escapeHtml(photo.alt)}"${dimsAttrs(photo)} loading="lazy">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>'}<h2>[Your headline]</h2><p>[One line to go with it.]</p></div>${sitemap}${line}`;
+  }
+  if (v === 'sitemap-columns') {
+    return `<div class="footer-inner">${sitemap}${line}</div>`;
+  }
+  if (v === 'giant-wordmark-newsletter') {
+    return `<p class="wordmark" aria-hidden="true">${name}</p><div class="footer-news">
+  <h2>[Join the list]</h2>
+  <p>[One line about what subscribers get.]</p>
+  <form class="newsletter-form" id="footer-nl-form">
+    <label for="footer-nl-email" class="sr-only">Email</label>
+    <input id="footer-nl-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <button class="btn" type="submit">Join the list</button>
+  </form>
+  <p class="form-done" hidden><strong>[Thanks — wire this form to your list.]</strong></p>
+</div>${sitemap}${line}`;
+  }
+  return line;
+}
+
+function ctaInnerHtml(entry, opts, applied, actionHref, secondHref, photo) {
+  const cta = escapeHtml(opts.cta);
+  const head = '<h2>[Your call to action: one line, one button.]</h2>';
+  if (!applied.cta) return `${head}\n  <p><a class="btn" href="${actionHref}">${cta}</a></p>`;
+  const v = applied.cta.variant;
+  if (v === 'button-pair') {
+    return `${head}\n  <div class="btn-stack"><a class="btn-gloss" href="${actionHref}">${cta}</a><a class="btn-gloss alt" href="${secondHref}">[Second action]</a></div>`;
+  }
+  if (v === 'pricing-offer') {
+    const tier = (n, popular) => `<article class="tier${popular ? ' popular' : ''}">${popular ? '<span class="tag">Most popular</span>' : ''}<h3>[Tier ${n}]</h3><p class="tier-price">[Price]/month</p><ul><li>[Feature]</li><li>[Feature]</li></ul><p><a class="btn" href="${actionHref}">${cta}</a></p></article>`;
+    return `<p class="pricing-pill">[Pricing]</p>${head}\n  <div class="billing-toggle" role="group" aria-label="Billing period"><button type="button" data-billing="monthly" aria-pressed="false">Monthly</button><button type="button" data-billing="annually" aria-pressed="true">Annually</button></div>\n  <div class="tiers">${tier(1, false)}${tier(2, true)}${tier(3, false)}</div>`;
+  }
+  if (v === 'modal') {
+    return `${head}\n  <p><button class="btn" data-modal-open="cta-modal">${cta}</button></p>\n  <div class="modal" id="cta-modal" role="dialog" aria-modal="true" aria-label="${cta}" hidden><div class="modal-box"><p><strong>[Your booking link, ready to share]</strong></p><p><label for="cta-link" class="sr-only">Booking link</label><input id="cta-link" type="text" readonly value="[Your booking link]"></p><p class="modal-actions"><button type="button" class="btn" data-copy-link="cta-link">Copy link</button><a class="btn" href="${actionHref}">View Live Page</a><button type="button" data-modal-close>Close</button></p></div></div>`;
+  }
+  if (v === 'banner-cards') {
+    const card = (n) => `<article><h3>[Feature ${n}]</h3><p>[One plain sentence.]</p></article>`;
+    return `<div class="banner-head">${head}<p><a class="btn" href="${actionHref}">${cta}</a></p></div>\n  <div class="banner-cards">${card('one')}${card('two')}${card('three')}</div>`;
+  }
+  if (v === 'progress-card') {
+    return `<div class="progress-card">${head}\n  <p>[One line about the next step.]</p>\n  <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><span class="progress-fill"></span></div>\n  <p>[Progress %] Completed — fill in your real number.</p>\n  <p><a class="btn" href="${actionHref}">${cta}</a></p></div>`;
+  }
+  if (v === 'approval-modal') {
+    return `${head}\n  <div class="phone-mockup"><p class="phone-balance">[Balance]</p><p>[24-hour change: your number]</p><p><button class="btn" data-modal-open="approval-modal">Approve deposit</button></p><p class="phone-status" data-approval-status></p></div>\n  <div class="modal" id="approval-modal" role="dialog" aria-modal="true" aria-label="Deposit approval" hidden><div class="modal-box"><h3>[Deposit approval]</h3><p>[Approve the deposit into your vault.]</p><p class="modal-actions"><button type="button" class="btn" data-modal-approve>Approve</button><button type="button" data-modal-close>Cancel</button></p></div></div>`;
+  }
+  if (v === 'duo-cards') {
+    return `<div class="duo-cards"><article class="duo-card">${head}\n  <p>[One plain sentence about what changes.]</p>\n  <p><a class="btn" href="${actionHref}">${cta}</a></p></article><article class="duo-card duo-visual"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="20" y="140" width="40" height="40" style="fill: var(--color-on-accent)"/><rect x="70" y="100" width="40" height="80" style="fill: var(--color-dominant)"/><rect x="120" y="60" width="40" height="120" style="fill: var(--color-on-accent)"/><rect x="20" y="60" width="40" height="40" style="fill: var(--color-dominant)" opacity="0.5"/></svg></article></div>`;
+  }
+  if (v === 'terminal-hero') {
+    return `<div class="terminal-hero">${head}\n  <p>[One line about the next step.]</p>\n  <div class="terminal"><p><span>$</span> [your command]</p><p>[response line one]</p><p>[response line two]</p></div>\n  <p><a class="btn" href="${actionHref}">${cta}</a></p></div>`;
+  }
+  if (v === 'app-banner') {
+    return `<div class="app-banner">${head}\n  <p>[One line about the app.]</p>\n  <p class="store-pills"><a class="store-pill" href="${actionHref}">App Store</a><a class="store-pill" href="${actionHref}">Google Play</a></p></div>`;
+  }
+  /* §36 CTA variants (V2-1179). The image card shows the page
+   * photo (or a labelled placeholder); the newsletter signup is a
+   * signup card with the shared newsletter-form behaviour. */
+  if (v === 'image-card') {
+    return `<div class="image-card">
+  ${photo ? `<img src="${photo.src}" alt="${escapeHtml(photo.alt)}"${dimsAttrs(photo)} loading="lazy">` : '<div class="photo-placeholder">[Add your image with --assets]</div>'}
+  <div class="card-body">
+    ${head}
+    <p>[Your tagline: one line.]</p>
+    <p><a class="btn" href="${actionHref}">${cta}</a></p>
+  </div>
+</div>`;
+  }
+  if (v === 'newsletter-signup') {
+    return `<div class="newsletter-signup">
+  ${head}
+  <p>[Your newsletter tagline: one line.]</p>
+  <form class="newsletter-form" id="cta-nl-form">
+    <label for="cta-nl-email" class="sr-only">Email</label>
+    <input id="cta-nl-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <button class="btn" type="submit">Sign up</button>
+  </form>
+  <p class="form-done" hidden><strong>[Thanks — wire this form to your list.]</strong></p>
+</div>`;
+  }
+  return `${head}\n  <p><a class="btn" href="${actionHref}">${cta}</a></p>`;
 }
 
 function buildPage(entry, opts, outFile, palette, paletteLine) {
@@ -682,7 +1474,8 @@ function buildPage(entry, opts, outFile, palette, paletteLine) {
   const assets = opts.assetsFile
     ? loadAssets(opts.assetsFile, outDir)
     : { hero: null, sections: { value: null, features: null, proof: null, cta: null } };
-  const head = landingHead(entry, opts, outFile, palette, paletteLine, '', null, motion);
+  const applied = appliedByPart(opts);
+  const head = landingHead(entry, opts, outFile, palette, paletteLine, patternCss(applied, palette), null, motion);
   const { fontsNote, buttonRatio } = head;
   const name = escapeHtml(opts.name);
   const headline = escapeHtml(opts.headline);
@@ -707,6 +1500,21 @@ function buildPage(entry, opts, outFile, palette, paletteLine) {
     if (!heroMedia) {
       console.error(`Error: the "${entry.id}" vibe uses a split hero, but no hero image was supplied — pass --assets with a "hero" image, or pick a vibe whose hero needs no media.`);
       process.exit(2);
+    }
+  }
+  // The page photo (§34, V2-1167: the landing variant's photo slot;
+  // §36: the photo-bearing hero + landing variants): the --assets
+  // hero first, then the theme's reference photo. Neither → a
+  // labelled placeholder panel, never a faked photo.
+  const PHOTO_HEROES = ['photo-phones', 'photo-trio', 'photo'];
+  const PHOTO_LANDINGS = ['waitlist-photo-hero', 'illustration-border', 'product-hero', 'photo-hero', 'framed-photo-hero'];
+  let pagePhoto = assets.hero || null;
+  if (!pagePhoto && (PHOTO_HEROES.includes(entry.hero) || PHOTO_LANDINGS.includes(entry.landing))) {
+    const slug = entry.source.slug || null;
+    const photoAbs = slug ? join(repoRoot, 'themes', slug, `${slug}.jpg`) : null;
+    if (photoAbs && existsSync(photoAbs)) {
+      const dims = imageDims(readFileSync(photoAbs));
+      pagePhoto = { src: relative(outDir, photoAbs), width: dims ? dims.width : null, height: dims ? dims.height : null, alt: 'Photo' };
     }
   }
   // The hero entrance: GSAP / Motion One drive it where the vibe
@@ -736,6 +1544,50 @@ function buildPage(entry, opts, outFile, palette, paletteLine) {
   <p class="proof">[Add one real result here: a client name and a number.]</p>
   <hr>
   <p><a class="btn" href="#book">${cta}</a></p>${assets.hero ? `\n  ${heroFigure(assets.hero, false)}` : ''}`;
+  } else if (entry.hero === 'photo-phones') {
+    // §36 (V2-1177): the lake-and-phones hero — the page photo as
+    // the backdrop, two phone mockups overlapping it.
+    heroInner = `<h1>${headline}</h1>
+  <p class="lede">${subhead}</p>
+  <p><a class="btn" href="#book">${cta}</a></p>
+  <p class="proof">[Add one real result here: a client name and a number.]</p>
+  <div class="hero-photo">
+    ${pagePhoto ? `<img src="${pagePhoto.src}" alt="${escapeHtml(pagePhoto.alt)}"${dimsAttrs(pagePhoto)} loading="lazy">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>'}
+  </div>
+  <div class="hero-phones">
+    <div class="phone"><div class="phone-screen"><p><strong>[Screen one]</strong></p><p>[Your first screen.]</p></div></div>
+    <div class="phone"><div class="phone-screen"><p><strong>[Screen two]</strong></p><p>[Your second screen.]</p></div></div>
+  </div>`;
+  } else if (entry.hero === 'photo-trio') {
+    // §36 (V2-1177): three photos in a row. The page photo fills
+    // the first panel; the other two are labelled placeholders —
+    // one photo cannot honestly fill three distinct panels.
+    const panel = (n) => pagePhoto && n === 1 ? `<img src="${pagePhoto.src}" alt="${escapeHtml(pagePhoto.alt)}"${dimsAttrs(pagePhoto)} loading="lazy">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>';
+    heroInner = `<h1>${headline}</h1>
+  <p class="lede">${subhead}</p>
+  <p><a class="btn" href="#book">${cta}</a></p>
+  <p class="proof">[Add one real result here: a client name and a number.]</p>
+  <div class="hero-trio">${panel(1)}${panel(2)}${panel(3)}</div>`;
+  } else if (entry.hero === 'wireframe') {
+    // §36 (V2-1177): the headline over a wireframe grid backdrop.
+    heroInner = `<svg class="wireframe-bg" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="wf-grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" style="stroke: var(--color-secondary)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="url(#wf-grid)"/><circle cx="900" cy="200" r="120" fill="none" style="stroke: var(--color-secondary)" stroke-width="1"/><rect x="120" y="120" width="320" height="200" fill="none" style="stroke: var(--color-secondary)" stroke-width="1"/><circle cx="280" cy="220" r="48" fill="none" style="stroke: var(--color-secondary)" stroke-width="1"/></svg>
+  <h1>${headline}</h1>
+  <p class="lede">${subhead}</p>
+  <p><a class="btn" href="#book">${cta}</a></p>
+  <p class="proof">[Add one real result here: a client name and a number.]</p>`;
+  } else if (entry.hero === 'photo') {
+    // §36 (V2-1177): the full-bleed photo hero — the headline
+    // over the photo, on a scrim of the page's secondary token
+    // (see patternCss).
+    heroInner = `<div class="hero-photo-full">
+    ${pagePhoto ? `<img src="${pagePhoto.src}" alt="${escapeHtml(pagePhoto.alt)}"${dimsAttrs(pagePhoto)} loading="lazy">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>'}
+  </div>
+  <div class="hero-overlay">
+    <h1>${headline}</h1>
+    <p class="lede">${subhead}</p>
+    <p><a class="btn" href="#book">${cta}</a></p>
+    <p class="proof">[Add one real result here: a client name and a number.]</p>
+  </div>`;
   } else {
     heroInner = `<h1>${headline}</h1>
   <p class="lede">${subhead}</p>
@@ -785,19 +1637,48 @@ function buildPage(entry, opts, outFile, palette, paletteLine) {
     });
   </script>` : '';
 
+  // §34, V2-1170: the floating-pill nav carries a live local-time
+  // clock (the recorded design shows one); the text is replaced by
+  // the visitor's own time as soon as the script runs.
+  const clockHtml = applied.navigation && applied.navigation.variant === 'floating-pill' ? '<span class="nav-clock" data-clock>[Local time]</span>' : '';
+
+  // §36 (V2-1177): the new hero variants also carry a class hook
+  // (hero-<variant>) for their CSS — the data-hero attribute
+  // selector would put the word "photo" in brackets in the
+  // stylesheet, which V2-1155 reads as a bracketed photo
+  // placeholder. The class hook carries the same styling with no
+  // brackets.
+  const heroVariantClass = ['photo-phones', 'photo-trio', 'wireframe', 'photo'].includes(entry.hero) ? ` hero-${entry.hero}` : '';
+  const heroSectionTag = `<section class="hero${heroEntrance}${heroVariantClass}" data-hero="${entry.hero}"${patternMarker(applied, 'hero')}>`;
+  // §36, V2-1178: the TOC aside (sticky contents list beside the
+  // page) and the dual-sidebar icon rail (the narrow rail beside
+  // the wide sidebar). Both are fixed side elements with a body
+  // offset class, like the sidebar. The collapsible sidebar gets
+  // its toggle button in the header.
+  const tocAside = applied.navigation && applied.navigation.variant === 'toc' ? `
+<aside class="toc-nav" aria-label="On this page">
+  <p>On this page</p>
+  <a href="#features">What you get</a>
+  <a href="#proof">Results</a>
+  <a href="#book">Book</a>
+</aside>` : '';
+  const dualRail = applied.navigation && applied.navigation.variant === 'dual-sidebar' ? `
+<div class="dual-rail" aria-label="Sections">
+  ${NAV_LINKS.map((l) => `<a href="${l.href}" aria-label="${l.label}">${l.icon}</a>`).join('\n  ')}
+</div>` : '';
+  const collapseToggle = applied.navigation && applied.navigation.variant === 'collapsible-sidebar' ? '<button type="button" class="sidebar-toggle" data-collapse-sidebar aria-expanded="true" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>' : '';
+
   return {
-    html: `${head.html}<header data-nav="${navVariant}">
+    html: `${head.html}${dualRail}<header data-nav="${navVariant}"${patternMarker(applied, 'navigation')}>
   <span class="brand">${name}</span>
-  ${minimalAction}<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  ${minimalAction}${clockHtml}<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
   <nav id="site-nav">
-    <a href="#features"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>What you get</a>
-    <a href="#proof"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20v-6M11 20V6M17 20v-9M3 20h18"/></svg>Results</a>
-    <a href="#book"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book</a>
-  </nav>
-</header>
-<section class="hero${heroEntrance}" data-hero="${entry.hero}">
+    ${navInnerHtml(applied, assets)}
+  </nav>${collapseToggle}
+</header>${tocAside}${paletteHtml(applied)}
+${heroSectionTag}
   ${heroInner}
-</section>
+</section>${landingSignatureHtml(entry, opts, applied, assets, pagePhoto)}
 <section class="value reveal">
   ${sectionFigure(assets.sections.value)}<p>[Say in one plain sentence what you do, and who it is for.]</p>
 </section>
@@ -809,14 +1690,13 @@ function buildPage(entry, opts, outFile, palette, paletteLine) {
 <section class="proof reveal" id="proof">
   ${sectionFigure(assets.sections.proof)}<blockquote>[A named result from a real client: replace this with one.]</blockquote>
 </section>${bookingSection}
-<section class="cta reveal" id="book">
-  ${sectionFigure(assets.sections.cta)}<h2>[Your call to action: one line, one button.]</h2>
-  <p><a class="btn" href="#book">${cta}</a></p>
+<section class="cta reveal" id="book"${applied.cta ? ` data-cta="${applied.cta.variant}"${patternMarker(applied, 'cta')}` : ''}>
+  ${sectionFigure(assets.sections.cta)}${ctaInnerHtml(entry, opts, applied, '#book', '#features', pagePhoto)}
 </section>
-<footer>
-  <p>${name} | [Your city].</p>
+<footer${applied.footer ? ` data-footer="${applied.footer.variant}"${patternMarker(applied, 'footer')}` : ''}>
+  ${footerHtml(entry, opts, applied, '#book', [{ href: '#features', label: 'What you get' }, { href: '#proof', label: 'Results' }, { href: '#book', label: 'Book' }], pagePhoto)}
 </footer>
-${landingScript(motion)}
+${landingScript(motion, patternScript(applied))}
 </body>
 </html>
 `,
@@ -1136,7 +2016,8 @@ function buildStore(entry, opts, outFile, palette, paletteLine, store) {
   // vibe's lib where it calls for one — the shopping vibe is
   // lenis-only, so a store gets Lenis and nothing else to claim.
   const motion = vendorMotion(entry, join(dirname(outFile), 'assets'), palette.accent.hex);
-  const head = landingHead(entry, opts, outFile, palette, paletteLine, STORE_CSS, ogOverride, motion);
+  const applied = appliedByPart(opts);
+  const head = landingHead(entry, opts, outFile, palette, paletteLine, STORE_CSS + patternCss(applied, palette), ogOverride, motion);
   const { fontsNote, buttonRatio } = head;
   const svg = (inner) => `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">${inner}</svg>`;
   const ICONS = {
@@ -1530,14 +2411,13 @@ function buildStore(entry, opts, outFile, palette, paletteLine, store) {
   </form>
   <p id="newsletter-done" hidden><strong>You are on the list.</strong> The next drop lands in your inbox first.</p>
 </section>${faqHtml}
-<section class="cta reveal">
-  <h2>[Your call to action: one line, one button.]</h2>
-  <p><a class="btn" href="#shop">${cta}</a></p>
+<section class="cta reveal"${applied.cta ? ` data-cta="${applied.cta.variant}"${patternMarker(applied, 'cta')}` : ''}>
+  ${ctaInnerHtml(entry, opts, applied, '#shop', '#newsletter')}
 </section>
-<footer>
-  <p>${name} | [Your city].</p>
+<footer${applied.footer ? ` data-footer="${applied.footer.variant}"${patternMarker(applied, 'footer')}` : ''}>
+  ${footerHtml(entry, opts, applied, '#shop', [{ href: '#shop', label: 'Shop' }, { href: '#newsletter', label: 'Get the drop first' }])}
 </footer>${commerceChrome}
-${landingScript(motion)}${storeScript}
+${landingScript(motion, patternScript(applied))}${storeScript}
 </body>
 </html>
 `,
@@ -2054,7 +2934,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .st-treatment_started { background: var(--color-ink); color: var(--color-accent-ink); }
 .st-new { background: var(--color-accent-soft); color: var(--color-ink); }
 .st-contacted { background: var(--color-paper-3); color: var(--color-ink-2); }
-.st-no_show { background: var(--color-paper-3); color: var(--color-muted); }
+.st-no_show { background: transparent; border: 1px solid var(--color-danger); color: var(--color-danger); }
 td.actions { white-space: nowrap; }
 td.actions .btn { margin-right: var(--space-2); }
 tr.detail-row { display: none; }
@@ -2878,14 +3758,19 @@ if (opts.reference) {
  * to the index (exact match — a near miss is a fallback, never a
  * wrong industry). A recorded hero/nav pattern whose type is exactly
  * an existing generator variant is applied; anything else is a named
- * gap. --industry is for landing/store pages — a dashboard takes
- * --reference + theme tokens, so the two do not combine. */
+ * gap. Since §34 (V2-1167–V2-1169) landing, footer and CTA patterns
+ * apply too — by recorded pattern id, never by a type guess — and a
+ * store page applies footer + CTA only (its header/hero/chrome are
+ * fixed, so a recorded landing/hero/navigation pattern is named as
+ * store chrome, never dropped). --industry is for landing/store
+ * pages — a dashboard takes --reference + theme tokens, so the two
+ * do not combine. */
 if (opts.dashboard && opts.industryName) {
   console.error('Error: --industry is for landing/store pages — a dashboard uses --reference and the theme tokens (V2-1160). Drop --industry or drop --dashboard.');
   process.exit(2);
 }
 if (!opts.dashboard) {
-  const resolved = resolvePatterns(loadIndustryPatterns(), { industryName: opts.industryName, vibeIndustry: entry.industry });
+  const resolved = resolvePatterns(loadIndustryPatterns(), { industryName: opts.industryName, vibeIndustry: entry.industry, store: !!opts.ecommerce });
   if (resolved.error) {
     console.error(`Error: ${resolved.error}`);
     process.exit(2);
@@ -2894,6 +3779,9 @@ if (!opts.dashboard) {
   for (const a of resolved.applied) {
     if (a.part === 'hero') entry.hero = a.variant;
     if (a.part === 'navigation') entry.nav = a.variant;
+    if (a.part === 'landing') entry.landing = a.variant;
+    if (a.part === 'footer') entry.footer = a.variant;
+    if (a.part === 'cta') entry.cta = a.variant;
   }
   console.log(resolved.line);
 }
