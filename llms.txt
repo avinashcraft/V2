@@ -1,7 +1,7 @@
 # V2 — llms.txt
 
 > V2 — AI design, Version 2. Better performance, better UI, no AI slop.
-> Status: v0.4.0 — public. 907 detection rules, 89 reference styles, 27 vibe entries.
+> Status: v0.4.0 — public. 922 detection rules, 89 reference styles, 27 vibe entries.
 
 ## Purpose
 
@@ -13,7 +13,7 @@ One honest limit: V2 spots slop signals and audits quality. It can't prove with 
 
 - `SKILL.md` — agent instructions for using V2. Read this first.
 - `README.md` — what V2 is, quickstart, scoring, the 89 themes, the DPDP check.
-- `references/detection-rules.md` — 907 detection rules (v0.4.0), each `V2-000 — Check. → Fix. [FAIL|WARN|JUDGE] (source)`.
+- `references/detection-rules.md` — 922 detection rules (v0.4.0), each `V2-000 — Check. → Fix. [FAIL|WARN|JUDGE] (source)`.
 - `references/vibe-map.md` + `references/vibe-map.json` — vibe words to a theme and a palette (27 entries). `v2 vibe <words>` looks one up.
 - `references/fonts.md` — paid font to free font map, plus the tell-first font rule.
 - `references/motion.md` — GSAP and Lenis motion recipes.
