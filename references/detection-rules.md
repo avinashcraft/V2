@@ -1,4 +1,4 @@
-# V2 detection rules v1 — 907 rules
+# V2 detection rules v1 — 922 rules
 
 Status: v0.4.0 — published 2026-11-30. Built 2026-11-26 from
 `staging/detection-inventory.md` (all 12 skills) + Avinash's own list of
@@ -1219,19 +1219,18 @@ These came from Avinash, not from any skill. They are V2's own.
 
 ---
 
-## Scoring (formula v1 — PROPOSAL, pending Avinash's lock)
+## Scoring (formula v1 — LOCKED 2026-12-01 by Avinash)
 
 Per-rule severity above is locked (FAIL/WARN/JUDGE). The scoring formula
-is v1, proposed 2026-11-26 — see `references/scoring.md` for the full
-text. Start at 100; FAIL −5, WARN −2; V2-300 (code breadcrumbs) −15;
-Part A identity FAIL −10 each, and any Part A FAIL caps the score at 49;
-floor 0. Grades: 90–100 "V2 Ready — ship it"; 75–89 "Good — fix the
-FAILs"; 50–74 "Needs work"; 0–49 "Slop — rebuild the identity first".
-The score counts only what the script checked — agent checks (identity,
-taste, live-link hover, mobile 375px) can lower it further. Open
-questions for Avinash: whether V2-300 is −15 total or −15 on top of −5;
-whether a Part A FAIL should fail the page outright (score 0); whether
-the grade bands are right. Do not change the formula until he locks it.
+is v1, locked 2026-12-01 — see `references/scoring.md` for the full
+text. Start at 100; FAIL −5, WARN −2; V2-300 (code breadcrumbs) −15
+total; Part A identity FAIL −10 each, and any Part A FAIL fails the
+page outright (score 0); floor 0. Grades: 90–100 "V2 Ready — ship it";
+75–89 "Good — fix the FAILs"; 50–74 "Needs work"; 0–49 "Slop —
+rebuild the identity first". The score counts only what the script
+checked — agent checks (identity, taste, live-link hover, mobile
+375px) can lower it further. Decided 2026-12-01: V2-300 −15 total;
+Part A FAIL → score 0; grade bands 90 / 75 / 50.
 
 What the sources offer, for the discussion: hallmark (FAIL/REFLEX/WAIVED/
 WARN/ANSWERED/NOTE; nothing ships with an open FAIL or REFLEX); impeccable
@@ -3506,10 +3505,10 @@ derivation trace still needs the agent's eye.
   same-origin data file the page re-reads at runtime is fine, and
   the baked HTML stays the no-JS fallback. If the data cannot load,
   show a real error state, never a dash. [FAIL] (dashboard)**
-- **V2-1124 — A missed, late or no-show state shown in red or amber
-  on a care dashboard. → Grey; one green does every signal. A missed
-  visit is an absence, not an alarm — red and amber are for states
-  that need action now. [FAIL] (dashboard)**
+- **V2-1124 — A missed, late or no-show state shown in grey (or with
+  no red/amber signal) on a care dashboard. → Red or amber; a missed
+  visit is an absence that needs action now — grey hides it, and the
+  one green does every signal. [FAIL] (dashboard)**
 - **V2-1125 — Workflow-health numbers shown with no source — a
   success rate, an execution count, an average time presented as if
   measured. → Label them demo display values or omit them; never
@@ -3816,14 +3815,16 @@ vibe defaults silently.
   tests)**
 - **V2-1163 — Hero/nav application: a recorded hero/nav pattern whose
   type is exactly an existing generator variant (hero: standard /
-  centered / split / editorial; nav: edge / centered / minimal) is
+  centered / split / editorial; nav: edge / centered / minimal /
+  sidebar / media-dropdown / floating-pill / command-palette) is
   applied to the build; any other type is a named gap ("no template
-  variant yet"), never silently remapped. [FAIL] (Avinash, §33 —
-  check: generate tests)**
-- **V2-1164 — Footer/CTA naming: footer/CTA patterns are named; the
-  standard footer/CTA renders until a variant exists — the gap is
-  named, never a wrong-industry pattern. [FAIL] (Avinash, §33 —
-  check: generate tests)**
+  variant yet"), never silently remapped. [FAIL] (Avinash, §33,
+  extended §34 — check: generate tests)**
+- **V2-1164 — Footer/CTA application: footer/CTA patterns are named
+  and applied when a template variant exists for them; where no
+  variant exists yet, the standard footer/CTA renders and the gap
+  is named, never a wrong-industry pattern. [FAIL] (Avinash, §33,
+  reworded §34 — check: generate tests)**
 - **V2-1165 — `v2 patterns` lookup: `v2 patterns [--industry
   <name>]` lists that industry's patterns (or all industries); an
   unknown industry exits 2. [FAIL] (Avinash, §33 — check: patterns
@@ -3833,6 +3834,122 @@ vibe defaults silently.
   defaults for that part and says so; it never borrows another
   industry's pattern silently. [FAIL] (Avinash, §33 — check:
   generate tests)**
+
+## Part Y — CollectUI patterns applied (§34, V2-1167–V2-1174)
+
+§33 recorded the CollectUI patterns and named them; §34 applies them.
+Every one of the five parts now has template variants built only from
+the recorded design's own layout/distinct fields — structure from the
+design, tokens from the page's own palette (never the source design's
+colours, never its example prices, stats or percentages). A part with
+no recorded pattern keeps vibe defaults and is named as a gap; a
+recorded pattern with no template variant yet is a named type gap.
+The Patterns line marks each part `<id> → <variant>` when applied,
+`<id> (named only)` when a type gap, `none recorded` when a gap.
+
+- **V2-1167 — Landing application: a recorded landing pattern with
+  a template variant is applied to the build (full-bleed-frame,
+  ribbon-dashboard, illustration-border, panel-hero,
+  black-type-hero, waitlist-photo-hero); a recorded landing with no
+  verifiable layout is a named gap, never a guessed template.
+  [FAIL] (Avinash, §34 — check: generate tests)**
+- **V2-1168 — Footer application: a recorded footer pattern with a
+  template variant is applied to the build (giant-wordmark,
+  newsletter-sitemap, band, landmark-band, cta-sitemap,
+  giant-striped-wordmark); a recorded footer with no variant yet is
+  a named gap. [FAIL] (Avinash, §34 — check: generate tests)**
+- **V2-1169 — CTA application: a recorded CTA pattern with a
+  template variant is applied to the build (button-pair,
+  pricing-offer, modal, banner-cards, progress-card,
+  approval-modal, duo-cards, terminal-hero, app-banner); a recorded
+  CTA with no variant yet is a named gap. [FAIL] (Avinash, §34 —
+  check: generate tests)**
+- **V2-1170 — Markers agree with the Patterns line: every applied
+  part carries `data-pattern="<pattern-id>"` and the variant on the
+  part's own attribute (`data-landing` on body, `data-hero` on the
+  hero section, `data-nav` on the header, `data-footer` on the
+  footer, `data-cta` on the CTA section); the line claims no
+  application the page does not render, and the page marks no
+  application the line does not claim. [FAIL] (Avinash, §34 —
+  check: check.mjs)**
+- **V2-1171 — Never the wrong industry's pattern (applied): a
+  rendered pattern id must belong to the build's industry in the
+  index; a rendered pattern from another industry is a FAIL.
+  [FAIL] (Avinash, §34 — check: check.mjs)**
+- **V2-1172 — No copied example data: a variant renders structure
+  only — never the recorded design's example prices, stats,
+  percentages or copy (e.g. the recorded $24/$39/$149 tiers, the
+  recorded 17% progress, the recorded $200 free credit); prices and
+  stats in the page are the client's own or clearly-marked
+  placeholders. [FAIL] (Avinash, §34 — check: check.mjs)**
+- **V2-1173 — Unverifiable layout is a named gap: where the recorded
+  layout cannot be verified from the library (no distinct structural
+  recipe), the build names the pattern as a type gap and fills the
+  part with vibe defaults — it never guesses a template. [FAIL]
+  (Avinash, §34 — check: generate tests)**
+- **V2-1174 — Variant templates use the page's own tokens: a
+  variant's colours, fonts and spacing come from the page's own
+  palette and theme, never from the source design's palette; the
+  structure is the design's, the tokens are the page's. [FAIL]
+  (Avinash, §34 — check: generate tests + dry runs)**
+
+## Part Z — Supplements patterns applied (§36, V2-1175–V2-1181)
+
+§34 wired the §33 main-file patterns; §36 wires the supplements
+file (the 5 supplement fills + the 23 further-live-pass fills and
+their 393 alternates). Same model as Part Y: structure from the
+recorded design's own layout/distinct fields, tokens from the
+page's own palette — never the source design's colours, never its
+example prices, stats or copy. The supplements file is overlaid on
+the main index at load time (V2-1180); the main file is never
+edited by the overlay. Alternates are registered by id so they
+apply when promoted, and change no build until then (V2-1181).
+
+- **V2-1175 — Landing application (supplements): a recorded
+  supplements landing pattern with a template variant is applied
+  to the build (product-grid, product-hero, framed-photo-hero,
+  phone-hero, photo-hero); a recorded landing with no verifiable
+  layout is a named gap, never a guessed template. [FAIL]
+  (Avinash, §36 — check: generate tests)**
+- **V2-1176 — Footer application (supplements): a recorded
+  supplements footer pattern with a template variant is applied to
+  the build (photo-sitemap, sitemap-columns,
+  giant-wordmark-newsletter); a recorded footer with no variant
+  yet is a named gap. [FAIL] (Avinash, §36 — check: generate
+  tests)**
+- **V2-1177 — Hero application (supplements): a recorded
+  supplements hero pattern with a template variant is applied to
+  the build (photo-phones, photo-trio, wireframe, photo); the
+  photo hero's overlay text sits on a token-driven scrim (the
+  page's dominant token over a secondary-token scrim), never on a
+  literal colour or a faked photo; a photo-trio renders the one
+  real photo in the first panel and labelled placeholders in the
+  other two — one theme photo never fakes three distinct panels.
+  [FAIL] (Avinash, §36 — check: generate tests)**
+- **V2-1178 — Nav application (supplements): a recorded
+  supplements nav pattern with a template variant is applied to
+  the build (toc, mega-menu, dual-sidebar, collapsible-sidebar);
+  the mega-menu's dropdown links each carry an icon, so the first-
+  impressions gate's nav-icons count holds; a recorded nav with no
+  verifiable layout is a named gap. [FAIL] (Avinash, §36 —
+  check: generate tests + type-map tests)**
+- **V2-1179 — CTA application (supplements): a recorded
+  supplements CTA pattern with a template variant is applied to
+  the build (image-card, newsletter-signup); a recorded CTA with
+  no verifiable layout is a named gap. [FAIL] (Avinash, §36 —
+  check: generate tests)**
+- **V2-1180 — Supplements overlay: the generator and the checker
+  read the merged index — the main file overlaid with the
+  supplements file. A supplements fill lands only on a null slot
+  and never overwrites a main-file pattern; a `supp-` id is a known
+  id in the checker the same way a `collectui-` id is. [FAIL]
+  (Avinash, §36 — check: patterns tests + check tests)**
+- **V2-1181 — Alternates registry: an unassigned alternate applies
+  only when promoted into a slot. Registering its id in the variant
+  maps records the match and changes no build — the variant is
+  consulted only for slot patterns, so an unpromoted alternate
+  stays a named gap. [FAIL] (Avinash, §36 — check: patterns
+  tests)**
 
 ## Not yet in the rules (pending verification)
 
