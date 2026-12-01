@@ -5,7 +5,7 @@
  * general rules a script can verify) against local files or a URL.
  * Judgment rules (identity, taste, "does it feel generic") are NOT run
  * here — they need the agent and the full rules file:
- * references/detection-rules.md (926 rules, v1).
+ * references/detection-rules.md (928 rules, v1).
  * Scoring formula v1 (LOCKED 2026-12-01 by Avinash — see
  * staging/references/scoring.md): start at 100; FAIL -5 each,
  * WARN -2 each; a V2-300 FAIL costs 15; a Part A identity FAIL costs

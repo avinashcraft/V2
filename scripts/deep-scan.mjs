@@ -256,6 +256,7 @@ ${shotLines}
 - Part W (V2-1146–V2-1159): the script checks V2-1146, V2-1154, V2-1155, V2-1158, V2-1159; the vibe audit checks V2-1147; the gate and generate tests check V2-1148–V2-1153, V2-1156, V2-1157. The agent still judges whether a motion recipe suits the design (V2-1150) and whether a supplied image is cropped right for its slot (V2-1154).
 - Part X (V2-1160–V2-1166): the script checks V2-1162; the generate tests check V2-1160, V2-1161, V2-1163, V2-1164 and V2-1166; the patterns tests check V2-1165. The agent still judges whether a recorded pattern's layout actually suits the brief (the recorded patterns are visual-unverified).
 - Part AA (V2-1182–V2-1185): the script checks the primary nav count (V2-1184) and strict tel patterns (V2-1182); the check tests check both, with grouped-nav and permissive-pattern fixtures. The agent still judges whether forms accept the variants users type (V2-1182), whether the page uses the patterns users already know (V2-1183), whether any ungrouped set outside the primary nav runs past seven items (V2-1184), and whether the page is appealing as a whole, not just correct (V2-1185).
+- Part AB (V2-1186–V2-1187): no script check covers either. The agent still judges whether one thing is staged as the focus of each beat (V2-1186) and whether the move's key poses were planned before the in-betweens were filled (V2-1187).
 - Confirm any WARN the script flagged as uncertain (gradient and glow calls it could not prove from computed styles alone).
 - Hover and 375px were covered by this scan (see the hover probe and the mobile screenshot above), so they are not listed as open agent checks.
 
@@ -871,6 +872,6 @@ if (jsonPath) {
   }
 }
 if (shots.length) console.log(`Screenshots written: ${shots.join(', ')}`);
-console.log('This scan covers the rendered page (real Chromium + axe-core, hover probe, 375px). It does not run the agent checks: identity (Part A), taste, the motion principles (Part G2), UX laws + appeal (Part AA), or the style-specific checks (Part M) unless a style is named. Scoring formula v1 is locked (2026-12-01) — see references/scoring.md.');
+console.log('This scan covers the rendered page (real Chromium + axe-core, hover probe, 375px). It does not run the agent checks: identity (Part A), taste, the motion principles (Part G2), UX laws + appeal (Parts AA–AB), or the style-specific checks (Part M) unless a style is named. Scoring formula v1 is locked (2026-12-01) — see references/scoring.md.');
 fail = fails > 0;
 process.exit(fail ? 1 : 0);
