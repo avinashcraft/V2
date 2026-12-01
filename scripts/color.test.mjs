@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,7 +19,19 @@ function runColor(args) {
 }
 
 function loadCombos() {
-  return JSON.parse(readFileSync(join(repoRoot, 'staging', 'references', 'color-combos.json'), 'utf8'));
+  // Same resolution as the runtime (scripts/color.mjs): repo references/
+  // first, staging layout as fallback — so the suite passes on a fresh
+  // clone, not only in the local staging tree.
+  const candidates = [
+    join(repoRoot, 'references', 'color-combos.json'),
+    join(repoRoot, 'staging', 'references', 'color-combos.json'),
+  ];
+  for (const file of candidates) {
+    if (existsSync(file)) {
+      return JSON.parse(readFileSync(file, 'utf8'));
+    }
+  }
+  throw new Error('color-combos.json not found (looked in references/ and staging/references/).');
 }
 
 test('color: "jet black" ranks black-led combos first', () => {

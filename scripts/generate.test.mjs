@@ -431,7 +431,9 @@ test('generate: --dashboard follows the design workflow in order (sitemap → st
   assert.match(html, /Design workflow \(Avinash, 2026-11-29\): sitemap → structure → colour → typography → animation → balance → final check\./);
   assert.match(html, /(Freshness: SKILLS-MAP\.md \d{4}-\d{2}-\d{2}, \d+ custom skills on disk at build time\.|Freshness: SKILLS-MAP\.md not found at build time — no live lookup faked\.)/);
   // The workflow section exists in the skill doc, same order, same seven steps.
-  const skill = readFileSync(join(repoRoot, 'staging', 'SKILL-v0.4.0.md'), 'utf8');
+  // Read the live skill doc (repo root), not the v0.4.0 staging snapshot —
+  // the snapshot is not in the repo, so the suite failed on a fresh clone.
+  const skill = readFileSync(join(repoRoot, 'SKILL.md'), 'utf8');
   assert.match(skill, /## Design workflow — sitemap to final check/);
   assert.match(skill, /\(1\) Sitemap[\s\S]*\(2\) Structure[\s\S]*\(3\) Colour[\s\S]*\(4\) Typography[\s\S]*\(5\) Animation[\s\S]*\(6\) Balance pass[\s\S]*\(7\) Final check/);
   assert.match(skill, /a build that\s+skips a step is not done/);
