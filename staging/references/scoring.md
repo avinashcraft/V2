@@ -80,6 +80,10 @@ score the script prints carries this label:
   easing (V2-959) and long durations (V2-962) only — the rest (squash,
   stagger, arcs, origins, timing feel, interruptible motion) need the
   agent's eye. Part G, V2-161: at most one entrance; headings must not settle.
+- UX laws + appeal (Part AA, V2-1182–V2-1185): the script checks the
+  primary nav count (V2-1184) and strict tel patterns (V2-1182) only —
+  familiar patterns (V2-1183), ungrouped sets elsewhere (V2-1184) and
+  appeal as a whole (V2-1185) need the agent's eye.
   Part U (V2-1128–V2-1137) is mechanical except the agent remainders:
   a button with no :active feedback at all (V2-1131), whether an
   animated action is a frequent one (V2-1132), and the worst-case data

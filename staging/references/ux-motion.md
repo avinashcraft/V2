@@ -51,6 +51,17 @@ answer to "kya nahi tha".
 | 19 | Peak-end rule | V2-174 bans redundant celebration toasts | The end of a flow deserves one real moment (checkmark draw, summary) + fix the most frustrating step first | V2-973 |
 | 20 | Frequency of use | V2-166 prefers-reduced-motion | The frequency half: frequent surfaces open almost instantly; only onboarding/celebrations may take time | V2-974 |
 
+### Added 2026-12-01 (4) — UX laws + appeal
+
+These four did not come from the ux-motion source — Avinash named them 2026-12-01 after the 20 were wired. They extend the same table: Postel, Jakob and Miller are UX laws that govern the same motion/feedback surface, and appeal is the twelfth animation principle. The rules live in `detection-rules-v1.md`, Part AA, V2-1182–V2-1185.
+
+| # | Principle | Rule |
+|---|-----------|------|
+| 21 | Postel's law (accept the variants users type; the generator's booking form already emits tel/email/date inputs with autocomplete; the script checks strict tel patterns) | V2-1182 |
+| 22 | Jakob's law (use the patterns users already know; the generator applies this through recorded CollectUI patterns) | V2-1183 |
+| 23 | Miller's law (ungrouped sets of seven or fewer; the script checks the primary nav) | V2-1184 |
+| 24 | Appeal (the page as a whole must be appealing, not just correct — the positive side of NO-GENERIC) | V2-1185 |
+
 ## Tensions resolved (not hidden)
 
 - **V2-163 vs V2-963:** V2-163 bans bounce/overshoot as the default
