@@ -1,10 +1,9 @@
-# V2 scoring — formula v1 (proposal, not locked)
+# V2 scoring — formula v1 (LOCKED 2026-12-01)
 
-Status: v0.4.0 — published 2026-11-30. This is a **proposal
-for Avinash to review and correct**, not a locked rule. Nothing here is
-decided until he says so. The script (`scripts/check.mjs`) implements
-exactly this formula behind the `--score` flag, so the formula and the
-script change together.
+Status: LOCKED 2026-12-01 by Avinash (his 7 answers, v0.4.0 final).
+The script (`scripts/check.mjs`) implements exactly this formula
+behind the `--score` flag, so the formula and the script change
+together.
 
 Sources: the severity of every rule (FAIL / WARN) is locked in
 `staging/detection-rules-v1.md` (Part A identity, Part J V2-300, Part O
@@ -21,13 +20,13 @@ Start at **100**.
 - Each WARN: **−2**
 - A V2-300 FAIL (code breadcrumbs, the strongest slop signal Avinash
   named): **−15** instead of −5. The 15 replaces the usual 5, it is
-  not added on top. Flag this for Avinash's review: if he meant −20
-  total, the script changes in one line.
+  not added on top. (Locked 2026-12-01: −15 total, Avinash's answer 1-A.)
 - A Part A identity FAIL (V2-001–V2-007): **−10** instead of −5, and
-  **any** Part A FAIL caps the final score at **49**, whatever the
-  arithmetic says. Identity is the first test: a page with no type
-  voice, spacing system or colour logic of its own cannot score above
-  "Slop", even if every mechanical check passes.
+  **any** Part A FAIL fails the page outright — final score **0**,
+  whatever the arithmetic says. Identity is the first test: a page
+  with no type voice, spacing system or colour logic of its own is a
+  fail, even if every mechanical check passes. (Locked 2026-12-01:
+  score 0, Avinash's answer 2-B; the old 49 cap is removed.)
 - Floor: **0**. The score never goes below zero.
 
 Worked example (verified 2026-11-26, `staging/fixtures/slop.html`):
@@ -69,7 +68,7 @@ score the script prints carries this label:
 
 - Identity (Part A, V2-001–V2-007): type voice, spacing system,
   colour logic, the swap test. The script checks V2-006 only as a
-  WARN (CSS blur passed off as glass), so the Part A cap never
+  WARN (CSS blur passed off as glass), so the Part A score-0 never
   triggers from the script alone today — the agent applies it.
 - Taste: whether the page feels generic.
 - Live-link hover: hover and focus states on real links and buttons,
@@ -120,6 +119,19 @@ score the script prints carries this label:
   design, never motion for motion's sake) and whether a supplied
   image is cropped right for its slot (V2-1154 — the script checks
   the ratio, not the crop).
+- CollectUI patterns application (Part Y, V2-1167–V2-1174): the script
+  checks V2-1170 (markers agree with the Patterns line), V2-1171
+  (never the wrong industry's pattern) and V2-1172 (no copied example
+  data). V2-1167–V2-1169 and V2-1173–V2-1174 are generator rules —
+  the generate tests check them, not the score. The agent still
+  judges whether a recorded pattern's layout actually suits the
+  brief (the recorded patterns are visual-unverified).
+- Supplements patterns application (Part Z, V2-1175–V2-1181): the
+  same split as Part Y — V2-1170–V2-1172 are script checks (the
+  checker reads the merged index, so `supp-` ids are known ids),
+  V2-1175–V2-1179 and V2-1180–V2-1181 are generator/registry rules,
+  checked by generate + patterns tests. The photo hero's token-
+  driven scrim (V2-1177) is a generator choice, not a score input.
 - Full page weight: in URL mode V2-193 measures the fetched HTML
   only, not images, fonts or scripts. Full asset weight needs the
   agent.
@@ -127,7 +139,7 @@ score the script prints carries this label:
   and `srcset` only.
 
 Any of these can lower the score further. A 92 that fails identity is
-not a 92 — it is capped at 49 by the Part A rule, and the agent says so
+not a 92 — it is 0 by the Part A rule, and the agent says so
 in the report.
 
 ## How to run it
@@ -163,12 +175,14 @@ Notes on these numbers:
   (a GitHub release tag URL) returns 404 on a real GET as well and
   looks genuinely dead.
 
-## Open points (for Avinash's review)
+## Decided (Avinash, 2026-12-01 — the 7 answers)
 
-- Is V2-300 −15 total, or −15 on top of the usual −5 (so −20)?
-- Is the Part A cap at 49 right, or should a Part A FAIL fail the
-  page outright (score 0)?
-- Are the grade bands (90 / 75 / 50) right?
+- V2-300 is −15 total (answer 1-A), not −20.
+- A Part A FAIL fails the page outright — score 0 (answer 2-B). The
+  49 cap is removed.
+- Grade bands stay 90 / 75 / 50 (answer 3-A).
+
+The remaining notes are unchanged mechanics, not open questions:
 - Numbered since 2026-11-26: button with no accessible name is V2-751
   and link with no text is V2-752 (both FAIL, Part N). The broken-link
   check still reports as `V2-LINK` (no numbered rule).
