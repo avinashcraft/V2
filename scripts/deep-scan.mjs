@@ -255,6 +255,7 @@ ${shotLines}
 - Part V (V2-1138–V2-1145): the script checks V2-1138–V2-1142; the landing gate checks V2-1143 and the generate tests check V2-1144–V2-1145. The agent still judges whether a bracket is a placeholder the user must fill (V2-1141) and whether a section set matches the brief (V2-1145).
 - Part W (V2-1146–V2-1159): the script checks V2-1146, V2-1154, V2-1155, V2-1158, V2-1159; the vibe audit checks V2-1147; the gate and generate tests check V2-1148–V2-1153, V2-1156, V2-1157. The agent still judges whether a motion recipe suits the design (V2-1150) and whether a supplied image is cropped right for its slot (V2-1154).
 - Part X (V2-1160–V2-1166): the script checks V2-1162; the generate tests check V2-1160, V2-1161, V2-1163, V2-1164 and V2-1166; the patterns tests check V2-1165. The agent still judges whether a recorded pattern's layout actually suits the brief (the recorded patterns are visual-unverified).
+- Part AA (V2-1182–V2-1185): the script checks the primary nav count (V2-1184) and strict tel patterns (V2-1182); the check tests check both, with grouped-nav and permissive-pattern fixtures. The agent still judges whether forms accept the variants users type (V2-1182), whether the page uses the patterns users already know (V2-1183), whether any ungrouped set outside the primary nav runs past seven items (V2-1184), and whether the page is appealing as a whole, not just correct (V2-1185).
 - Confirm any WARN the script flagged as uncertain (gradient and glow calls it could not prove from computed styles alone).
 - Hover and 375px were covered by this scan (see the hover probe and the mobile screenshot above), so they are not listed as open agent checks.
 
@@ -837,7 +838,7 @@ if (baselineMode) {
 
 console.log(`\nV2 deep scan ${VERSION}: ${target}`);
 if (!findings.length) {
-  console.log('No rendered findings. The judgment rules (identity, taste, motion principles, style-specific checks) still need the agent plus staging/detection-rules-v1.md.');
+  console.log('No rendered findings. The judgment rules (identity, taste, motion principles, UX laws + appeal, style-specific checks) still need the agent plus staging/detection-rules-v1.md.');
 } else {
   for (const f of findings) console.log(`${f.sev} ${f.rule} ${f.where}: ${f.msg}`);
 }
@@ -870,6 +871,6 @@ if (jsonPath) {
   }
 }
 if (shots.length) console.log(`Screenshots written: ${shots.join(', ')}`);
-console.log('This scan covers the rendered page (real Chromium + axe-core, hover probe, 375px). It does not run the agent checks: identity (Part A), taste, the motion principles (Part G2), or the style-specific checks (Part M) unless a style is named. Scoring formula v1 is a proposal waiting on Avinash\'s review. See staging/references/scoring.md.');
+console.log('This scan covers the rendered page (real Chromium + axe-core, hover probe, 375px). It does not run the agent checks: identity (Part A), taste, the motion principles (Part G2), UX laws + appeal (Part AA), or the style-specific checks (Part M) unless a style is named. Scoring formula v1 is locked (2026-12-01) — see references/scoring.md.');
 fail = fails > 0;
 process.exit(fail ? 1 : 0);

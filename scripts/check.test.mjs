@@ -286,6 +286,36 @@ describe('ux-motion: mechanical checks (V2-959, V2-962)', () => {
   });
 });
 
+describe('ux-laws: mechanical checks (V2-1182, V2-1184)', () => {
+  it('V2-1184 fires once on a primary nav with nine flat links', () => {
+    const r = runChecker([join(fixtures, 'miller-nav.html')]);
+    assert.equal(r.status, 0, `expected exit 0, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/WARN V2-1184/g) || []).length, 1, `expected exactly 1 WARN V2-1184:\n${r.stdout}`);
+    assert.match(r.stdout, /Summary: 0 FAIL, 1 WARN/, `expected "Summary: 0 FAIL, 1 WARN":\n${r.stdout}`);
+  });
+
+  it('V2-1184 stays silent on a grouped nav with nine links', () => {
+    const r = runChecker([join(fixtures, 'miller-nav-grouped.html')]);
+    assert.equal(r.status, 0, `expected exit 0, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/WARN V2-1184/g) || []).length, 0, `expected no WARN V2-1184:\n${r.stdout}`);
+    assert.match(r.stdout, /Summary: 0 FAIL, 0 WARN/, `expected "Summary: 0 FAIL, 0 WARN":\n${r.stdout}`);
+  });
+
+  it('V2-1182 fires once on a tel input with a digits-only pattern', () => {
+    const r = runChecker([join(fixtures, 'postel-tel.html')]);
+    assert.equal(r.status, 0, `expected exit 0, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/WARN V2-1182/g) || []).length, 1, `expected exactly 1 WARN V2-1182:\n${r.stdout}`);
+    assert.match(r.stdout, /Summary: 0 FAIL, 1 WARN/, `expected "Summary: 0 FAIL, 1 WARN":\n${r.stdout}`);
+  });
+
+  it('V2-1182 stays silent on a tel input with a permissive pattern', () => {
+    const r = runChecker([join(fixtures, 'postel-tel-ok.html')]);
+    assert.equal(r.status, 0, `expected exit 0, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+    assert.equal((r.stdout.match(/WARN V2-1182/g) || []).length, 0, `expected no WARN V2-1182:\n${r.stdout}`);
+    assert.match(r.stdout, /Summary: 0 FAIL, 0 WARN/, `expected "Summary: 0 FAIL, 0 WARN":\n${r.stdout}`);
+  });
+});
+
 describe('dashboard truth + motion tokens (V2-1123–V2-1137)', () => {
   const dashboard = (id) => join(fixtures, `dashboard-${id}.html`);
   const motionNew = (id) => join(fixtures, `motion-${id}.html`);

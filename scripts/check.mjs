@@ -5,7 +5,7 @@
  * general rules a script can verify) against local files or a URL.
  * Judgment rules (identity, taste, "does it feel generic") are NOT run
  * here — they need the agent and the full rules file:
- * references/detection-rules.md (922 rules, v1).
+ * references/detection-rules.md (926 rules, v1).
  * Scoring formula v1 (LOCKED 2026-12-01 by Avinash — see
  * staging/references/scoring.md): start at 100; FAIL -5 each,
  * WARN -2 each; a V2-300 FAIL costs 15; a Part A identity FAIL costs
@@ -665,6 +665,21 @@ function checkText(text, where) {
     for (const a of scriptless.matchAll(/<a\b[^>]*\bhref\s*=\s*"#([^"]+)"[^>]*>/gi)) {
       if (!a[1] || ids.has(a[1]) || !inNav(a.index)) continue;
       add('FAIL', 'V2-1127', `${where}:${lineOf(scriptless, a.index)}`, `Dashboard nav item "#${a[1]}" lands nowhere — every nav item needs a section it lands on, with scroll and scrollspy.`);
+    }
+  }
+  // V2-1184 — Miller's law: the primary nav is an ungrouped set of more
+  // than seven items. Only the first <nav> is checked (the primary nav);
+  // a footer sitemap comes later and is not the choice set. Grouped navs
+  // (nested <ul>/<ol> lists) are exempt, and so is a breadcrumb nav.
+  // Other ungrouped sets (filters, radio groups) are agent-checked.
+  {
+    const navMatch = scriptless.match(/<nav\b([^>]*)>([\s\S]*?)<\/nav>/i);
+    if (navMatch && !/breadcrumb/i.test(navMatch[1])) {
+      const navHtml = navMatch[2];
+      const hasGroups = /<(ul|ol)\b/i.test(navHtml);
+      const linkCount = [...navHtml.matchAll(/<a\b[^>]*>/gi)].length;
+      if (!hasGroups && linkCount > 7)
+        add('WARN', 'V2-1184', `${where}:${lineOf(scriptless, navMatch.index)}`, `Primary nav has ${linkCount} ungrouped links — Miller's law: keep any ungrouped set to seven or fewer, or chunk it into named groups.`);
     }
   }
   // V2-1128 — animation from scale(0). Reads parsed CSS, keyframe
@@ -1500,6 +1515,24 @@ function checkText(text, where) {
       || labelSpans.some(([s, e]) => m.index >= s && m.index < e);
     if (!named)
       add('FAIL', 'V2-681', `${where}:${lineOf(scriptless, m.index)}`, `Form input${id ? ` #${id}` : ''} has no label — add a <label> for it, or an aria-label.`);
+  }
+  // V2-1182 — Postel's law: a tel input whose pattern only allows bare
+  // digits rejects the variants users actually type (+91 prefix, spaces,
+  // brackets, dashes). The pattern is tested, not read: it fires only
+  // when the plain 10-digit number matches and none of the variants do.
+  // No pattern is fine (the browser + server accept the rest).
+  for (const m of scriptless.matchAll(/<input\b[^>]*>/gi)) {
+    const attrs = m[0];
+    const type = (attrs.match(/\btype\s*=\s*"([^"]*)"/i) || [, 'text'])[1].toLowerCase();
+    if (type !== 'tel') continue;
+    const pattern = (attrs.match(/\bpattern\s*=\s*"([^"]*)"/i) || [])[1];
+    if (!pattern) continue;
+    let re;
+    try { re = new RegExp(`^(?:${pattern})$`); } catch { continue; }
+    const plain = '9876543210';
+    const variants = ['+919876543210', '98765 43210', '98765-43210', '(022) 1234567'];
+    if (re.test(plain) && !variants.some((v) => re.test(v)))
+      add('WARN', 'V2-1182', `${where}:${lineOf(scriptless, m.index)}`, 'Tel input pattern only allows bare digits — Postel\'s law: accept the variants users type (+91 prefix, spaces, brackets, dashes), or drop the pattern.');
   }
   // V2-751 — button with no accessible name.
   for (const m of scriptless.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)) {
