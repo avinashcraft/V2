@@ -62,6 +62,15 @@ These four did not come from the ux-motion source — Avinash named them 2026-12
 | 23 | Miller's law (ungrouped sets of seven or fewer; the script checks the primary nav) | V2-1184 |
 | 24 | Appeal (the page as a whole must be appealing, not just correct — the positive side of NO-GENERIC) | V2-1185 |
 
+### Added 2026-12-01 evening (2) — staging + pose to pose
+
+Same evening, Avinash named nine animation principles to check; seven were already rules and these two were missing. They close the set: with them, all twelve Disney principles are named rules.
+
+| # | Principle | Rule |
+|---|-----------|------|
+| 25 | Staging the focus (one focal point per beat; everything else still and quiet) | V2-1186 |
+| 26 | Pose to pose (plan the key poses first; straight-ahead only for fluid, unpredictable motion) | V2-1187 |
+
 ## Tensions resolved (not hidden)
 
 - **V2-163 vs V2-963:** V2-163 bans bounce/overshoot as the default

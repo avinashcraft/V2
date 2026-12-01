@@ -84,6 +84,10 @@ score the script prints carries this label:
   primary nav count (V2-1184) and strict tel patterns (V2-1182) only —
   familiar patterns (V2-1183), ungrouped sets elsewhere (V2-1184) and
   appeal as a whole (V2-1185) need the agent's eye.
+- Staging + pose to pose (Part AB, V2-1186–V2-1187): no script check
+  covers either — which thing is focal, and whether poses were planned,
+  need the agent's eye. With these two, all twelve Disney principles
+  are named rules.
   Part U (V2-1128–V2-1137) is mechanical except the agent remainders:
   a button with no :active feedback at all (V2-1131), whether an
   animated action is a frequent one (V2-1132), and the worst-case data
