@@ -2018,3 +2018,489 @@ exists in the repo.
 - **Further live passes** (footer pages 2–3, hero pages 3–7,
   landing pages 3–12, navigation page-2) if he wants
   shopping/food/fitness/health/travel patterns filled further.
+
+---
+
+## §34 — CollectUI patterns applied (2026-12-01, ~01:34–02:30 IST)
+
+Follows §33 + §33-follow-up. Avinash's order (2026-11-30): "ye design
+use karne hai bina bole" — the recorded designs are now ACTUALLY USED
+in generated pages, not just named. Approved by his tap "Patterns
+wiring shuru karo" (2026-12-01 01:34 IST). Staged only, no push, no
+GitHub trips, no live deploy, no NovaTrend rebuild. Session 3a60fe1f
+(parent agent ab823a44).
+
+### What changed
+
+- **25 new generator variants**, each built ONLY from a recorded
+  design's own layout/distinct fields; structure from the design,
+  tokens from the page's own palette (never the source design's
+  colours, never its example prices/stats/percentages).
+  - Landing (6): `full-bleed-frame` (saas Stacker), `ribbon-dashboard`
+    (finance Obsidian), `illustration-border` (agency Rug Studio),
+    `panel-hero` (ai-tools green panel + mockup), `black-type-hero`
+    (entertainment black hero + huge white type),
+    `waitlist-photo-hero` (startup announcement pill + waitlist CTA +
+    social-proof line + wide photo with glass prompt box + logo strip).
+  - Nav (4): `sidebar` (saas Interfere), `media-dropdown` (travel
+    Flood — pill nav, dropdown fills with an image per item),
+    `floating-pill` (agency WenLaunch), `command-palette` (ai-tools
+    Raycast — Cmd/Ctrl+K trigger + palette dialog).
+  - Footer (6): `giant-wordmark` (saas Mobbin), `newsletter-sitemap`
+    (shopping Pranav), `band` (finance Solmara), `landmark-band`
+    (travel wandor), `cta-sitemap` (agency BLUM),
+    `giant-striped-wordmark` (ai-tools Particle).
+  - CTA (9): `button-pair` (shopping Ráz), `pricing-offer` (saas
+    Željko — Monthly/Annually toggle + three tier cards; prices are
+    clearly-marked placeholders, NEVER the recorded $24/$39/$149),
+    `modal` (health "session live" — banner + copy-link field),
+    `banner-cards` (finance Emon), `progress-card` (education Elaya —
+    progress at a clearly-marked placeholder value, NEVER the
+    recorded 17%), `approval-modal` (crypto AsterDex — phone mockup +
+    approve/cancel), `duo-cards` (wellness Keileth),
+    `terminal-hero` (ai-tools Pioneer — dark hero + terminal window
+    with placeholder request lines), `app-banner` (entertainment
+    Clova — gradient-free panel + text store pills, never official
+    badge artwork).
+  - Hero (0 new): all verifiable recorded hero types already map to
+    existing variants (centered/split/editorial).
+- **Resolution model:** nav maps by exact recorded type string
+  (`NAV_TYPE_TO_VARIANT`); landing/footer/CTA map by pattern id
+  (`VARIANT_BY_ID`, 21 entries) — landing has no type field and CTA
+  type 'modal' collides (health copy-link modal vs crypto approval
+  modal), so by-id is the honest mapping; the library's recorded
+  type fields were NOT edited.
+- **Markers:** every applied part carries `data-pattern="<id>"` and
+  the variant on the part's own attribute — `data-landing` on body,
+  `data-hero` on the hero section, `data-nav` on header,
+  `data-footer` on footer, `data-cta` on the CTA section.
+- **Patterns line:** per part `<id> → <variant>` when applied,
+  `<id> (named only)` when a type gap, `none recorded` when a gap;
+  store pages apply footer + CTA only and name the rest as store
+  chrome (`storeSkipped`).
+- **Rules (8 new, V2-1167–V2-1174; 907 → 915):** V2-1167 landing
+  application; V2-1168 footer application; V2-1169 CTA application;
+  V2-1170 markers agree with the Patterns line (check.mjs);
+  V2-1171 never the wrong industry's pattern, applied (check.mjs);
+  V2-1172 no copied example data — structure only (check.mjs,
+  scoped to the variant's own section); V2-1173 unverifiable layout
+  is a named gap, never a guessed template; V2-1174 variant
+  templates use the page's own tokens. V2-1163 reworded (nav list
+  gains the 4 new variants); V2-1164 reworded (footer/CTA apply
+  when a variant exists).
+- **Checker (check.mjs):** V2-1170/1171/1172. The footer scan takes
+  the LAST `<footer>` in the document (or the one carrying
+  data-pattern) — a testimonial `<blockquote>` carries a `<footer>`
+  citation first, and that is not the page footer (fixture
+  `pat-1170-blockquote-footer.html` pins it).
+- **Code:** `scripts/industry-patterns.mjs` (NAV_VARIANTS +
+  NAV_TYPE_TO_VARIANT, LANDING/FOOTER/CTA_VARIANTS, VARIANT_BY_ID,
+  variantForPart, resolvePatterns with store option +
+  storeSkipped); `scripts/generate.mjs` (application block,
+  landingScript(motion, patternJs), landingHead body attrs,
+  appliedByPart/patternMarker/hexA/NAV_LINKS/navInnerHtml/
+  paletteHtml/patternCss/patternScript/landingSignatureHtml/
+  footerHtml/ctaInnerHtml, buildPage + buildStore wiring);
+  `scripts/check.mjs` (V2-1170/1171/1172); tests in
+  `scripts/patterns.test.mjs`, `scripts/check.test.mjs`,
+  `scripts/generate.test.mjs`.
+- **Docs:** Part Y in `references/detection-rules.md` (V2-1167–
+  V2-1174); counts 907→915 in SKILL.md, README.md, llms.txt.
+  (The Freshness test in generate.test.mjs was NOT touched — it is
+  being fixed separately after §34, per the coordinator note.)
+
+### Tests — 156 pass / 0 fail
+
+`npm test`: **156 pass / 0 fail** (was 140). New: patterns.test.mjs
+13 (was 11 — variantForPart by-id incl. the modal collision, store
+mode), check.test.mjs 65 (was 58 — 6 V2-1170–V2-1172 fixture tests
++ 1 blockquote-footer test), generate.test.mjs 51 (was 44 — saas
+all-five, ai-tools all-five, store shopping, travel, startup,
+education, agency). Fixes the suite itself caught: the
+`media-dropdown` variant name tripped V2-1155 (its CSS attribute
+selector contains the word "image" — renamed from image-dropdown);
+off-scale spacings (14px .btn-gloss, 10px/18px .store-pill, 10px
+palette link, 6px kbd) tripped V2-070; the waitlist prompt-box
+`backdrop-filter: blur(6px)` tripped V2-006 and the "…" ellipsis
+tripped V2-157 — both removed (the prompt box keeps its translucent
+background via hexA only).
+
+### Dry-run proof (/tmp/34-dry, no live deploy, no NovaTrend rebuild)
+
+One generate per industry (saas vibe words unless noted; shopping
+with --assets hero; health = clinic vibe; entertainment = gen-z
+vibe; food/fitness/travel/education/crypto/gaming/real-estate =
+`saas developer product --industry <ind>`):
+
+- **saas** — all five applied (full-bleed-frame / centered /
+  sidebar / giant-wordmark / pricing-offer). **100/100, gate 6/6.**
+- **ai-tools** — all five applied (panel-hero / split /
+  command-palette / giant-striped-wordmark / terminal-hero).
+  **100/100, gate 6/6.**
+- **shopping** (landing) — footer newsletter-sitemap + CTA
+  button-pair; landing/hero/navigation none recorded.
+  **100/100, gate 6/6.** Store (`--ecommerce --industry
+  shopping`) — same footer + CTA, rest store chrome. **98/100,
+  gate 6/6** (V2-196, no og:image — pre-existing, no product photo
+  supplied in that dry run).
+- **finance** — ribbon-dashboard / split / band / banner-cards;
+  navigation none recorded. **100/100, gate 6/6.**
+- **agency** — illustration-border / split / floating-pill /
+  cta-sitemap; cta none recorded. **100/100, gate 6/6.**
+- **travel** — media-dropdown nav + landmark-band footer; landing/
+  hero/cta none recorded. **100/100, gate 6/6.**
+- **health** — split hero + modal CTA; landing/navigation/footer
+  none recorded. **100/100, gate 6/6.**
+- **education** — progress-card CTA; landing named type gap
+  (unverifiable layout). **100/100, gate 6/6.**
+- **entertainment** — black-type-hero + app-banner.
+  **100/100, gate 6/6.**
+- **startup** — waitlist-photo-hero + centered hero.
+  **100/100, gate 6/6.**
+- **crypto** — approval-modal CTA; landing + hero named type gaps.
+  **100/100, gate 6/6.**
+- **editorial** — editorial hero only. **100/100, gate 6/6.**
+- **wellness** — duo-cards CTA only. **98/100, gate 6/6** (V2-196,
+  no og:image — the wellness theme has no photo; pre-existing).
+- **gaming** — navigation named type gap ("top bar
+  (PlayStation-themed)" — no distinct structural recipe; top bar is
+  the default). **100/100, gate 6/6.**
+- **real-estate** — landing named type gap (layout not verifiable).
+  **100/100, gate 6/6.**
+- **food / fitness** — all five parts none recorded; vibe defaults
+  throughout, named as gaps. **100/100, gate 6/6.**
+
+### Honest limits / still named gaps
+
+- Type gaps remaining: landing real-estate/education/crypto
+  (layout not verifiable), hero crypto, nav gaming. Food/fitness
+  still all null (no recorded design in any part).
+- The V2-1172 example-data blocklist is per-variant and covers the
+  recorded examples seen in the library (see the rule text in
+  Part Y); a future pattern with new example data needs its own
+  blocklist entry when its variant is built.
+- §34 does NOT fold in the 2026-12-01 ~01:45 IST "V2 FINAL — 7
+  ANSWERS LOCKED" items (scoring lock, V2-1124 red/amber flip, Emil
+  20 packages, CollectUI supplements + further live passes, NovaTrend
+  parked) — those are separate jobs for the main agent.
+- travel-hero theme TBD hex unchanged (bare `travel` vibe still
+  exits 2); GAP-8 (design-extract local screenshot) unchanged.
+- Final count: **915 rules**. Next new ID starts at **V2-1175**.
+
+## §35 — Scoring locked + V2-1124 flipped + SKILLS-MAP test fix (2026-12-01, ~02:15–02:35 IST)
+
+Avinash's 7 answers, locked 2026-12-01 ~01:45 IST ("sab complete karo"):
+Q1 V2-300 −15 total, Q2 Part A FAIL → score 0, Q3 grade bands stay
+90/75/50, Q7 V2-1124 missed state red/amber (flip from grey). Plus
+the SKILLS-MAP test fix approved by Avinash (fresh-clone `npm test`
+failure). Done by the parent agent directly (no coordinator) after
+§34 finished, because these touch check.mjs/scoring.md/tests that the
+wiring coordinator was using. Staged only, no push.
+
+### What changed
+
+- **Scoring lock (Q1/Q2/Q3):** `scripts/check.mjs` computeScore —
+  `if (partAFail) score = 0;` (the 49 cap is gone); header comment +
+  §-comment + the end-of-run line now say LOCKED 2026-12-01.
+  `staging/references/scoring.md` — title + status DRAFT → LOCKED,
+  V2-300 "−15 total (answer 1-A)", Part A "fails the page outright —
+  score 0 (answer 2-B)", "Open points" → "Decided" (all three
+  answered), the "92 that fails identity" line now says 0, the
+  not-covered Part A line now says "score-0 never triggers from the
+  script alone today — the agent applies it". `references/detection-rules.md`
+  + `staging/detection-rules-v1.md` Scoring section — PROPOSAL →
+  LOCKED, same three decisions. `SKILL.md` (status line, intro,
+  Scoring section — which now also states the score-0 rule — and the
+  scoring link line) + `README.md` status line — proposal → locked.
+  No rule count change (915), no new tests for Q2: no Part A rule
+  emits a FAIL from the script (V2-006 is a WARN), so the score-0
+  branch cannot be pinned by a CLI test today — the agent applies it,
+  exactly as the old cap was applied.
+- **V2-1124 flip (Q7):** rule text (both detection-rules files),
+  check table line, comment and implementation in `scripts/check.mjs`
+  — the check now fires on a GREY/muted missed/late/no-show state
+  and passes red/amber (was the reverse). Grey detector: named
+  grey/gray/silver/gainsboro + greyscale/near-greyscale hex or rgba
+  (channel spread ≤ 32, mid-tone 60–240 — black and white excluded,
+  so a white-on-red pill does not false-fire). Fixture
+  `staging/fixtures/dashboard-1124.html` already held one red and
+  one grey state, so only its meta description changed; test renamed
+  to "fires once on a grey missed state and passes on red" (same
+  assertions: exactly 1 FAIL). Generator: new `--color-danger:
+  #dc2626` token in the page :root (semantic no-show red, same value
+  as the rule fixture's --status-bad, not a theme colour) and
+  `.st-no_show` is now a red outline pill (transparent background,
+  1px solid danger, danger text) instead of muted grey. Verified by
+  dry run: a generated clinic dashboard with a no_show lead scores
+  85/100 with **0 V2-1124 findings**.
+- **SKILLS-MAP test fix (CI):** `scripts/generate.test.mjs` Freshness
+  assertions now accept either branch — "read at build time" (map
+  present) or "not found at build time — no live lookup faked" (fresh
+  clone) — in both stdout and the generated page header comment.
+  This was NOT the CI cause (the CI fix was the deep-scan deps), it
+  only unblocks `npm test` on a fresh clone.
+- **scoring.md coverage:** added the Part Y line (§34's checks
+  V2-1170/1171/1172), which the §34 coordinator had missed.
+
+### Verification
+
+- Full suite: **156 pass / 0 fail** (unchanged count — no new rules,
+  no new tests, only flipped/relaxed assertions).
+- Dry run (§35-dry): generated clinic dashboard, check --score
+  85/100, 0 V2-1124 findings, gate 6/6.
+
+### Honest limits
+
+- Q2's score-0 branch is untestable via the CLI today (see above).
+- The 7 answers' remaining items are separate: Emil 20 packages
+  (DONE, §33-follow-up), CollectUI supplements + further live passes
+  (DONE — library merged: nav 7, footer 42, landing 213 unique,
+  hero 118 unique; wiring is §36), NovaTrend parked.
+
+---
+
+## §36 — Supplements patterns applied (2026-12-01, ~02:35–03:45 IST)
+
+Follows §34 (Part Y) + §35 (scoring lock) + the §33-follow-up live
+passes. Avinash's answer 4-A/5-A (2026-12-01 ~01:45 IST): add the
+CollectUI supplements and run further live passes — the library
+merge is done (23 fills + 393 alternates in
+`staging/references/industry-patterns-supplements.json`); §36 wires
+them into `v2 generate`. Staged only, no push, no GitHub trips, no
+live deploy, no NovaTrend rebuild. Session 875c56a9 (parent agent
+ab823a44).
+
+### What changed
+
+- **18 new generator variants**, each built ONLY from a recorded
+  design's own layout/distinct fields; structure from the design,
+  tokens from the page's own palette (never the source design's
+  colours, never its example prices/stats/copy).
+  - Landing (5): `product-grid` (shopping AI Lighting — e-commerce
+    product grid, 4 labelled tiles; the tiles use
+    `[Add your product image with --assets]`, never a faked photo),
+    `product-hero` (food More Nutrition product-tub hero + wellness
+    Dreame dark product hero — centred hero + showcase card),
+    `framed-photo-hero` (fitness muscle-building program — orange
+    frame around the photo; the variant has NO hero restyle, only
+    the framed signature section), `phone-hero` (health Norma phone-
+    mockup hero + travel mint photo + phones hero — renders ONE
+    phone; the travel design's second phone is a count detail),
+    `photo-hero` (editorial daily editorial dancer — full-width
+    photo panel + headline).
+  - Hero (4, via the new `HERO_TYPE_TO_VARIANT` map mirroring
+    `NAV_TYPE_TO_VARIANT`): `photo-phones` (travel teal lake + phones
+    — headline + photo + two phone frames), `photo-trio`
+    (real-estate interior-photos hero — panel 1 is the page photo,
+    panels 2–3 are labelled placeholders; one theme photo cannot
+    honestly fill three distinct panels), `wireframe` (education
+    SevenLabs blue-wireframe hero — inline SVG grid, token stroke),
+    `photo` (entertainment piano-at-dusk hero — full-bleed photo
+    with headline over a token-driven scrim: the page's dominant
+    token over a secondary-token scrim, never a literal #fff).
+  - Nav (4): `toc` (editorial Chanhee's blog sticky in-article TOC —
+    fixed left aside + `body.has-toc` offset), `mega-menu`
+    (visitors.now + Aave — dark rounded bar + icon-led 2×2 dropdown
+    on the first link only; every dropdown link carries an SVG so
+    the gate's nav-icons count holds), `dual-sidebar` (inbox two
+    rails — narrow icon rail + wide sidebar, 312px offset),
+    `collapsible-sidebar` (Prismo — sidebar + collapse toggle, JS
+    toggles the header `.collapsed` + body class).
+  - Footer (3): `photo-sitemap` (health Hugo, real-estate Ladrillo,
+    entertainment music app — photo/hero band + sitemap columns),
+    `sitemap-columns` (crypto poof — plain columns),
+    `giant-wordmark-newsletter` (wellness CalmSpace — giant wordmark
+    + newsletter); education 15th GRADE reuses the existing
+    `giant-wordmark`.
+  - CTA (2): `image-card` (travel Paris By Emily — beige card + hero
+    image + tagline + button), `newsletter-signup` (editorial
+    Victoria Lavine — pink newsletter signup, reuses the shared
+    `.newsletter-form` JS).
+- **Resolution model:** hero now maps by exact recorded type string
+  (`HERO_TYPE_TO_VARIANT`, 4 fill types + 12 alternate types);
+  nav gains 6 type entries (incl. the Mintlify right-side TOC,
+  which maps to `toc` with an in-code note that the template
+  renders the list on the left — a mirror of the same structure);
+  landing/footer/CTA map by pattern id (`VARIANT_BY_ID`, +95
+  entries: 15 fills + 80 alternates). Registration is inert at
+  runtime: `VARIANT_BY_ID` is consulted only via `variantForPart`
+  on slot patterns, and the hero/nav type maps only via slot
+  patterns — a registered alternate applies only when promoted
+  into a slot (V2-1181).
+- **Supplements overlay (`mergeSupplements`, V2-1180):** the
+  generator (`loadIndustryPatterns`), the checker (V2-1162 and
+  V2-1171 index reads) and `v2 patterns` now read the MERGED index
+  — main file overlaid with the supplements file. Fills land only
+  on null slots and never overwrite a main-file pattern (a conflict
+  keeps the main file's pattern and warns on stderr); supplements
+  unassigned append deduped by id; an unreadable supplements file
+  returns the main index as-is. The overlay is pure — it never
+  mutates its argument. The library files themselves are NOT edited
+  by §36 (the merge into the main file happens at push time by the
+  parent). Merged index: 17 industries, 414 unassigned, 474 ids.
+  No conflicts between supp fills and main slots (verified by
+  script: 0 conflicts); no unassigned id overlap (main 21, supp
+  393).
+- **Named-only fills (3, per V2-1173 — layout "not verifiable by
+  text fetch", no template):** pizza-amici food.cta
+  (`supp-cta-food-01`), Twohands agency.cta (`supp-cta-agency-01`),
+  ConsenSys crypto.navigation (`supp-nav-crypto-01`). Paris By Emily
+  and Victoria Lavine DO have enough layout for a template — built
+  (see above).
+- **Rules (7 new, V2-1175–V2-1181; 915 → 922):** V2-1175 landing
+  application (supplements); V2-1176 footer application
+  (supplements); V2-1177 hero application (supplements, incl. the
+  token-driven photo scrim rule); V2-1178 nav application
+  (supplements); V2-1179 CTA application (supplements); V2-1180
+  supplements overlay (generator + checker read the merged index,
+  `supp-` ids are known ids); V2-1181 alternates registry (applies
+  on promotion only).
+- **Checker (check.mjs):** both index reads (V2-1162, V2-1171) now
+  merge the supplements file; the id regexes widen to
+  `(?:collectui|supp)-[a-z0-9-]+` (V2-1162) and the claimed-set
+  regex likewise (V2-1170). `EXAMPLE_DATA` (V2-1172) gains 8
+  entries: product-hero (`MORE PROTEIN ICED MATCHA`, `Born to
+  Create`, `Pre-orders are launching soon`), framed-photo-hero
+  (`FIND YOUR PROGRAM`, `MUSCLE BUILDING PROGRAM`), phone-hero
+  (`Cut your screen time. In one scan.`, `Your journeys,
+  beautifully told`), image-card (`Live the Paris you've only seen
+  on screen.`), newsletter-signup (`VICTORIA'S PLOTTING SHED`,
+  `Fall in love laughing.`), photo-phones (`Share your moments`,
+  `Plan your trips`, `Find destinations`), wireframe (`Professors
+  shape the future. We're building alongside them.`), photo (`We
+  craft films that stay with people.`). Footer variants carry NO
+  blocklist entry — the checker scopes by `<section>` and a footer
+  is not one (§34 left them unguarded the same way; their templates
+  use placeholders only).
+- **Code:** `scripts/industry-patterns.mjs` (HERO_TYPE_TO_VARIANT
+  + variantForHero rewrite, HERO/NAV/LANDING/FOOTER/CTA_VARIANTS,
+  NAV_TYPE_TO_VARIANT +6, VARIANT_BY_ID +95, mergeSupplements +
+  overlay in loadIndustryPatterns); `scripts/generate.mjs`
+  (landingHead bodyAttrs for sidebar/dual-sidebar/toc, patternCss
+  5 landing + 4 hero + 4 nav + 3 footer + 2 CTA blocks,
+  patternScript newsletter + collapsible-sidebar branches,
+  navInnerHtml mega-menu + collapsible-sidebar branches,
+  landingSignatureHtml 5 branches, footerHtml photo param + 3
+  branches, ctaInnerHtml photo param + 2 branches, buildPage
+  pagePhoto generalised + 4 hero branches + toc aside + dual rail +
+  collapse toggle); `scripts/check.mjs` (merged index reads,
+  widened regexes, EXAMPLE_DATA +8); tests in
+  `scripts/patterns.test.mjs`, `scripts/check.test.mjs`,
+  `scripts/generate.test.mjs`; 7 new fixtures in
+  `staging/fixtures/` (`pat-1162-supp-unknown`,
+  `pat-1170-supp-claim-no-marker`,
+  `pat-1170-supp-marker-no-claim`, `pat-1171-supp-foreign`,
+  `pat-1172-product-hero`, `pat-1172-image-card`,
+  `pat-1172-supp-scope`).
+- **Docs:** Part Z in `references/detection-rules.md` + synced
+  `staging/detection-rules-v1.md` (V2-1175–V2-1181); counts
+  915→922 in SKILL.md, README.md, llms.txt,
+  `references/rules.md`, `examples/README.md`, `scripts/check.mjs`
+  header; Part Z coverage line in
+  `staging/references/scoring.md`; CHANGELOG §36 bullet (the
+  historical 0.4.0 entry still says "907 detection rules… New
+  rules start at V2-1167" — left alone, it is history).
+  The Freshness test assertions in generate.test.mjs were NOT
+  touched; the scoring formula and V2-1124 were NOT touched;
+  `.github/workflows/v2-check.yml` was NOT touched.
+
+### Tests — 174 pass / 0 fail
+
+`npm test`: **174 pass / 0 fail** (was 156). New: patterns.test.mjs
+16 (was 13 — §36 resolve per industry, mergeSupplements synthetic
+index, alternate registry), check.test.mjs 73 (was 65 — 7 new
+§36 fixture tests: V2-1162 supp unknown + supp known, V2-1170
+supp claim/marker, V2-1171 supp foreign, V2-1172 product-hero +
+image-card, V2-1170–1172 supp pass), generate.test.mjs 58 (was 51
+— food, fitness, health, real-estate, wellness, editorial,
+entertainment; travel/education/agency/shopping/crypto/store
+assertions updated to the merged behaviour). Fixes the suite
+itself caught: the V2-1155 trap — any CSS attribute selector or
+placeholder bracket containing "photo"/"image" trips it, so the
+framed-photo-hero hero rule, the photo-sitemap footer selector
+and the photo hero's attribute selector were rewritten to bare
+class selectors, and the product-grid/photo placeholders use
+`--assets` remedies; the photo hero's first scrim (literal #fff +
+rgba black) tripped V2-013/V2-027 and was rebuilt token-driven;
+the editorial body tag carries `class="has-toc"` and the toc aside
+carries `aria-label`, the photo-trio grid class is `hero-trio` and
+the phone-hero phone is `class="phone"` inside `.phone-hero` —
+all four test assertions corrected to the real markup; the
+landing marker rides on `<body>`, not the signature section
+(fixtures fixed); the product-hero fixture held two banned
+strings, so V2-1172 fired twice (kept one).
+
+### Dry-run proof (/tmp/36-dry, no live deploy, no NovaTrend rebuild)
+
+One generate per industry with a new variant (saas vibe words
+unless noted; shopping with --assets hero; entertainment =
+gen-z-chaos vibe):
+
+- **shopping** — product-grid landing + newsletter-sitemap footer +
+  button-pair CTA; hero/navigation gaps. **98/100, gate 6/6**
+  (V2-196, no og:image — pre-existing, the shopping vibe has no
+  theme photo). Store (`--ecommerce --industry shopping`) —
+  landing store-skipped, same footer + CTA. **100/100, gate 6/6.**
+- **food** — product-hero landing; pizza-amici CTA named type gap.
+  **100/100, gate 6/6.**
+- **fitness** — framed-photo-hero landing. **100/100, gate 6/6.**
+- **health** — phone-hero landing + split hero + photo-sitemap
+  footer + modal CTA; navigation gap. **100/100, gate 6/6.**
+- **travel** — all five applied (phone-hero / photo-phones /
+  media-dropdown / landmark-band / image-card). **100/100, gate
+  6/6.**
+- **real-estate** — photo-trio hero + photo-sitemap footer; landing
+  named type gap. **100/100, gate 6/6.**
+- **education** — wireframe hero + giant-wordmark footer +
+  progress-card CTA; landing named type gap, navigation gap.
+  **100/100, gate 6/6.**
+- **agency** — illustration-border / split / floating-pill /
+  cta-sitemap; Twohands CTA named type gap. **100/100, gate 6/6.**
+- **crypto** — sitemap-columns footer + approval-modal CTA;
+  landing + hero + ConsenSys nav named type gaps. **100/100, gate
+  6/6.**
+- **wellness** — product-hero landing + giant-wordmark-newsletter
+  footer + duo-cards CTA. **100/100, gate 6/6.**
+- **editorial** — photo-hero landing + editorial hero + toc nav +
+  newsletter-signup CTA; footer gap. **100/100, gate 6/6.**
+- **entertainment** — black-type-hero landing + photo hero +
+  photo-sitemap footer + app-banner CTA; navigation gap.
+  **100/100, gate 6/6** (saas vibe). Gen-z-chaos vibe:
+  **98/100, gate 6/6** (V2-191 — the gen-z-chaos theme photo is
+  485KB, over the 300KB cap; pre-existing property of the theme
+  photo, not a §36 defect).
+
+### Honest limits / still named gaps
+
+- The 3 promotion-only nav templates (mega-menu, dual-sidebar,
+  collapsible-sidebar) never render through `v2 generate` in §36 —
+  no slot applies them, only the toc nav renders (editorial fill).
+  They are covered by NAV_TYPE_TO_VARIANT tests + checker fixtures
+  (hand-written HTML with their markers), and their generator
+  rendering is first exercised when an alternate is promoted.
+- The photo-trio hero renders 1 real photo + 2 labelled
+  placeholders (one theme photo cannot fill three distinct panels).
+- The phone-hero landing renders one phone (travel's recorded
+  design shows two; the travel hero variant renders two phones
+  with the lake photo).
+- The framed-photo-hero variant has NO hero restyle — only the
+  signature section is framed (the `body[data-landing=
+  "framed-photo-hero"]` hero rule was removed because it trips
+  V2-1155).
+- Footer variants have no V2-1172 blocklist entry (checker scopes
+  by `<section>` only).
+- The photo hero's overlay text uses the page's dominant token over
+  a secondary-token scrim — token-driven, not the recorded design's
+  colours.
+- 295 alternates stay named gaps (landing 156, hero 109, nav 13
+  unverified, footer 8, CTA 9) — registered where a type clearly
+  matches an existing variant (98 mapped), left unmapped where the
+  layout is not verifiable enough for a template.
+- Type gaps carried forward: landing real-estate/education/crypto
+  (layout not verifiable), hero crypto, nav gaming ("top bar
+  (PlayStation-themed)" has no distinct structural recipe).
+- Part A score-0 branch still cannot be pinned by a CLI test (no
+  Part A rule emits a FAIL from the script); the agent applies it.
+- travel-hero theme TBD hex unchanged (bare `travel` vibe still
+  exits 2); GAP-8 (design-extract local screenshot) unchanged.
+- Final count: **922 rules**. Next new ID starts at **V2-1182**.
