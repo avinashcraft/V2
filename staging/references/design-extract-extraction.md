@@ -33,7 +33,7 @@ rulebook. It measures; it does not judge taste. V2 stays the judge.
 Verified firsthand in the repo root (`LICENSE`, copyright Manavarya
 Singh, 2024) and in `package.json` (`"license": "MIT"`). MIT allows
 use, copying, modification and distribution with the copyright notice
-kept. V2 takes ideas in fresh words, as with hallmark and stop-slop,
+kept. V2 takes ideas in fresh words, as with the theme library and stop-slop,
 so the licence is a non-issue. The repo also carries sponsor banners
 (Atlas Cloud, Bloome, Infistar) in its README — advertising, not a
 licence condition; Enma ignores them.

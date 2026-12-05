@@ -1,5 +1,5 @@
 {
-  "harvest": "2026-11-30, live browser (cloud): 179 designs \u2014 landing 36 (pages 1\u20132 of 12, ~288), hero 30 (page 1 + first 6 of page 2 of 7, 168), navigation 25 (page 1 + first card of page 2 of 2, 32), footer 24 (page 1 of 3), CTA 35 (both pages, category total), mobile menu 13 + header navigation 16 (both full). All designs seen live; no hex and no font family is stated anywhere on CollectUI (0 sampled). \u00a733 text-fetch record (23 designs, search-snippet-only / third-party-sheet) retained in unassigned except collectui-landing-page-c5a82260, which moved into agency.landing as collectui-landing-agency-01.",
+  "harvest": "2026-11-30, live browser (cloud): 179 designs — landing 36 (pages 1–2 of 12, ~288), hero 30 (page 1 + first 6 of page 2 of 7, 168), navigation 25 (page 1 + first card of page 2 of 2, 32), footer 24 (page 1 of 3), CTA 35 (both pages, category total), mobile menu 13 + header navigation 16 (both full). All designs seen live; no hex and no font family is stated anywhere on pattern library (0 sampled). §33 text-fetch record (23 designs, search-snippet-only / third-party-sheet) retained in unassigned except pattern library-landing-page-c5a82260, which moved into agency.landing as pattern library-landing-agency-01.",
   "industries": [
     {
       "aliases": [
@@ -13,48 +13,46 @@
       ],
       "id": "shopping",
       "name": "Shopping / eCommerce",
-      "notes": "Live-browser harvest 2026-11-30: footer + CTA recorded. Landing/hero/navigation still unrecorded \u2014 no confirmed shopping design appeared in the 36 landings, 30 heroes or 25 navigations (closest landing is silkarthouse #21, selling unverified).",
+      "notes": "Live-browser harvest 2026-11-30: footer + CTA recorded. Landing/hero/navigation still unrecorded — no confirmed shopping design appeared in the 36 landings, 30 heroes or 25 navigations (closest landing is silkarthouse #21, selling unverified).",
       "patterns": {
         "cta": {
-          "collectui_url": "https://collectui.com/designs/cta-ui-design-inspiration/cf88f387-eab4-41a8-b796-f92799813006",
           "distinct": "Skeuomorphic glossy gel \"Order Now\" buttons (orange + silver) stacked in a purple dashed frame.",
-          "id": "collectui-cta-shopping-01",
+          "id": "pat-cta-shopping-01",
           "industry": "shopping",
           "layout": "Centred column inside a purple dashed rounded frame; two stacked glossy pill buttons.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/cta-ui-design-inspiration/cf88f387-eab4-41a8-b796-f92799813006",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Button",
             "CTA"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "R\u00e1z @Razthedesigner",
           "title": "Skeuomorphic exploration for a logistic project",
           "cta_type": "inline (button pair)",
-          "source_link": "https://x.com/Razthedesigner/status/2056486927453274137"
+          "source_link": "https://x.com/Razthedesigner/status/2056486927453274137",
+          "gallery_url": null
         },
         "footer": {
-          "collectui_url": null,
           "distinct": "Deep-blue 'sequel' footer by Pranav: newsletter + sitemap columns under a mountain line-art band.",
-          "id": "collectui-footer-shopping-01",
+          "id": "pat-footer-shopping-01",
           "industry": "shopping",
           "layout": "Newsletter + sitemap columns, deep-blue band, mountain line-art.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Footer"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Pranav",
           "title": "sequel",
           "footer_type": "newsletter + sitemap, deep-blue band",
-          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category)."
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category).",
+          "gallery_url": null
         },
         "hero": null,
         "landing": null,
@@ -79,14 +77,13 @@
       "notes": "Live-browser harvest 2026-11-30: all five parts recorded.",
       "patterns": {
         "cta": {
-          "collectui_url": "https://collectui.com/designs/cta-ui-design-inspiration/03ae6c32-6111-43f3-8ef1-65ff0705d9cc",
-          "distinct": "SaaS pricing section by \u017deljko: three tiers, middle Gold tier highlighted in blue gradient with a \"Most popular\" badge, Monthly/Annually toggle.",
-          "id": "collectui-cta-saas-01",
+          "distinct": "SaaS pricing section by Željko: three tiers, middle Gold tier highlighted in blue gradient with a \"Most popular\" badge, Monthly/Annually toggle.",
+          "id": "pat-cta-saas-01",
           "industry": "saas",
           "layout": "Centred white section, blue PRICING pill, Monthly/Annually toggle (Annually on), \"No credit card required.\", three cards: SILVER $24/month, GOLD $39/month \"Most popular\" (blue gradient), AGENCIES $149/month.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/cta-ui-design-inspiration/03ae6c32-6111-43f3-8ef1-65ff0705d9cc",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Pricing",
             "Card",
@@ -94,90 +91,86 @@
             "CTA"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "\u017deljko @byzeljko",
           "title": "Website design for SaaS startup",
           "cta_type": "pricing-offer",
-          "source_link": "https://x.com/byzeljko/status/2054956094825378218"
+          "source_link": "https://x.com/byzeljko/status/2054956094825378218",
+          "gallery_url": null
         },
         "footer": {
-          "collectui_url": null,
           "distinct": "Mobbin footer by Jiho Lim: giant cropped wordmark (the dominant footer pattern in the harvest).",
-          "id": "collectui-footer-saas-01",
+          "id": "pat-footer-saas-01",
           "industry": "saas",
           "layout": "Giant cropped wordmark footer.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Footer"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Jiho Lim",
           "title": "Mobbin",
           "footer_type": "giant cropped wordmark",
-          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category)."
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category).",
+          "gallery_url": null
         },
         "hero": {
-          "collectui_url": "https://collectui.com/designs/hero-section-ui-design-inspiration/17f107c0-8347-49d4-8de4-49640127ad36",
           "distinct": "Notes app hero by Ayda Oz: dark graph-of-notes visual with three function cards under the headline.",
-          "id": "collectui-hero-saas-01",
+          "id": "pat-hero-saas-01",
           "industry": "saas",
           "layout": "Headline centred at top (\"Your notes, managed\"), node-graph visual below, three small cards (Connect/Ask/Manage).",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/hero-section-ui-design-inspiration/17f107c0-8347-49d4-8de4-49640127ad36",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Hero Section"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Ayda Oz @aydaoz",
           "title": "Your notes, managed",
-          "hero_type": "centered"
+          "hero_type": "centered",
+          "gallery_url": null
         },
         "landing": {
-          "collectui_url": "https://collectui.com/designs/landing-page-ui-design-inspiration/1f7c61c5-c34b-4ce0-b627-55093d36a4eb",
           "distinct": "Stacker landing by Bakers Studio: bright blue full-bleed hero frame, tilted dashboard mockup, yellow \"Meet Stacker\" panel.",
-          "id": "collectui-landing-saas-01",
+          "id": "pat-landing-saas-01",
           "industry": "saas",
           "layout": "Bright blue full-bleed hero frame, white headline left + copy/CTAs right, large tilted dashboard mockup centred, logo strip (FedEx, Amazon, Google, IBM), then a yellow \"Meet Stacker\" panel.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/landing-page-ui-design-inspiration/1f7c61c5-c34b-4ce0-b627-55093d36a4eb",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Hero Section",
             "Dashboard",
             "Landing Page"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Bakers Studio @studiobakers",
-          "title": "Stacker Landing Page Design"
+          "title": "Stacker Landing Page Design",
+          "gallery_url": null
         },
         "navigation": {
-          "collectui_url": null,
           "distinct": "Interfere sidebar by Jakub Krehel (SaaS product sidebar, navigation category).",
-          "id": "collectui-navigation-saas-01",
+          "id": "pat-navigation-saas-01",
           "industry": "saas",
           "layout": "Sidebar nav (seen live, navigation category).",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Navigation"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Jakub Krehel",
           "nav_type": "sidebar",
-          "url_note": "Design-page URL not preserved in the compacted browser handoff (navigation task a63a6bc7, page 1 of the navigation category)."
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (navigation task a63a6bc7, page 1 of the navigation category).",
+          "gallery_url": null
         }
       },
       "vibe_industries": [
@@ -197,7 +190,7 @@
       ],
       "id": "food",
       "name": "Food / farm / makers",
-      "notes": "No CollectUI pattern recorded yet \u2014 no food design appeared in the 179-design live harvest.",
+      "notes": "No pattern library pattern recorded yet — no food design appeared in the 179-design live harvest.",
       "patterns": {
         "cta": null,
         "footer": null,
@@ -218,7 +211,7 @@
       ],
       "id": "fitness",
       "name": "Fitness / sports",
-      "notes": "No CollectUI pattern recorded yet \u2014 no fitness design appeared in the 179-design live harvest.",
+      "notes": "No pattern library pattern recorded yet — no fitness design appeared in the 179-design live harvest.",
       "patterns": {
         "cta": null,
         "footer": null,
@@ -241,17 +234,16 @@
       ],
       "id": "health",
       "name": "Health / care / pharmacy",
-      "notes": "Live-browser harvest 2026-11-30: hero + CTA recorded. Landing/navigation/footer still unrecorded \u2014 no health design appeared in the 36 landings, 25 navigations or 24 footers.",
+      "notes": "Live-browser harvest 2026-11-30: hero + CTA recorded. Landing/navigation/footer still unrecorded — no health design appeared in the 36 landings, 25 navigations or 24 footers.",
       "patterns": {
         "cta": {
-          "collectui_url": "https://collectui.com/designs/cta-ui-design-inspiration/31d6c822-dd5e-4d1e-bf22-f0d29fd7ee06",
           "distinct": "\"Your session is live!\" health-consultation booking modal with a copyable booking link (same modal as CTA #22, different crop/post).",
-          "id": "collectui-cta-health-01",
+          "id": "pat-cta-health-01",
           "industry": "health",
-          "layout": "Centred dark modal over a dimmed \"Create New Session\" dashboard \u2014 light-blue gradient banner + white profile card, copy-link field + \"Copy link\", white pill \"View Live Page\".",
+          "layout": "Centred dark modal over a dimmed \"Create New Session\" dashboard — light-blue gradient banner + white profile card, copy-link field + \"Copy link\", white pill \"View Live Page\".",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/cta-ui-design-inspiration/31d6c822-dd5e-4d1e-bf22-f0d29fd7ee06",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Modal",
             "CTA",
@@ -259,35 +251,33 @@
             "Dark Mode"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "gift @hey_giift",
           "title": "Recent work",
           "cta_type": "modal",
-          "source_link": "https://x.com/hey_giift/status/2061120579457921088"
+          "source_link": "https://x.com/hey_giift/status/2061120579457921088",
+          "gallery_url": null
         },
         "footer": null,
         "hero": {
-          "collectui_url": null,
           "distinct": "Habit-app hero: copy + stats strip left, pink/orange-striped app mockup right.",
-          "id": "collectui-hero-health-01",
+          "id": "pat-hero-health-01",
           "industry": "health",
-          "layout": "Split \u2014 copy and stats left (48,000+, 82%, 1:1, 4.8), pink/orange-striped app mockup right.",
+          "layout": "Split — copy and stats left (48,000+, 82%, 1:1, 4.8), pink/orange-striped app mockup right.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Hero Section",
             "Landing Page"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "@adriankuleszo",
           "title": "Healthy habits that stick, built around your real life.",
           "hero_type": "split",
-          "designer_profile": "https://collectui.com/designers/adriankuleszo",
-          "url_note": "Design-page UUID not captured (hero #2\u2013#24: designer profile URL only)."
+          "url_note": "Design-page UUID not captured (hero #2–#24: designer profile URL only).",
+          "gallery_url": null
         },
         "landing": null,
         "navigation": null
@@ -310,14 +300,13 @@
       "notes": "Live-browser harvest 2026-11-30: landing + hero + footer + CTA recorded. Navigation still unrecorded.",
       "patterns": {
         "cta": {
-          "collectui_url": "https://collectui.com/designs/cta-ui-design-inspiration/8e2447ca-af2d-432b-9a25-cd1d60e9502d",
           "distinct": "Card-issuing banner by Emon: gradient \"Build the Perfect Card\" headline + three feature cards, each with a card visual.",
-          "id": "collectui-cta-finance-01",
+          "id": "pat-cta-finance-01",
           "industry": "finance",
-          "layout": "Header row (eyebrow \"THE FUTURE OF CARD ISSUING, TODAY\", headline \"Build the Perfect Card\" with \"Perfect Card\" in a red-orange gradient, dark-green \"Get Started \u2192\" right), three feature cards below.",
+          "layout": "Header row (eyebrow \"THE FUTURE OF CARD ISSUING, TODAY\", headline \"Build the Perfect Card\" with \"Perfect Card\" in a red-orange gradient, dark-green \"Get Started →\" right), three feature cards below.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/cta-ui-design-inspiration/8e2447ca-af2d-432b-9a25-cd1d60e9502d",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Landing Section",
             "Features",
@@ -325,71 +314,67 @@
             "Card"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Emon @emonpixels",
           "title": "Keep Creating",
           "cta_type": "banner (landing-section)",
-          "source_link": "https://x.com/emonpixels/status/2001351021004788004"
+          "source_link": "https://x.com/emonpixels/status/2001351021004788004",
+          "gallery_url": null
         },
         "footer": {
-          "collectui_url": null,
           "distinct": "Solmara red-band bank footer by Erfan Bashiri.",
-          "id": "collectui-footer-finance-01",
+          "id": "pat-footer-finance-01",
           "industry": "finance",
           "layout": "Red-band bank footer.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Footer"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Erfan Bashiri",
           "title": "Solmara",
           "footer_type": "red-band bank footer",
-          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category)."
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category).",
+          "gallery_url": null
         },
         "hero": {
-          "collectui_url": null,
           "distinct": "Renaissance-imagery finance hero: serif headline left, classical hand holding a coin / stone arches photo right.",
-          "id": "collectui-hero-finance-01",
+          "id": "pat-hero-finance-01",
           "industry": "finance",
-          "layout": "Split \u2014 serif headline and copy left (\"Let's build a stronger foundation for your financial future\"), Renaissance hand holding a coin / stone arches photo right.",
+          "layout": "Split — serif headline and copy left (\"Let's build a stronger foundation for your financial future\"), Renaissance hand holding a coin / stone arches photo right.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Hero Section",
             "Landing Page"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "@bogdan_qclay",
           "hero_type": "split",
-          "designer_profile": "https://collectui.com/designers/bogdan_qclay",
-          "url_note": "Design-page UUID not captured (hero #2\u2013#24: designer profile URL only)."
+          "url_note": "Design-page UUID not captured (hero #2–#24: designer profile URL only).",
+          "gallery_url": null
         },
         "landing": {
-          "collectui_url": "https://collectui.com/designs/landing-page-ui-design-inspiration/c583478e-5517-4f04-becd-df52eacc68e9",
           "distinct": "Obsidian wealth-management landing by Bakers Studio: diagonal 3D-line ribbon framing a dark dashboard.",
-          "id": "collectui-landing-finance-01",
+          "id": "pat-landing-finance-01",
           "industry": "finance",
           "layout": "Full-screen black hero, headline left + description right, logo strip (JPMorganChase / BlackRock), dark dashboard mockup (Home / Day plan / Meetings / Post meeting / Tasks) overlapping an orange-and-blue 3D line/ribbon background.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/landing-page-ui-design-inspiration/c583478e-5517-4f04-becd-df52eacc68e9",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Landing Page"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Bakers Studio @studiobakers",
-          "title": "experiments with 3d line backgrounds"
+          "title": "experiments with 3d line backgrounds",
+          "gallery_url": null
         },
         "navigation": null
       },
@@ -407,51 +392,49 @@
       ],
       "id": "travel",
       "name": "Travel / hospitality",
-      "notes": "Live-browser harvest 2026-11-30: navigation + footer recorded. Landing/hero/CTA still unrecorded \u2014 no travel design appeared in the 36 landings, 30 heroes or 35 CTAs.",
+      "notes": "Live-browser harvest 2026-11-30: navigation + footer recorded. Landing/hero/CTA still unrecorded — no travel design appeared in the 36 landings, 30 heroes or 35 CTAs.",
       "patterns": {
         "cta": null,
         "footer": {
-          "collectui_url": null,
-          "distinct": "wandor landmark-band footer by Harshit @oiharshit \u2014 the same footer in 3 posts (static, interactive stickers, full landing page).",
-          "id": "collectui-footer-travel-01",
+          "distinct": "wandor landmark-band footer by Harshit @oiharshit — the same footer in 3 posts (static, interactive stickers, full landing page).",
+          "id": "pat-footer-travel-01",
           "industry": "travel",
           "layout": "Landmark-band footer.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Footer"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Harshit @oiharshit",
           "title": "wandor",
           "footer_type": "landmark-band footer",
-          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category)."
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category).",
+          "gallery_url": null
         },
         "hero": null,
         "landing": null,
         "navigation": {
-          "collectui_url": "https://collectui.com/designs/header-navigation-ui-design-inspiration/2dd33f30-ff82-49c9-a79d-b80daac7ae9c",
-          "distinct": "Flood Navigation by Details: the dropdown floods with a new image per menu item (surf site \u2014 Stay / Surf / Explore). Also seen as navigation-category #2.",
-          "id": "collectui-navigation-travel-01",
+          "distinct": "Flood Navigation by Details: the dropdown floods with a new image per menu item (surf site — Stay / Surf / Explore). Also seen as navigation-category #2.",
+          "id": "pat-navigation-travel-01",
           "industry": "travel",
           "layout": "Top pill nav over a tropical surf photo; hovering a menu item fills the dropdown with a new image that expands from that item, soft edges, panel height adapts to the link count.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/header-navigation-ui-design-inspiration/2dd33f30-ff82-49c9-a79d-b80daac7ae9c",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Navigation",
             "Header Navigation"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Details @details_so",
           "title": "Flood Navigation",
           "nav_type": "top pill nav with image-filling dropdown",
-          "source_link": "https://x.com/details_so/status/2117963960557183484"
+          "source_link": "https://x.com/details_so/status/2117963960557183484",
+          "gallery_url": null
         }
       },
       "vibe_industries": [
@@ -473,14 +456,13 @@
         "footer": null,
         "hero": null,
         "landing": {
-          "collectui_url": "https://collectui.com/designs/landing-page-ui-design-inspiration/5098d50d-21c1-478b-8970-f0572d532e80",
-          "distinct": "Quiet Balearic real-estate studio site by Ramin Nasibov (layout not verifiable \u2014 detail preview black).",
-          "id": "collectui-landing-real-estate-01",
+          "distinct": "Quiet Balearic real-estate studio site by Ramin Nasibov (layout not verifiable — detail preview black).",
+          "id": "pat-landing-real-estate-01",
           "industry": "real-estate",
           "layout": "Not verifiable in the captures (detail preview black). Tags: Loading Animation, Scroll Animation, Scroll Transition.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/landing-page-ui-design-inspiration/5098d50d-21c1-478b-8970-f0572d532e80",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Landing Page",
             "Loading Animation",
@@ -488,10 +470,10 @@
             "Scroll Transition"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Ramin Nasibov @RaminNasibov",
-          "title": "Website for a quiet real estate studio in the Balearics"
+          "title": "Website for a quiet real estate studio in the Balearics",
+          "gallery_url": null
         },
         "navigation": null
       },
@@ -510,46 +492,44 @@
       "notes": "Live-browser harvest 2026-11-30: landing + CTA recorded. Hero/navigation/footer still unrecorded.",
       "patterns": {
         "cta": {
-          "collectui_url": "https://collectui.com/designs/cta-ui-design-inspiration/ce3545b8-53f1-41fd-b5e5-4a3059ce665b",
           "distinct": "Progress-driven certificate CTA by Elaya: green \"Get started\" tied to a 17% completion bar.",
-          "id": "collectui-cta-education-01",
+          "id": "pat-cta-education-01",
           "industry": "education",
-          "layout": "Single centred white card \u2014 cream illustration area with a laurel/badge emblem, \"Earn your course certificate\", green progress bar (\"17% Completed\"), bright-green pill \"Get started\".",
+          "layout": "Single centred white card — cream illustration area with a laurel/badge emblem, \"Earn your course certificate\", green progress bar (\"17% Completed\"), bright-green pill \"Get started\".",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/cta-ui-design-inspiration/ce3545b8-53f1-41fd-b5e5-4a3059ce665b",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Progress",
             "Card",
             "CTA"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Elaya @elayadesigns",
           "title": "User Progress Card",
           "cta_type": "inline (card CTA with progress)",
-          "source_link": "https://x.com/elayadesigns/status/1995552853314994505"
+          "source_link": "https://x.com/elayadesigns/status/1995552853314994505",
+          "gallery_url": null
         },
         "footer": null,
         "hero": null,
         "landing": {
-          "collectui_url": "https://collectui.com/designs/landing-page-ui-design-inspiration/b73c4490-1b1d-4d84-ad73-51f5db5b69da",
           "distinct": "Enlightr e-learning theme by Michael Andreuzza: full theme (courses, curriculum, video, free previews, learning paths) for Astro/Sanity. Layout not verifiable in the captures.",
-          "id": "collectui-landing-education-01",
+          "id": "pat-landing-education-01",
           "industry": "education",
           "layout": "Not verifiable in the captures.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/landing-page-ui-design-inspiration/b73c4490-1b1d-4d84-ad73-51f5db5b69da",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Landing Page"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Michael Andreuzza @Mike_Andreuzza",
-          "title": "Enlightr, an e-learning theme for online academies and course creators"
+          "title": "Enlightr, an e-learning theme for online academies and course creators",
+          "gallery_url": null
         },
         "navigation": null
       },
@@ -572,87 +552,82 @@
       "patterns": {
         "cta": null,
         "footer": {
-          "collectui_url": null,
           "distinct": "BLUM Agency footer by Kuba: big CTA + sitemap columns.",
-          "id": "collectui-footer-agency-01",
+          "id": "pat-footer-agency-01",
           "industry": "agency",
           "layout": "Big CTA + sitemap columns.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Footer"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Kuba",
           "title": "BLUM Agency",
           "footer_type": "big CTA + sitemap",
-          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category)."
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category).",
+          "gallery_url": null
         },
         "hero": {
-          "collectui_url": null,
           "distinct": "Portfolio hero by Joanna Bui: copy left, one orange sphere with a dotted arc right, dark brown background.",
-          "id": "collectui-hero-agency-01",
+          "id": "pat-hero-agency-01",
           "industry": "agency",
-          "layout": "Split/editorial \u2014 copy left, orange sphere with dotted arc right, dark brown background.",
+          "layout": "Split/editorial — copy left, orange sphere with dotted arc right, dark brown background.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Hero Section",
             "Landing Page"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "@jiju_bui",
           "title": "Joanna Bui is a designer creating and prototyping tools for play and creativity",
           "hero_type": "split",
-          "designer_profile": "https://collectui.com/designers/jiju_bui",
-          "url_note": "Design-page UUID not captured (hero #2\u2013#24: designer profile URL only)."
+          "url_note": "Design-page UUID not captured (hero #2–#24: designer profile URL only).",
+          "gallery_url": null
         },
         "landing": {
-          "collectui_url": "https://collectui.com/designs/landing-page-ui-design-inspiration/c5a82260-6c83-47ba-a7ef-6b13960f844a",
-          "distinct": "Bakers Studio own site (\"Rug Studio\" origin story): bold folk-art illustration with a cat, ornate rug border, \"RUG STUDIO\" lettering. Moved out of unassigned (was collectui-landing-page-c5a82260, \u00a733).",
-          "id": "collectui-landing-agency-01",
+          "distinct": "Bakers Studio own site (\"Rug Studio\" origin story): bold folk-art illustration with a cat, ornate rug border, \"RUG STUDIO\" lettering. Moved out of unassigned (was pattern library-landing-page-c5a82260, §33).",
+          "id": "pat-landing-agency-01",
           "industry": "agency",
           "layout": "Bold folk-art illustration with a cat, ornate rug border, \"RUG STUDIO\" lettering (grid thumbnail).",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/landing-page-ui-design-inspiration/c5a82260-6c83-47ba-a7ef-6b13960f844a",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Landing Page",
             "Illustration"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "KAAN @keryilmaz (Bakers Studio)",
-          "title": "Bakers was almost Rug Studio\u2026"
+          "title": "Bakers was almost Rug Studio…",
+          "gallery_url": null
         },
         "navigation": {
-          "collectui_url": "https://collectui.com/designs/header-navigation-ui-design-inspiration/1c117c9f-eabe-4793-86ce-3f4051a870fe",
           "distinct": "WenLaunch floating black pill nav by Mason Price: the pill carries a live local-time clock next to the call-to-action.",
-          "id": "collectui-navigation-agency-01",
+          "id": "pat-navigation-agency-01",
           "industry": "agency",
           "layout": "Fixed floating black pill nav centred at top (logo, Projects, Socials, live \"LA, USA\" clock, orange-red \"Schedule a call\" pill); content scrolls beneath it.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/header-navigation-ui-design-inspiration/1c117c9f-eabe-4793-86ce-3f4051a870fe",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Landing Page",
             "Header Navigation",
             "Scroll Animation"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Mason Price @masonwenlaunch",
           "title": "Shipped a new site over the weekend for my studio.",
           "nav_type": "fixed floating black pill nav",
-          "source_link": "https://x.com/masonwenlaunch/status/2030828254769344831"
+          "source_link": "https://x.com/masonwenlaunch/status/2030828254769344831",
+          "gallery_url": null
         }
       },
       "vibe_industries": [
@@ -669,40 +644,38 @@
       ],
       "id": "crypto",
       "name": "Crypto / Web3",
-      "notes": "Live-browser harvest 2026-11-30: CTA recorded (AsterDex deposit modal). Landing + hero keep the \u00a733 text-harvest clip (same design, ids unchanged). Navigation + footer still unrecorded.",
+      "notes": "Live-browser harvest 2026-11-30: CTA recorded (AsterDex deposit modal). Landing + hero keep the §33 text-harvest clip (same design, ids unchanged). Navigation + footer still unrecorded.",
       "patterns": {
         "cta": {
-          "collectui_url": "https://collectui.com/designs/cta-ui-design-inspiration/90618e9b-4e61-4f20-9ec8-204dcc7531ef",
           "distinct": "AsterDex deposit-approval modal inside a phone mockup: approve a 300 USDC deposit into a Flexible Yield Vault (Solana).",
-          "id": "collectui-cta-crypto-01",
+          "id": "pat-cta-crypto-01",
           "industry": "crypto",
-          "layout": "Phone mockup centred on light background \u2014 crypto wallet (Portfolio Balance $12,260.10, 24-Hour P&L +4.90%), dark \"Deposit Approval\" modal filling the lower half (\"Approve Deposit\" + \"Cancel\").",
+          "layout": "Phone mockup centred on light background — crypto wallet (Portfolio Balance $12,260.10, 24-Hour P&L +4.90%), dark \"Deposit Approval\" modal filling the lower half (\"Approve Deposit\" + \"Cancel\").",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/cta-ui-design-inspiration/90618e9b-4e61-4f20-9ec8-204dcc7531ef",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Modal",
             "CTA"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Ayomide @ayotheUX",
           "title": "Aura salad",
           "cta_type": "modal",
-          "source_link": "https://x.com/ayotheUX/status/2047330841886372187"
+          "source_link": "https://x.com/ayotheUX/status/2047330841886372187",
+          "gallery_url": null
         },
         "footer": null,
         "hero": {
-          "collectui_url": null,
-          "distinct": "Same design as collectui-landing-crypto-01 \u2014 one clip tagged for both the landing and hero categories. Its hero type is not verifiable without seeing it.",
-          "hero_type": "not verifiable by text fetch \u2014 needs live browser",
-          "id": "collectui-hero-crypto-01",
+          "distinct": "Same design as pattern library-landing-crypto-01 — one clip tagged for both the landing and hero categories. Its hero type is not verifiable without seeing it.",
+          "hero_type": "not verifiable by text fetch — needs live browser",
+          "id": "pat-hero-crypto-01",
           "industry": "crypto",
-          "layout": "not verifiable by text fetch \u2014 needs live browser",
+          "layout": "not verifiable by text fetch — needs live browser",
           "palette": null,
           "palette_note": "Motion clip; no hex values visible in any text source.",
-          "source": "https://cdn.collectui.com/amplify_video/2110700385904263168/vid/avc1/1824x1080/KE5hAPo4fxrYbRcp-optimized.mp4",
+          "source": null,
           "tags": [
             "Crypto",
             "Landing Page",
@@ -710,17 +683,17 @@
           ],
           "typography": null,
           "typography_note": "No font names visible in any text source.",
-          "verified": "search-snippet-only"
+          "verified": "search-snippet-only",
+          "gallery_url": null
         },
         "landing": {
-          "collectui_url": null,
-          "distinct": "Motion clip (1824x1080 desktop) tagged Crypto + Landing Page + Hero Section \u2014 the only industry-tagged design in the \u00a733 harvest. Same design also serves the crypto hero pattern.",
-          "id": "collectui-landing-crypto-01",
+          "distinct": "Motion clip (1824x1080 desktop) tagged Crypto + Landing Page + Hero Section — the only industry-tagged design in the §33 harvest. Same design also serves the crypto hero pattern.",
+          "id": "pat-landing-crypto-01",
           "industry": "crypto",
-          "layout": "not verifiable by text fetch \u2014 needs live browser",
+          "layout": "not verifiable by text fetch — needs live browser",
           "palette": null,
           "palette_note": "Motion clip; no hex values visible in any text source.",
-          "source": "https://cdn.collectui.com/amplify_video/2110700385904263168/vid/avc1/1824x1080/KE5hAPo4fxrYbRcp-optimized.mp4",
+          "source": null,
           "tags": [
             "Crypto",
             "Landing Page",
@@ -728,7 +701,8 @@
           ],
           "typography": null,
           "typography_note": "No font names visible in any text source.",
-          "verified": "search-snippet-only"
+          "verified": "search-snippet-only",
+          "gallery_url": null
         },
         "navigation": null
       },
@@ -750,22 +724,22 @@
         "hero": null,
         "landing": null,
         "navigation": {
-          "collectui_url": null,
           "distinct": "PlayStation-themed navbar (navigation category; designer not recorded in the compacted handoff).",
-          "id": "collectui-navigation-gaming-01",
+          "id": "pat-navigation-gaming-01",
           "industry": "gaming",
           "layout": "Top bar, PlayStation-themed (seen live, navigation category).",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Navigation"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
           "nav_type": "top bar (PlayStation-themed)",
-          "url_note": "Designer + design-page URL not preserved in the compacted browser handoff (navigation task a63a6bc7, page 1 of the navigation category)."
+          "url_note": "Designer + design-page URL not preserved in the compacted browser handoff (navigation task a63a6bc7, page 1 of the navigation category).",
+          "gallery_url": null
         }
       },
       "vibe_industries": [
@@ -784,25 +758,24 @@
       "notes": "Live-browser harvest 2026-11-30: CTA recorded (voxel meditation cards). Landing/hero/navigation/footer still unrecorded.",
       "patterns": {
         "cta": {
-          "collectui_url": "https://collectui.com/designs/cta-ui-design-inspiration/a43e8499-199d-4fb2-8f89-a49286a9b8e2",
-          "distinct": "Voxel-art meditation cards by Keileth: voxel Buddha + voxel mountain landscape, dark-green \"Get started \u203a\" pill.",
-          "id": "collectui-cta-wellness-01",
+          "distinct": "Voxel-art meditation cards by Keileth: voxel Buddha + voxel mountain landscape, dark-green \"Get started ›\" pill.",
+          "id": "pat-cta-wellness-01",
           "industry": "wellness",
-          "layout": "Two cards on light grey \u2014 left: serif headline \"Meditation without the mysticism. Just the science. Just the practice.\", dark-green \"Get started \u203a\" pill, voxel mountain; right: \"Stillness\", voxel Buddha over voxel terrain.",
+          "layout": "Two cards on light grey — left: serif headline \"Meditation without the mysticism. Just the science. Just the practice.\", dark-green \"Get started ›\" pill, voxel mountain; right: \"Stillness\", voxel Buddha over voxel terrain.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/cta-ui-design-inspiration/a43e8499-199d-4fb2-8f89-a49286a9b8e2",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "CTA",
             "Card"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Keileth @keilethh",
           "title": "Card concept exploring voxel art style",
           "cta_type": "inline (card CTA)",
-          "source_link": "https://x.com/keilethh/status/2048095390923100439"
+          "source_link": "https://x.com/keilethh/status/2048095390923100439",
+          "gallery_url": null
         },
         "footer": null,
         "hero": null,
@@ -826,14 +799,13 @@
       "notes": "Live-browser harvest 2026-11-30: all five parts recorded.",
       "patterns": {
         "cta": {
-          "collectui_url": "https://collectui.com/designs/cta-ui-design-inspiration/369ac101-5507-4651-bc36-d4b9cd7ff11b",
           "distinct": "Pioneer terminal hero by Bakers Studio: live curl request/response over a desert-dusk photo, \"$200 free credit\" pill.",
-          "id": "collectui-cta-ai-tools-01",
+          "id": "pat-cta-ai-tools-01",
           "industry": "ai-tools",
-          "layout": "Dark full-screen hero \u2014 two-column headline/copy, orange pill \"Start with $200 free credit \u2192\" + dark \"Get a demo\", terminal window below with a curl request and JSON response over a desert-dusk photo.",
+          "layout": "Dark full-screen hero — two-column headline/copy, orange pill \"Start with $200 free credit →\" + dark \"Get a demo\", terminal window below with a curl request and JSON response over a desert-dusk photo.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/cta-ui-design-inspiration/369ac101-5507-4651-bc36-d4b9cd7ff11b",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Landing Page",
             "Terminal Aesthetic",
@@ -841,90 +813,86 @@
             "CTA"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Bakers Studio @studiobakers",
           "title": "When did terminal become this sexy?",
           "cta_type": "full-screen (hero) + pricing-offer",
-          "source_link": "https://x.com/studiobakers/status/2054815466854416668"
+          "source_link": "https://x.com/studiobakers/status/2054815466854416668",
+          "gallery_url": null
         },
         "footer": {
-          "collectui_url": null,
           "distinct": "Particle footer by Kyle Anthony Miller: giant striped wordmark.",
-          "id": "collectui-footer-ai-tools-01",
+          "id": "pat-footer-ai-tools-01",
           "industry": "ai-tools",
           "layout": "Giant striped wordmark footer.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Footer"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Kyle Anthony Miller",
           "title": "Particle",
           "footer_type": "giant striped wordmark",
-          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category)."
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category).",
+          "gallery_url": null
         },
         "hero": {
-          "collectui_url": null,
-          "distinct": "\"Human, meet Agent.\" by Emil Kowalski: serif headline left, a human hand reaching toward an AI particle field right.",
-          "id": "collectui-hero-ai-tools-01",
+          "distinct": "\"Human, meet Agent.\": serif headline left, a human hand reaching toward an AI particle field right.",
+          "id": "pat-hero-ai-tools-01",
           "industry": "ai-tools",
-          "layout": "Split \u2014 serif headline left, hand reaching toward particles right, light grey background.",
+          "layout": "Split — serif headline left, hand reaching toward particles right, light grey background.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Hero Section",
             "Landing Page"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "@emilkowalski",
           "title": "Human, meet Agent.",
           "hero_type": "split",
-          "designer_profile": "https://collectui.com/designers/emilkowalski",
-          "url_note": "Design-page UUID not captured (hero #2\u2013#24: designer profile URL only)."
+          "url_note": "Design-page UUID not captured (hero #2–#24: designer profile URL only).",
+          "gallery_url": null
         },
         "landing": {
-          "collectui_url": "https://collectui.com/designs/landing-page-ui-design-inspiration/120ddbf8-8be5-4c2d-8fec-91dcf0513701",
           "distinct": "AI customer-support hero by Aswin Bhagat: bold green hero panel, large headline, product mockup.",
-          "id": "collectui-landing-ai-tools-01",
+          "id": "pat-landing-ai-tools-01",
           "industry": "ai-tools",
           "layout": "Green hero panel, large headline (\"AI That Resolves Customer Requests\"), product mockup (grid thumbnail).",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/landing-page-ui-design-inspiration/120ddbf8-8be5-4c2d-8fec-91dcf0513701",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Landing Page"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Aswin bhagat @bhagat_aswin",
-          "title": "AI That Resolves Customer Requests"
+          "title": "AI That Resolves Customer Requests",
+          "gallery_url": null
         },
         "navigation": {
-          "collectui_url": null,
           "distinct": "Raycast command-palette search (navigation category): Cmd+K wayfinding for an AI/productivity tool.",
-          "id": "collectui-navigation-ai-tools-01",
+          "id": "pat-navigation-ai-tools-01",
           "industry": "ai-tools",
           "layout": "Command palette (seen live, navigation category).",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Navigation"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
           "nav_type": "command palette (Cmd+K wayfinding)",
-          "url_note": "Designer + design-page URL not preserved in the compacted browser handoff (navigation task a63a6bc7, page 1 of the navigation category)."
+          "url_note": "Designer + design-page URL not preserved in the compacted browser handoff (navigation task a63a6bc7, page 1 of the navigation category).",
+          "gallery_url": null
         }
       },
       "vibe_industries": [
@@ -945,26 +913,24 @@
         "cta": null,
         "footer": null,
         "hero": {
-          "collectui_url": null,
-          "distinct": "Children's-publishing hero by Bakers Studio: full-bleed photo of a furry blue creature and a child in yellow \u2014 the only full-bleed photo hero in the 30.",
-          "id": "collectui-hero-editorial-01",
+          "distinct": "Children's-publishing hero by Bakers Studio: full-bleed photo of a furry blue creature and a child in yellow — the only full-bleed photo hero in the 30.",
+          "id": "pat-hero-editorial-01",
           "industry": "editorial",
-          "layout": "Full-bleed photo of a furry blue creature and a child in yellow, text overlaid (\"Kids imagine more than we can see. Children's books\u2026\").",
+          "layout": "Full-bleed photo of a furry blue creature and a child in yellow, text overlaid (\"Kids imagine more than we can see. Children's books…\").",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Hero Section",
             "Landing Page"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Bakers Studio @studiobakers",
-          "title": "Kids imagine more than we can see. Children's books\u2026",
+          "title": "Kids imagine more than we can see. Children's books…",
           "hero_type": "editorial",
-          "designer_profile": "https://collectui.com/designers/studiobakers",
-          "url_note": "Design-page UUID not captured (hero #2\u2013#24: designer profile URL only)."
+          "url_note": "Design-page UUID not captured (hero #2–#24: designer profile URL only).",
+          "gallery_url": null
         },
         "landing": null,
         "navigation": null
@@ -986,48 +952,46 @@
       "notes": "Live-browser harvest 2026-11-30: landing + CTA recorded. Hero/navigation/footer still unrecorded.",
       "patterns": {
         "cta": {
-          "collectui_url": "https://collectui.com/designs/cta-ui-design-inspiration/4990142d-6d03-4c21-809e-552e764e2388",
           "distinct": "Clova music-app CTA by Shah: coral-red gradient panel (\"Dont Just Listen\") + App Store / Google Play badges over a black footer; a floating X post card overlaps the seam.",
-          "id": "collectui-cta-entertainment-01",
+          "id": "pat-cta-entertainment-01",
           "industry": "entertainment",
           "layout": "Coral-red gradient CTA panel on top (copy, App Store + Google Play badges, floating app icons) over a black footer with columns (Platform / Company / Resources / Legal).",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/cta-ui-design-inspiration/4990142d-6d03-4c21-809e-552e764e2388",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Footer",
             "Landing Section",
             "CTA"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Shah @ai_with_shah",
           "title": "Dont Just Listen (Clova music app)",
           "cta_type": "banner (landing-section/footer CTA with app-store badges)",
-          "source_link": "https://x.com/ai_with_shah/status/1999048740506865743"
+          "source_link": "https://x.com/ai_with_shah/status/1999048740506865743",
+          "gallery_url": null
         },
         "footer": null,
         "hero": null,
         "landing": {
-          "collectui_url": "https://collectui.com/designs/landing-page-ui-design-inspiration/ce7c4f60-e41b-47ca-97a0-6154b3098ad6",
           "distinct": "Framer-built football site by Till Janek (Awwwards-nominated): black hero, huge white type.",
-          "id": "collectui-landing-entertainment-01",
+          "id": "pat-landing-entertainment-01",
           "industry": "entertainment",
           "layout": "Black hero, huge white type (grid thumbnail).",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/landing-page-ui-design-inspiration/ce7c4f60-e41b-47ca-97a0-6154b3098ad6",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Framer",
             "Scroll Animation",
             "Landing Page"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Till Janek @tilljanek",
-          "title": "football site (Framer, Awwwards-nominated)"
+          "title": "football site (Framer, Awwwards-nominated)",
+          "gallery_url": null
         },
         "navigation": null
       },
@@ -1051,45 +1015,42 @@
         "cta": null,
         "footer": null,
         "hero": {
-          "collectui_url": null,
           "distinct": "WeOs AI-builder hero: centred headline, \"Start Building\" / \"How it works\" buttons, orange pill below; cream background with a yellow left edge.",
-          "id": "collectui-hero-startup-01",
+          "id": "pat-hero-startup-01",
           "industry": "startup",
           "layout": "Centred headline (\"AI made everyone a builder. WeOs makes building multiplayer\" / \"Chat an idea, watch AI build it\"), buttons below, orange pill; cream background with a yellow left edge.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
           "source": null,
           "tags": [
             "Hero Section",
             "Landing Page"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "@nickbakeddesign",
-          "title": "WeOs \u2014 AI made everyone a builder",
+          "title": "WeOs — AI made everyone a builder",
           "hero_type": "centered",
-          "designer_profile": "https://collectui.com/designers/nickbakeddesign",
-          "url_note": "Design-page UUID not captured (hero #2\u2013#24: designer profile URL only)."
+          "url_note": "Design-page UUID not captured (hero #2–#24: designer profile URL only).",
+          "gallery_url": null
         },
         "landing": {
-          "collectui_url": "https://collectui.com/designs/landing-page-ui-design-inspiration/67a62484-7b76-4307-a94c-2d52232b31a4",
           "distinct": "\"Incredible\" reasoning-model landing by Pankaj: serif headline + warm photographic sky hero with a glass prompt box, waitlist CTA, \"10k+ users already joined\".",
-          "id": "collectui-landing-startup-01",
+          "id": "pat-landing-startup-01",
           "industry": "startup",
-          "layout": "Cream centred hero, announcement pill, large black serif headline, \"Join the waitlist\" CTA, \"10k+ users already joined\", wide golden sunset clouds/field photograph with a glass prompt box (\"Ask anything\u2026\", chips: Analyze my contract / Summarize this log / Review my code), trusted-by logo strip.",
+          "layout": "Cream centred hero, announcement pill, large black serif headline, \"Join the waitlist\" CTA, \"10k+ users already joined\", wide golden sunset clouds/field photograph with a glass prompt box (\"Ask anything…\", chips: Analyze my contract / Summarize this log / Review my code), trusted-by logo strip.",
           "palette": null,
-          "palette_note": "No hex published or sampled \u2014 descriptive colours only.",
-          "source": "https://collectui.com/designs/landing-page-ui-design-inspiration/67a62484-7b76-4307-a94c-2d52232b31a4",
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
           "tags": [
             "Landing Page",
             "Hero Section"
           ],
           "typography": null,
-          "typography_note": "No font family stated on the page \u2014 style described, family never named.",
+          "typography_note": "No font family stated on the page — style described, family never named.",
           "verified": "live-browser",
-          "designer": "Pankaj @pankajstwt",
-          "title": "Incredible \u2014 the reasoning model built for what matters"
+          "title": "Incredible — the reasoning model built for what matters",
+          "gallery_url": null
         },
         "navigation": null
       },
@@ -1099,84 +1060,77 @@
       ]
     }
   ],
-  "note": "CollectUI pattern library (\u00a733 + live-browser fill 2026-11-30). Industry \u2192 the CollectUI landing / hero / navigation / footer / CTA pattern recorded for it. A pattern is a design VERIFIED live in the browser (its CollectUI page URL + designer + X source link where captured) \u2014 except the two crypto landing/hero patterns, which are still the \u00a733 search-snippet-only clip. A null slot means NO pattern is recorded for that industry+part \u2014 the generate falls back to vibe defaults and says so (V2-1166), never borrowing another industry's pattern. A null palette/typography means the source records none \u2014 never an invented hex or a guessed font name. Footer/navigation designs whose exact design-page URL was not preserved in the compacted browser handoff carry url_note instead of a URL \u2014 never a reconstructed URL. Coverage limits: footer pages 2\u20133, hero pages 3\u20137, landing pages 3\u201312, navigation page-2 cards 2\u20138 (outline only) not covered.",
-  "sources": {
-    "cta": "https://collectui.com/designs/cta-ui-design-inspiration",
-    "footer": "https://collectui.com/designs/footer-ui-design-inspiration",
-    "hero": "https://collectui.com/designs/hero-section-ui-design-inspiration",
-    "landing": "https://collectui.com/designs/landing-page-ui-design-inspiration",
-    "navigation": "https://collectui.com/designs/navigation-ui-design-inspiration"
-  },
+  "note": "pattern library pattern library (§33 + live-browser fill 2026-11-30). Industry → the pattern library landing / hero / navigation / footer / CTA pattern recorded for it. A pattern is a design VERIFIED live in the browser (its pattern library page URL + designer + source link where captured) — except the two crypto landing/hero patterns, which are still the §33 search-snippet-only clip. A null slot means NO pattern is recorded for that industry+part — the generate falls back to vibe defaults and says so (V2-1166), never borrowing another industry's pattern. A null palette/typography means the source records none — never an invented hex or a guessed font name. Footer/navigation designs whose exact design-page URL was not preserved in the compacted browser handoff carry url_note instead of a URL — never a reconstructed URL. Coverage limits: footer pages 2–3, hero pages 3–7, landing pages 3–12, navigation page-2 cards 2–8 (outline only) not covered. Per-record sources were removed in the 2026-12-03 rename — see staging/references/SOURCES.md.",
+  "sources": "See staging/references/SOURCES.md — per-part/per-gallery source URLs were removed in the 2026-12-03 rename.",
   "unassigned": [
     {
-      "collectui_url": null,
       "distinct": "Motion clip, 2236x1440 desktop landscape. Tags as listed adjacent in the crawl excerpt; tag-to-item attribution is approximate.",
-      "id": "collectui-landing-clip-2122244729429475328",
+      "id": "pat-landing-clip-2122244729429475328",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "palette": null,
       "parts": [
         "landing",
         "hero"
       ],
-      "source": "https://cdn.collectui.com/amplify_video/2122244729429475328/vid/avc1/2236x1440/KKnWF81qicOX1gGV-optimized.mp4",
+      "source": null,
       "tags": [
         "Landing Page",
         "Hero Section"
       ],
       "typography": null,
       "verified": "search-snippet-only",
-      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) \u2014 stays unassigned, still search-snippet-only."
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
     },
     {
-      "collectui_url": null,
-      "distinct": "Motion clip, 960x720. The excerpt also shows 'Landing Page, Illustration, Landing Page' between this item and the next \u2014 attribution approximate.",
-      "id": "collectui-landing-clip-2121486433286549504",
+      "distinct": "Motion clip, 960x720. The excerpt also shows 'Landing Page, Illustration, Landing Page' between this item and the next — attribution approximate.",
+      "id": "pat-landing-clip-2121486433286549504",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "palette": null,
       "parts": [
         "landing"
       ],
-      "source": "https://cdn.collectui.com/amplify_video/2121486433286549504/vid/avc1/960x720/7XIDwRizKtITr4jn-optimized.mp4",
+      "source": null,
       "tags": [
         "Landing Page",
         "Scroll Animation"
       ],
       "typography": null,
       "verified": "search-snippet-only",
-      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) \u2014 stays unassigned, still search-snippet-only."
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
     },
     {
-      "collectui_url": null,
-      "distinct": "Motion clip, 1280x720. Five further 'Landing Page' tags follow it in the excerpt \u2014 they may belong to this item or to neighbouring image-only items.",
-      "id": "collectui-landing-clip-2118764610400739328",
+      "distinct": "Motion clip, 1280x720. Five further 'Landing Page' tags follow it in the excerpt — they may belong to this item or to neighbouring image-only items.",
+      "id": "pat-landing-clip-2118764610400739328",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "palette": null,
       "parts": [
         "landing"
       ],
-      "source": "https://cdn.collectui.com/amplify_video/2118764610400739328/vid/avc1/1280x720/kJ1iZozBDKFI5J1z-optimized.mp4",
+      "source": null,
       "tags": [
         "Landing Page"
       ],
       "typography": null,
       "verified": "search-snippet-only",
-      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) \u2014 stays unassigned, still search-snippet-only."
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
     },
     {
-      "collectui_url": null,
-      "distinct": "Motion clip, 1440x1440 square. Tags shown as 'Landing Page, Loading Animation, +2' \u2014 two further tags hidden behind the +2 counter.",
-      "id": "collectui-landing-clip-2118098631118991360",
+      "distinct": "Motion clip, 1440x1440 square. Tags shown as 'Landing Page, Loading Animation, +2' — two further tags hidden behind the +2 counter.",
+      "id": "pat-landing-clip-2118098631118991360",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "palette": null,
       "parts": [
         "landing",
         "hero"
       ],
-      "source": "https://cdn.collectui.com/amplify_video/2118098631118991360/vid/avc1/1440x1440/RyOAqe2Ut_6mCg0N-optimized.mp4",
+      "source": null,
       "tags": [
         "Landing Page",
         "Loading Animation",
@@ -1184,201 +1138,199 @@
       ],
       "typography": null,
       "verified": "search-snippet-only",
-      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) \u2014 stays unassigned, still search-snippet-only."
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
     },
     {
-      "collectui_url": null,
       "distinct": "Motion clip, 1722x1080 desktop landscape.",
-      "id": "collectui-landing-clip-2107101070787010560",
+      "id": "pat-landing-clip-2107101070787010560",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "palette": null,
       "parts": [
         "landing"
       ],
-      "source": "https://cdn.collectui.com/amplify_video/2107101070787010560/vid/avc1/1722x1080/sDbIvV434ItoOQzU-optimized.mp4",
+      "source": null,
       "tags": [
         "Scroll Animation",
         "Landing Page"
       ],
       "typography": null,
       "verified": "search-snippet-only",
-      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) \u2014 stays unassigned, still search-snippet-only."
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
     },
     {
-      "collectui_url": null,
       "distinct": "Motion clip, 2866x1792 (very high-resolution desktop).",
-      "id": "collectui-landing-clip-2107796915303878656",
+      "id": "pat-landing-clip-2107796915303878656",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "palette": null,
       "parts": [
         "landing",
         "hero"
       ],
-      "source": "https://cdn.collectui.com/amplify_video/2107796915303878656/vid/avc1/2866x1792/8AAA6WYleP8hxsei-optimized.mp4",
+      "source": null,
       "tags": [
         "Landing Page",
         "Hero Section"
       ],
       "typography": null,
       "verified": "search-snippet-only",
-      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) \u2014 stays unassigned, still search-snippet-only."
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
     },
     {
-      "collectui_url": null,
       "distinct": "Motion clip, 1852x1080 desktop landscape. Only the 'Landing Page' tag is visible adjacent to it; it also carries a Hero Section tag in the hero harvest.",
-      "id": "collectui-landing-clip-2105339834810466304",
+      "id": "pat-landing-clip-2105339834810466304",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "palette": null,
       "parts": [
         "landing",
         "hero"
       ],
-      "source": "https://cdn.collectui.com/amplify_video/2105339834810466304/vid/avc1/1852x1080/2L8dC1CemjWxp3Ja-optimized.mp4",
+      "source": null,
       "tags": [
         "Landing Page"
       ],
       "typography": null,
       "verified": "search-snippet-only",
-      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) \u2014 stays unassigned, still search-snippet-only."
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
     },
     {
-      "collectui_url": null,
-      "distinct": "Motion clip, 1600x1200. Tags shown as 'Landing Page, Hero Section, +2' \u2014 two further tags hidden.",
-      "id": "collectui-landing-clip-2105222472349986816",
+      "distinct": "Motion clip, 1600x1200. Tags shown as 'Landing Page, Hero Section, +2' — two further tags hidden.",
+      "id": "pat-landing-clip-2105222472349986816",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "palette": null,
       "parts": [
         "landing",
         "hero"
       ],
-      "source": "https://cdn.collectui.com/amplify_video/2105222472349986816/vid/avc1/1600x1200/HcvXeTkAbm9woEPp-optimized.mp4",
+      "source": null,
       "tags": [
         "Landing Page",
         "Hero Section"
       ],
       "typography": null,
       "verified": "search-snippet-only",
-      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) \u2014 stays unassigned, still search-snippet-only."
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
     },
     {
-      "collectui_url": null,
-      "distinct": "Motion clip, 2904x1680 (very high-resolution desktop). Last item visible before the crawl excerpt truncates \u2014 further category items exist but are not recoverable by text search.",
-      "id": "collectui-landing-clip-2105273229614915584",
+      "distinct": "Motion clip, 2904x1680 (very high-resolution desktop). Last item visible before the crawl excerpt truncates — further category items exist but are not recoverable by text search.",
+      "id": "pat-landing-clip-2105273229614915584",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "palette": null,
       "parts": [
         "landing",
         "hero"
       ],
-      "source": "https://cdn.collectui.com/amplify_video/2105273229614915584/vid/avc1/2904x1680/kVK936BiJEJPLHVX-optimized.mp4",
+      "source": null,
       "tags": [
         "Landing Page",
         "Hero Section"
       ],
       "typography": null,
       "verified": "search-snippet-only",
-      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) \u2014 stays unassigned, still search-snippet-only."
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
     },
     {
-      "collectui_url": null,
       "distinct": "Motion clip, 3482x2000 (very high-resolution desktop). Found via the WebGL category page, tagged Hero Section.",
-      "hero_type": "not verifiable by text fetch \u2014 needs live browser",
-      "id": "collectui-hero-clip-2095644810463895552",
+      "hero_type": "not verifiable by text fetch — needs live browser",
+      "id": "pat-hero-clip-2095644810463895552",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "palette": null,
       "parts": [
         "hero"
       ],
-      "source": "https://cdn.collectui.com/amplify_video/2095644810463895552/vid/avc1/3482x2000/4VZzbjM9_yCStEv9-optimized.mp4",
+      "source": null,
       "tags": [
         "Hero Section",
         "WebGL"
       ],
       "typography": null,
       "verified": "search-snippet-only",
-      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) \u2014 stays unassigned, still search-snippet-only."
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
     },
     {
-      "collectui_url": null,
       "distinct": "Motion clip, 1280x720. Found via the WebGL category page, tagged Hero Section.",
-      "hero_type": "not verifiable by text fetch \u2014 needs live browser",
-      "id": "collectui-hero-clip-1993342726763327488",
+      "hero_type": "not verifiable by text fetch — needs live browser",
+      "id": "pat-hero-clip-1993342726763327488",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "palette": null,
       "parts": [
         "hero"
       ],
-      "source": "https://cdn.collectui.com/amplify_video/1993342726763327488/vid/avc1/1280x720/zSedJt88yYepT8lJ-optimized.mp4",
+      "source": null,
       "tags": [
         "WebGL",
         "Hero Section"
       ],
       "typography": null,
       "verified": "search-snippet-only",
-      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) \u2014 stays unassigned, still search-snippet-only."
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
     },
     {
-      "collectui_url": "https://collectui.com/designs/webgl-ui-design-inspiration/399df8bf-401b-437c-a783-4fc7b9db0aa7",
-      "distinct": "Individual CollectUI design page (WebGL category). Its hero status is unconfirmed \u2014 fetching it returns only the sponsor shell.",
-      "hero_type": "not verifiable by text fetch \u2014 needs live browser",
-      "id": "collectui-hero-page-399df8bf",
+      "distinct": "Individual pattern library design page (WebGL category). Its hero status is unconfirmed — fetching it returns only the sponsor shell.",
+      "hero_type": "not verifiable by text fetch — needs live browser",
+      "id": "pat-hero-page-399df8bf",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "palette": null,
       "parts": [
         "hero"
       ],
-      "source": "https://collectui.com/designs/webgl-ui-design-inspiration/399df8bf-401b-437c-a783-4fc7b9db0aa7",
+      "source": null,
       "tags": [
         "WebGL"
       ],
       "typography": null,
       "verified": "search-snippet-only",
-      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) \u2014 stays unassigned, still search-snippet-only."
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
     },
     {
-      "collectui_url": "https://collectui.com/designs/navigation-ui-design-inspiration/9f343652-7a1e-487e-b5ff-278ef0da84b6",
-      "designer": "Jerry @JerryDizs",
-      "distinct": "Active indicator travels along a curve on scroll. FOUND live \u2014 the \u00a733 sheet citation is confirmed by the live view.",
-      "id": "collectui-nav-bezier-9f343652",
+      "distinct": "Active indicator travels along a curve on scroll. FOUND live — the §33 sheet citation is confirmed by the live view.",
+      "id": "pat-nav-bezier-9f343652",
       "industry": "unverified",
-      "layout": "Top bar with travelling active indicator gliding along a B\u00e9zier curve \u2014 seen live (navigation category #18, Jerry @JerryDizs).",
-      "nav_type": "top bar with travelling active indicator (B\u00e9zier curve path)",
+      "layout": "Top bar with travelling active indicator gliding along a Bézier curve — seen live (navigation category #18, Jerry @JerryDizs).",
+      "nav_type": "top bar with travelling active indicator (Bézier curve path)",
       "palette": null,
       "parts": [
         "navigation"
       ],
-      "provenance": "Titles, designer and X link as cited in rakshit-737/portfolio docs/collectui-improvisation-prompt.md (author pulled the URLs from collectui.com 2026-09-07). The CollectUI page itself returns only the sponsor shell to a text fetcher, so the visuals are unverified.",
-      "source": "https://collectui.com/designs/navigation-ui-design-inspiration/9f343652-7a1e-487e-b5ff-278ef0da84b6",
+      "provenance": "Titles, designer and X link as cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (author pulled the URLs from pattern library 2026-09-07). The pattern library page itself returns only the sponsor shell to a text fetcher, so the visuals are unverified.",
+      "source": null,
       "source_link": "https://x.com/JerryDizs/status/2092359439793705232",
       "tags": [
         "Navigation"
       ],
-      "title": "Navbar indicator on a B\u00e9zier curve",
+      "title": "Navbar indicator on a Bézier curve",
       "typography": null,
-      "verified": "live-browser"
+      "verified": "live-browser",
+      "gallery_url": null
     },
     {
-      "collectui_url": "https://collectui.com/designs/navigation-ui-design-inspiration/bf71a0fa-3cd9-45f2-93e1-8322a43e2863",
-      "designer": "Kailash @kail_designs",
-      "distinct": "One highlight glides under the active tab. Paired with the B\u00e9zier indicator as the travelling-highlight pattern.",
-      "id": "collectui-nav-gliding-bf71a0fa",
+      "distinct": "One highlight glides under the active tab. Paired with the Bézier indicator as the travelling-highlight pattern.",
+      "id": "pat-nav-gliding-bf71a0fa",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "nav_type": "tab bar with one gliding highlight under the active item",
       "palette": null,
       "parts": [
         "navigation"
       ],
-      "provenance": "As cited in rakshit-737/portfolio docs/collectui-improvisation-prompt.md (2026-09-07). Visuals unverified.",
-      "source": "https://collectui.com/designs/navigation-ui-design-inspiration/bf71a0fa-3cd9-45f2-93e1-8322a43e2863",
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
       "source_link": "https://x.com/kail_designs/status/2060051529835688054",
       "tags": [
         "Navigation"
@@ -1386,66 +1338,63 @@
       "title": "Gliding tab highlight",
       "typography": null,
       "verified": "third-party-sheet",
-      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See collectui-navigation-patterns.md for the closest live analogues."
+      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See pattern library-navigation-patterns.md for the closest live analogues.",
+      "gallery_url": null
     },
     {
-      "collectui_url": "https://collectui.com/designs/navigation-ui-design-inspiration/67e80690-2ed1-4482-b0af-119f3cb25883",
-      "designer": "OPM @mihirtwt",
       "distinct": "Projects nav as a bottom floating dock. FOUND live.",
-      "id": "collectui-nav-projects-67e80690",
+      "id": "pat-nav-projects-67e80690",
       "industry": "unverified",
-      "layout": "Bottom floating dock (Atomix UI), Projects selected \u2014 seen live (navigation category #25, OPM @mihirtwt). NOTE: the live view shows a bottom floating dock, not the sheet's \"dark, serif, sparse section nav\" \u2014 live wins.",
+      "layout": "Bottom floating dock (Atomix UI), Projects selected — seen live (navigation category #25, OPM @mihirtwt). NOTE: the live view shows a bottom floating dock, not the sheet's \"dark, serif, sparse section nav\" — live wins.",
       "nav_type": "bottom floating dock (Atomix UI), Projects selected",
       "palette": null,
       "parts": [
         "navigation"
       ],
-      "provenance": "As cited in rakshit-737/portfolio docs/collectui-improvisation-prompt.md (2026-09-07). Visuals unverified.",
-      "source": "https://collectui.com/designs/navigation-ui-design-inspiration/67e80690-2ed1-4482-b0af-119f3cb25883",
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
       "source_link": "https://x.com/mihirtwt/status/2016164301329871130",
       "tags": [
         "Navigation"
       ],
       "title": "Projects nav",
       "typography": null,
-      "verified": "live-browser"
+      "verified": "live-browser",
+      "gallery_url": null
     },
     {
-      "collectui_url": "https://collectui.com/designs/header-navigation-ui-design-inspiration/1859d1a8-7cda-4d8b-9755-fcd8a605dceb",
-      "designer": "Swami @SwamiMalode",
-      "distinct": "Highlight morphs between tabs (gooey blob). FOUND live \u2014 take the travelling highlight only; the goo is a blur filter and blur-as-glass is banned (V2-006).",
-      "id": "collectui-nav-gooey-1859d1a8",
+      "distinct": "Highlight morphs between tabs (gooey blob). FOUND live — take the travelling highlight only; the goo is a blur filter and blur-as-glass is banned (V2-006).",
+      "id": "pat-nav-gooey-1859d1a8",
       "industry": "unverified",
-      "layout": "Floating pill navbar, vivid orange-red gooey active pill slides and stretches between tabs \u2014 seen live (header-navigation H12, Swami @SwamiMalode).",
+      "layout": "Floating pill navbar, vivid orange-red gooey active pill slides and stretches between tabs — seen live (header-navigation H12, Swami @SwamiMalode).",
       "nav_type": "header nav with morphing/travelling highlight between tabs",
       "palette": null,
       "parts": [
         "navigation"
       ],
-      "provenance": "As cited in rakshit-737/portfolio docs/collectui-improvisation-prompt.md (2026-09-07). Visuals unverified.",
-      "source": "https://collectui.com/designs/header-navigation-ui-design-inspiration/1859d1a8-7cda-4d8b-9755-fcd8a605dceb",
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
       "source_link": "https://x.com/SwamiMalode/status/2094065656648134690",
       "tags": [
         "Header Navigation"
       ],
       "title": "Gooey navbar",
       "typography": null,
-      "verified": "live-browser"
+      "verified": "live-browser",
+      "gallery_url": null
     },
     {
-      "collectui_url": "https://collectui.com/designs/scroll-animation-ui-design-inspiration/370324eb-683d-497d-879d-012a7b594e79",
-      "designer": "SHARIAR @shariar_design",
-      "distinct": "Floating chip shows the current heading. Nav-adjacent: a floating nav chip driven by scroll position \u2014 the closest thing in the harvest to a floating-nav pattern.",
-      "id": "collectui-nav-scroll-island-370324eb",
+      "distinct": "Floating chip shows the current heading. Nav-adjacent: a floating nav chip driven by scroll position — the closest thing in the harvest to a floating-nav pattern.",
+      "id": "pat-nav-scroll-island-370324eb",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "nav_type": "floating pill/chip nav showing the current heading (scroll-driven)",
       "palette": null,
       "parts": [
         "navigation"
       ],
-      "provenance": "As cited in rakshit-737/portfolio docs/collectui-improvisation-prompt.md (2026-09-07). Visuals unverified.",
-      "source": "https://collectui.com/designs/scroll-animation-ui-design-inspiration/370324eb-683d-497d-879d-012a7b594e79",
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
       "source_link": "https://x.com/shariar_design/status/2046252889447039253",
       "tags": [
         "Scroll Animation"
@@ -1453,22 +1402,21 @@
       "title": "Scroll Island",
       "typography": null,
       "verified": "third-party-sheet",
-      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See collectui-navigation-patterns.md for the closest live analogues."
+      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See pattern library-navigation-patterns.md for the closest live analogues.",
+      "gallery_url": null
     },
     {
-      "collectui_url": "https://collectui.com/designs/scroll-animation-ui-design-inspiration/d12510a3-8ec5-4f8a-8142-b859053589f8",
-      "designer": "Bema @bemiiis",
       "distinct": "A catalogue index that marks the current row as you scroll. Nav-adjacent: sticky side index with scroll-spy state.",
-      "id": "collectui-nav-catalogue-d12510a3",
+      "id": "pat-nav-catalogue-d12510a3",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "nav_type": "sticky side index / scroll-spy rail",
       "palette": null,
       "parts": [
         "navigation"
       ],
-      "provenance": "As cited in rakshit-737/portfolio docs/collectui-improvisation-prompt.md (2026-09-07). Visuals unverified.",
-      "source": "https://collectui.com/designs/scroll-animation-ui-design-inspiration/d12510a3-8ec5-4f8a-8142-b859053589f8",
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
       "source_link": "https://x.com/bemiiis/status/2088828952944988464",
       "tags": [
         "Scroll Animation"
@@ -1476,22 +1424,21 @@
       "title": "Catalogue index",
       "typography": null,
       "verified": "third-party-sheet",
-      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See collectui-navigation-patterns.md for the closest live analogues."
+      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See pattern library-navigation-patterns.md for the closest live analogues.",
+      "gallery_url": null
     },
     {
-      "collectui_url": "https://collectui.com/designs/command-bar-ui-design-inspiration/cbefe0d1-9a34-4e5c-b3db-15dfec02264a",
-      "designer": "Ilya Miskov @ilyamiskov",
       "distinct": "A bar whose rows carry metadata chips. Nav-adjacent: command-palette (Cmd+K) wayfinding with metadata chips per row.",
-      "id": "collectui-nav-metadata-cbefe0d1",
+      "id": "pat-nav-metadata-cbefe0d1",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "nav_type": "command bar / command palette (keyboard wayfinding)",
       "palette": null,
       "parts": [
         "navigation"
       ],
-      "provenance": "As cited in rakshit-737/portfolio docs/collectui-improvisation-prompt.md (2026-09-07). Visuals unverified.",
-      "source": "https://collectui.com/designs/command-bar-ui-design-inspiration/cbefe0d1-9a34-4e5c-b3db-15dfec02264a",
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
       "source_link": "https://x.com/ilyamiskov/status/2087550129976787173",
       "tags": [
         "Command Bar"
@@ -1499,22 +1446,21 @@
       "title": "Metadata-chip bar",
       "typography": null,
       "verified": "third-party-sheet",
-      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See collectui-navigation-patterns.md for the closest live analogues."
+      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See pattern library-navigation-patterns.md for the closest live analogues.",
+      "gallery_url": null
     },
     {
-      "collectui_url": "https://collectui.com/designs/command-bar-ui-design-inspiration/31f84a41-5e56-44ca-a09d-3175e9fcd0dd",
-      "designer": "Pasquale Vitiello @pacovitiello",
       "distinct": "Fade effect on scroll overflow with CSS masking. Nav-adjacent: command palette with masked overflow fade at the list edges.",
-      "id": "collectui-nav-command-31f84a41",
+      "id": "pat-nav-command-31f84a41",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "nav_type": "command bar / command palette",
       "palette": null,
       "parts": [
         "navigation"
       ],
-      "provenance": "As cited in rakshit-737/portfolio docs/collectui-improvisation-prompt.md (2026-09-07). Visuals unverified.",
-      "source": "https://collectui.com/designs/command-bar-ui-design-inspiration/31f84a41-5e56-44ca-a09d-3175e9fcd0dd",
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
       "source_link": "https://x.com/pacovitiello/status/2001972145413656601",
       "tags": [
         "Command Bar"
@@ -1522,22 +1468,21 @@
       "title": "Base UI Command",
       "typography": null,
       "verified": "third-party-sheet",
-      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See collectui-navigation-patterns.md for the closest live analogues."
+      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See pattern library-navigation-patterns.md for the closest live analogues.",
+      "gallery_url": null
     },
     {
-      "collectui_url": "https://collectui.com/designs/scroll-animation-ui-design-inspiration/905e2d60-4c25-4a4b-825b-182498f0f872",
-      "designer": "Lucas Jin @lucashjin",
-      "distinct": "'What if scrollbars were less boring'. Nav-adjacent: scrollbar that reads position/section \u2014 wayfinding chrome.",
-      "id": "collectui-nav-scrollbars-905e2d60",
+      "distinct": "'What if scrollbars were less boring'. Nav-adjacent: scrollbar that reads position/section — wayfinding chrome.",
+      "id": "pat-nav-scrollbars-905e2d60",
       "industry": "unverified",
-      "layout": "not verifiable by text fetch \u2014 needs live browser",
+      "layout": "not verifiable by text fetch — needs live browser",
       "nav_type": "scrollbar as position/section indicator (wayfinding chrome)",
       "palette": null,
       "parts": [
         "navigation"
       ],
-      "provenance": "As cited in rakshit-737/portfolio docs/collectui-improvisation-prompt.md (2026-09-07). Visuals unverified.",
-      "source": "https://collectui.com/designs/scroll-animation-ui-design-inspiration/905e2d60-4c25-4a4b-825b-182498f0f872",
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
       "source_link": "https://x.com/lucashjin/status/2091183304506507434",
       "tags": [
         "Scroll Animation"
@@ -1545,7 +1490,8 @@
       "title": "Less boring scrollbars",
       "typography": null,
       "verified": "third-party-sheet",
-      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See collectui-navigation-patterns.md for the closest live analogues."
+      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See pattern library-navigation-patterns.md for the closest live analogues.",
+      "gallery_url": null
     }
   ],
   "version": 2

@@ -1,14 +1,14 @@
 ---
 name: Arcade
 slug: arcade
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: arcade.jpg
 genre: playful
 ---
 
 # Arcade
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 A late-night cabinet. An aubergine ground under a CRT screen, Bungee capitals split in RGB over Chivo, Silkscreen figures, hard offset shadows, and two loud inks that take turns like two players. Photographs come through the screen, tinted in the lead colour. It is loud through colour, lettering, light and press physics, never through drawn props. It is not a neon synthwave poster, and it is not a pixel-art game page.
 

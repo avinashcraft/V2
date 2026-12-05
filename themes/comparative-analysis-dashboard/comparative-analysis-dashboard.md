@@ -1,6 +1,6 @@
 # Comparative Analysis Dashboard — DRAFT
 
-Status: DRAFT. Written fresh in V2's own words from the UI Lingo style
+Status: DRAFT. Written fresh in V2's own words from a style catalog
 page — no text or code copied from the source. Values below come only
 from what the source page states; anything the page did not publish
 (font names, exact hex values) is marked TBD and must be set at review.
@@ -9,7 +9,7 @@ Photo `comparative-analysis-dashboard.jpg` — supplied by Avinash.
 ---
 name: Comparative Analysis Dashboard
 slug: comparative-analysis-dashboard
-source: "Reference: https://uilingo.dev/styles/comparative-analysis-dashboard/ (UI Lingo), inspired by"
+source: "Reference: style catalog, inspired by"
 photo: comparative-analysis-dashboard.jpg
 genre: dashboard-comparison
 ---

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Book more patients — After-Hours Booking Machine</title>
+<meta name="description" content="After-hours bookings handled while your team sleeps.">
+<meta property="og:title" content="Book more patients — After-Hours Booking Machine">
+<meta property="og:image" content="https://example.com/og.png">
+<style>
+:root {
+  --color-bg: #0b0b0b;
+  --color-ink: #f4f1ea;
+  --color-accent: #e5383b;
+  --color-accent-strong: #b91c1c;
+  --color-link: #8ab4ff;
+  --font-body: "Inter", sans-serif;
+}
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--color-link); outline-offset: 2px; }
+body { font-size: 16px; line-height: 1.6; font-family: var(--font-body); color: var(--color-ink); background: var(--color-bg); }
+.hero { width: 100%; }
+.card { box-shadow: 0 1px 0 var(--color-accent); transition: transform 0.3s ease, opacity 0.3s ease; }
+button { padding: 12px 16px; background: var(--color-accent-strong); color: var(--color-ink); }
+button:hover { opacity: .92; }
+a { color: var(--color-link); }
+/* V2-129: three classless nav links, each with a visible hover state.
+   The hover probe must target each link itself — before the fix its
+   bare "a" selector probed the first anchor three times, and the
+   second and third reads matched their own "before" (the mouse never
+   left the first link) and warned on links that were never hovered. */
+nav a:hover { color: var(--color-accent); text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <span>After-Hours Booking Machine</span>
+  <nav>
+    <a href="#features">What you get</a>
+    <a href="#proof">Results</a>
+    <a href="#book">Book</a>
+  </nav>
+</header>
+<h1>Book more patients, without a bigger front desk</h1>
+<p>After-hours bookings handled while your team sleeps. Demo takes 15 minutes to set up.</p>
+<button>Book a demo</button>
+<a href="#">See how it works</a>
+<section id="features"><h2>What you get</h2><p>Every missed call answered.</p></section>
+<section id="proof"><h2>Results</h2><p>One clinic booked 12 extra appointments in a month.</p></section>
+<section id="book"><h2>Book</h2><p>Pick a time that suits you.</p></section>
+</body>
+</html>

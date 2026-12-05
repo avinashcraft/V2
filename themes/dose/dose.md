@@ -1,8 +1,8 @@
 ---
 name: Dose
 slug: dose
-source: "Reference: hallmark (MIT), inspired by"
-photo: dose.jpg (hallmark, MIT)
+source: "Reference: theme library (MIT), inspired by"
+photo: dose.jpg (theme library, MIT)
 genre: modern-minimal
 ---
 

@@ -1,7 +1,7 @@
 # Grain Paper — DRAFT
 
-Status: DRAFT. Written fresh in V2's own words from The Design Cards
-style page — no text or code copied from the source. Values below come
+Status: DRAFT. Written fresh in V2's own words from a style catalog
+page — no text or code copied from the source. Values below come
 only from what the source page states; anything the page did not publish
 (font names, exact hex values, radii) is marked TBD and must be set at
 review. Photo `grain-paper.jpg` — supplied by Avinash.
@@ -9,7 +9,7 @@ review. Photo `grain-paper.jpg` — supplied by Avinash.
 ---
 name: Grain Paper
 slug: grain-paper
-source: "Reference: https://www.thedesign.cards/styles/grain-paper (The Design Cards), inspired by"
+source: "Reference: style catalog, inspired by"
 photo: grain-paper.jpg
 genre: editorial-paper
 ---

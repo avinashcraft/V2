@@ -25,6 +25,13 @@
  *   so it is clean to both scanners now.
  * - slop.html deep scan: 3 FAIL (V2-194, V2-054, V2-954),
  *   2 WARN, score 81, exit 1.
+ * - qa-1195.html deep scan: 4 FAIL (V2-1195 console, V2-1195
+ *   network, V2-1196, V2-1197), 0 WARN, score 80, exit 1 (§41).
+ *   The fixture throws a console error and a page error, loads a
+ *   missing script, declares a missing font, and embeds a missing
+ *   video — each QA probe fires once.
+ * - Every scan also writes v2-deep-early.png (the ~0.35s first
+ *   paint frame) next to the desktop and mobile shots (§41).
  */
 
 import { describe, it } from 'node:test';
@@ -104,6 +111,41 @@ describe('deep scan: fixtures (browser)', () => {
       assert.match(readFileSync(report, 'utf8'), /100\/100/, 'expected "100/100" in the report');
       assert.ok(existsSync(join(dir, 'v2-deep-desktop.png')), 'expected a desktop screenshot next to the report');
       assert.ok(existsSync(join(dir, 'v2-deep-mobile.png')), 'expected a mobile screenshot next to the report');
+      assert.ok(existsSync(join(dir, 'v2-deep-early.png')), 'expected an early-frame (~0.35s first paint) screenshot next to the report');
+    });
+  });
+
+  it('qa fixture: console error + failed request + missing font + broken video → V2-1195/1196/1197 (§41)', { timeout: 120000 }, async (t) => {
+    if (!(await skipIfNoBrowser(t))) return;
+    withTempDir((dir) => {
+      const page = join(dir, 'qa-1195.html');
+      copyFileSync(join(fixtures, 'qa-1195.html'), page);
+      const json = join(dir, 'qa-1195-deep.json');
+      const r = runDeep([page, '--score', '--json', json]);
+      assert.equal(r.status, 1, `expected exit 1 (4 FAIL), got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+      assert.ok(existsSync(json), `expected JSON at ${json}`);
+      const data = readJson(json);
+      assert.equal(data.fails, 4, `expected 4 FAIL, got ${data.fails}: ${JSON.stringify(data.findings)}`);
+      assert.equal(data.warns, 0, `expected 0 WARN, got ${data.warns}: ${JSON.stringify(data.findings)}`);
+      assert.equal(data.score, 80, `expected score 80, got ${data.score}`);
+      const failRules = data.findings.filter((f) => f.sev === 'FAIL').map((f) => f.rule).sort();
+      assert.deepEqual(failRules, ['V2-1195', 'V2-1195', 'V2-1196', 'V2-1197'], `expected FAIL rules V2-1195/V2-1195/V2-1196/V2-1197, got ${failRules}`);
+      assert.ok(existsSync(join(dir, 'v2-deep-early.png')), 'expected an early-frame screenshot');
+    });
+  });
+
+  it('hover fixture: three classless nav links with hover styles, no V2-129 WARN (probe targets each link)', { timeout: 120000 }, async (t) => {
+    if (!(await skipIfNoBrowser(t))) return;
+    withTempDir((dir) => {
+      const page = join(dir, 'hover-129.html');
+      copyFileSync(join(fixtures, 'hover-129.html'), page);
+      const json = join(dir, 'hover-129-deep.json');
+      const r = runDeep([page, '--score', '--json', json]);
+      assert.ok(existsSync(json), `expected JSON at ${json}`);
+      const data = readJson(json);
+      const hoverWarns = data.findings.filter((f) => f.rule === 'V2-129');
+      assert.deepEqual(hoverWarns, [], `expected no V2-129 WARN, got ${JSON.stringify(hoverWarns)}`);
+      assert.equal(data.score, 100, `expected score 100, got ${data.score}: ${JSON.stringify(data.findings)}`);
     });
   });
 

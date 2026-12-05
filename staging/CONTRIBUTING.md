@@ -32,7 +32,7 @@ Thanks for contributing. V2 is a small repo with strict rules: everything is in 
    - **FAIL** — the page or design is slop until fixed. Ship-blocker.
    - **WARN** — flag it; fix unless the brief pins it on purpose and the reason is written down.
    - **JUDGE** — needs a human eye or the brief; V2 flags it with the question to ask, never auto-fails it.
-4. Tag the source at the end of the rule, for example `(unslop 1–2; hallmark 2a)` or `(Avinash, 2026-11-26 — V2-original)`. A rule with no source does not ship.
+4. Tag the source at the end of the rule, for example `(unslop 1–2; theme 2a)` or `(Avinash, 2026-11-26 — V2-original)`. A rule with no source does not ship.
 5. Write the rule in fresh V2 words. Do not copy the source skill's wording.
 6. Keep the rule checkable: a reader must be able to tell, from the page alone, whether the rule passes or fails.
 

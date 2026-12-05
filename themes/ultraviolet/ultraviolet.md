@@ -1,16 +1,16 @@
 # Ultraviolet — DRAFT
 
-Status: DRAFT. Written fresh in V2's own words from the hallmark theme
+Status: DRAFT. Written fresh in V2's own words from the theme library theme
 — no text or code copied from the source. Values below come only from
 what the source states; anything the source did not publish is marked
 TBD and must be set at review. Photo `ultraviolet.jpg` copied from
-hallmark with attribution (hallmark, MIT).
+theme library with attribution (theme library, MIT).
 
 ---
 name: Ultraviolet
 slug: ultraviolet
-source: "Reference: hallmark (MIT), inspired by"
-photo: ultraviolet.jpg (hallmark, MIT)
+source: "Reference: theme library (MIT), inspired by"
+photo: ultraviolet.jpg (theme library, MIT)
 genre: modern-minimal
 ---
 

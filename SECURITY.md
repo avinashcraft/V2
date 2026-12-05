@@ -22,6 +22,8 @@ The maintainer will confirm the report, fix it, and credit you in the release no
 
 V2 is a static repo of Markdown, a zero-dependency Node checker, and theme files. It runs no server, stores no user data, and asks for no credentials. The checker fetches only the URL you pass to it, and only to read that page and audit its links.
 
+Until the URL fetcher is hardened, only check URLs you trust — do not run `v2 check` on a URL you did not choose yourself.
+
 ## Supported versions
 
 Only the latest release on GitHub is supported with security fixes. Staging drafts (including any `v0.3.0` draft) are not releases until they are pushed and tagged.

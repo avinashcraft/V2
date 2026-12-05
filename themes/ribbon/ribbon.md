@@ -1,14 +1,14 @@
 ---
 name: Ribbon
 slug: ribbon
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: ribbon.jpg
 genre: atmospheric
 ---
 
 # Ribbon
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 The hour before sleep, set quietly. Instrument Sans at 400, upright and tightly set, for every head. Figtree in a soft grey for reading. Hairline rules instead of boxes. The night itself is drawn as slow light behind a machined instrument that really sets the levels. The calm comes from light type, slow light and well-made parts. It is not a glossy wellness app and not a sky of stars and moons.
 

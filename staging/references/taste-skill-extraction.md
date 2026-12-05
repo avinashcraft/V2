@@ -144,7 +144,7 @@ feeling.
 ## What V2 already has vs what is new
 
 V2 already covers much of taste-skill's ground from earlier skills
-(unslop, hallmark, stop-slop, ui-taste, aceternity, ux-motion,
+(unslop, theme library, stop-slop, ui-taste, animated component library, ux-motion,
 component-gallery, spline). The overlaps, with the covering rule:
 
 - One accent, one system, one radius scale, one button pair —

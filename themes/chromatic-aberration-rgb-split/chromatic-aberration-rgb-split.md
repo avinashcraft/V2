@@ -1,6 +1,6 @@
 # Chromatic Aberration / RGB Split — DRAFT
 
-Status: DRAFT. Written fresh in V2's own words from the UI Lingo style
+Status: DRAFT. Written fresh in V2's own words from a style catalog
 page — no text or code copied from the source. Values below come only
 from what the source page states; anything the page did not publish
 (font names beyond the named Thai face) is marked TBD and must be set
@@ -9,7 +9,7 @@ at review. Photo `chromatic-aberration-rgb-split.jpg` — supplied by Avinash.
 ---
 name: Chromatic Aberration / RGB Split
 slug: chromatic-aberration-rgb-split
-source: "Reference: https://uilingo.dev/styles/chromatic-aberration-rgb-split/ (UI Lingo), inspired by"
+source: "Reference: style catalog, inspired by"
 photo: chromatic-aberration-rgb-split.jpg
 genre: dark-glitch
 ---

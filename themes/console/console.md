@@ -1,14 +1,14 @@
 ---
 name: Console
 slug: console
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: console.jpg
 genre: modern-minimal
 ---
 
 # Console
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 An instrument kept by careful people. A graphite ground stepped in three lightnesses, hairline panels cut from one surface, Host Grotesk for what a person reads, Atkinson Hyperlegible Mono for what an instrument measured, amber for a person and cool blue for an instrument. The ground is neutral so both meanings sit on it at equal weight, and nothing glows. It is not a neon terminal, a glass dashboard, or a science-fiction control room.
 

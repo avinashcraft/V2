@@ -3,7 +3,7 @@
 Avinash said "baki rehne do, boht hai abhi ke liye" — these 7 stay
 without a photo for now. Do NOT retry generating them and do NOT ask
 about them until he brings them up himself (by sending a photo or
-asking to generate). Photos with a photo now: 82/89 (50 hallmark + 31
+asking to generate). Photos with a photo now: 82/89 (50 theme-library + 31
 supplied + 1 generated, attached 2026-11-26).
 
 | # | Slug | Name | Source |

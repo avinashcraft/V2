@@ -1,14 +1,14 @@
 ---
 name: Spore
 slug: spore
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: spore.jpg
 genre: atmospheric
 ---
 
 # Spore
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 A cellar at night. Coffee-ground black warmed toward brown, a warm grain on its wells, parchment Young Serif over Instrument Sans, soft pills, photographs lit only by lamps and candles, and one oyster-mushroom pink. It feels close and handmade because the warmth sits in the ground, the grain, the figures and one soft colour, never in drawn light. It is not a dark-mode template with a glow, nor a wellness label.
 

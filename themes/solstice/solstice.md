@@ -1,14 +1,14 @@
 ---
 name: Solstice
 slug: solstice
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: solstice.jpg
 genre: editorial
 ---
 
 # Solstice
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 An almanac's warmth. Cream paper, warm brown ink, Yeseva One heads, Archivo for the reading and Archivo Narrow for the small print, gold hairlines doing the ruling, square surfaces on hard paper shadows, photographs taken in low late light, and one vermilion signal. It reads as seasonal and rural through the ink, the gold, a fat serif and the light in its pictures, never through drawings of produce. It is not a farmhouse script page and not a terracotta-on-cream template.
 

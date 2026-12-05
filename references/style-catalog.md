@@ -7,9 +7,9 @@ Checked 2026-11-26 via the sites' home pages (their `/styles/` URLs are
 Status: IN V2 = theme file exists in `themes/`. PENDING = not added yet.
 At push time this file can go to `references/style-catalog.md`.
 
-## UI Lingo — 105 styles (https://uilingo.dev/)
+## Style catalog — 105 styles
 
-Style URL: https://uilingo.dev/styles/<slug>/
+Style URL pattern: <style-catalog>/styles/<slug>/
 
 ### Minimal & Clean
 - bento-box-grid — PENDING
@@ -21,10 +21,10 @@ Style URL: https://uilingo.dev/styles/<slug>/
 - minimalism-swiss — PENDING
 - minimalist-monochrome — PENDING
 - quiet-luxury — PENDING
-- resend-com-like — IN V2
+- dark-literary — IN V2
 - stripe-com-like — PENDING
 - teenage-engineering-like — PENDING
-- vercel-com-like — PENDING
+- minimal-mono — PENDING
 
 ### Soft & Dimensional
 - 3d-hyperrealism — PENDING
@@ -72,8 +72,8 @@ Style URL: https://uilingo.dev/styles/<slug>/
 - hud-scifi-fui — PENDING
 - linear-dark-saas — PENDING
 - modern-dark-cinema — IN V2
-- raycast-com-like — IN V2
-- spatial-ui-visionos — IN V2
+- dark-launcher — IN V2
+- spatial-ui — IN V2
 - terminal-cli — PENDING
 
 ### Organic & Natural
@@ -158,7 +158,7 @@ Style URL: https://www.thedesign.cards/styles/<slug>
 - liquid-glass — PENDING (UI Lingo version already IN V2)
 - ai-native — PENDING
 - swiss-clarity — PENDING
-- vercel-style — IN V2
+- minimal-mono — IN V2
 - neo-brutalism — PENDING
 - aurora-gradient — PENDING
 - editorial-minimal — PENDING
@@ -168,7 +168,7 @@ Style URL: https://www.thedesign.cards/styles/<slug>
 - quiet-luxury — PENDING
 - mesh-gradient — PENDING
 - bold-minimalism — PENDING
-- raycast-style — PENDING (UI Lingo raycast-com-like already IN V2)
+- dark-launcher-style — PENDING (dark-launcher already IN V2)
 - bauhaus — PENDING (UI Lingo bauhaus already IN V2)
 - oled-minimal — PENDING
 - framer-style — PENDING
@@ -201,12 +201,12 @@ claymorphism, bauhaus, vaporwave, glassmorphism). Each site's spec is
 its own take — add the second one only if its when-to-use / tokens add
 something the first one does not.
 
-## Hallmark — 50 styles (MIT, local skill copy)
+## Theme library — 50 styles (MIT, local skill copy)
 
 Source: `~/workspace/custom-skills/hallmark/references/themes/`. All 50
 imported into V2 on 2026-11-26 as full V2 themes (fresh words, source
-credited "Reference: hallmark (MIT), inspired by", photos copied WITH
-attribution — hallmark is MIT, the one case where V2 copies photos).
+credited "Reference: theme library (MIT), inspired by", photos copied WITH
+attribution — the theme library is MIT, the one case where V2 copies photos).
 Rules V2-753–V2-952 (4 per theme).
 
 - almanac — IN V2
@@ -260,7 +260,7 @@ Rules V2-753–V2-952 (4 per theme).
 - wayfind — IN V2
 - werkstatt — IN V2
 
-Hallmark total: 50 — IN V2: 50, PENDING: 0.
+Theme-library total: 50 — IN V2: 50, PENDING: 0.
 
 ## Beyond these two sites (for later)
 

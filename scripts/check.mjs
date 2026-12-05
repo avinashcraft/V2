@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-/* V2 check — v0.4.0 (staging).
+/* V2 check — v0.5.0 (staging).
  * Zero dependencies, Node 18+.
  * Runs the MECHANICAL V2 rules (Part M/N style checks and the
  * general rules a script can verify) against local files or a URL.
  * Judgment rules (identity, taste, "does it feel generic") are NOT run
  * here — they need the agent and the full rules file:
- * references/detection-rules.md (928 rules, v1).
+ * references/detection-rules.md (938 rules, v1).
  * Scoring formula v1 (LOCKED 2026-12-01 by Avinash — see
  * staging/references/scoring.md): start at 100; FAIL -5 each,
  * WARN -2 each; a V2-300 FAIL costs 15; a Part A identity FAIL costs
- * 10 and any Part A FAIL fails the page outright (score 0); a Hallmark Floor FAIL
+ * 10 and any Part A FAIL fails the page outright (score 0); a the Floor FAIL
  * (V2-010, V2-027, V2-044, V2-047, V2-111, V2-142, V2-200, V2-201,
  * V2-1138, V2-1139) caps the score at 89 — no "ship it" while a Floor
  * item fails (GAP-7, §31); floor 0.
@@ -236,11 +236,12 @@ const CHECKS = [
   ['V2-1170', 'Patterns line and page markers disagree', 'all'],
   ['V2-1171', 'Pattern from another industry rendered', 'all'],
   ['V2-1172', 'Copied example data in an applied variant', 'all'],
+  ['V2-1188', 'Duplicate id on a page', 'all'],
 ];
 
 /* ---------- scoring formula v1 (locked 2026-12-01 — Avinash's answers) ---------- */
 const PART_A = new Set(['V2-001', 'V2-002', 'V2-003', 'V2-004', 'V2-005', 'V2-006', 'V2-007']);
-/* Hallmark Floor items with a V2 FAIL rule (GAP-7, §31): the Floor is
+/* the Floor items with a V2 FAIL rule (GAP-7, §31): the Floor is
  * not waivable, so a page failing any of these cannot be "ship it" —
  * the score caps at 89 no matter how few other findings it has. The
  * NovaTrend page proved the gap: 98/100 while failing :focus-visible
@@ -321,7 +322,7 @@ function buildReport(isUrl) {
 
 - Target: ${target}
 - Date: ${date}
-- V2 version: script v0.4.0, detection rules v1
+- V2 version: script v0.5.0, detection rules v1
 - Findings: ${fails.length} FAIL, ${warns.length} WARN
 
 ## Score
@@ -390,6 +391,21 @@ function checkText(text, where) {
     add(sev, rule, `${where}:${line}`, msg);
   };
 
+  // V2-1188 (§39) — duplicate id in a page. An id must identify one
+  // element: a duplicate breaks anchors, labels and scripts, and the
+  // generator shipped one (booking and CTA both id="book"). One FAIL
+  // per duplicated id, at the second occurrence.
+  {
+    const seen = new Map();
+    for (const m of scriptless.matchAll(/\bid="([^"]+)"/g)) {
+      const id = m[1];
+      if (seen.has(id)) {
+        add('FAIL', 'V2-1188', `${where}:${lineOf(text, m.index)}`, `Duplicate id "${id}" (first at line ${seen.get(id)}) — ids must be unique on the page.`);
+      } else {
+        seen.set(id, lineOf(text, m.index));
+      }
+    }
+  }
   // V2-010 — purple/blue gradients (incl. gradient text)
   for (const rule of cssRules) {
     for (const d of rule.declarations) {
@@ -417,12 +433,15 @@ function checkText(text, where) {
     }
   }
   // V2-959 — linear easing on a move that is not a spinner, progress
-  // bar or marquee. Timing functions only: a bare "linear" in a
+  // bar or marquee. A continuous loop is the same kind of motion
+  // as a marquee — linear is correct for it, so "loop" is exempt
+  // too (§41: the endless-loop recipe). Timing functions only: a
+  // bare "linear" in a
   // background (linear-gradient) sits on the background property, never
   // on transition/animation, so it cannot fire here. Selectors that
   // name a spinner, loader, progress bar or marquee are exempt —
   // linear is correct there.
-  const SPINNER_SEL = /spin|loader|progress|marquee|spinner/i;
+  const SPINNER_SEL = /spin|loader|progress|marquee|spinner|loop/i;
   const LINEAR_MSG = 'Linear easing on a move — use ease-out for entering, ease-in for leaving, ease-in-out for moving across the screen. Linear is only for spinners, progress bars and marquees.';
   for (const rule of cssRules) {
     if (SPINNER_SEL.test(rule.selector || '')) continue;
@@ -892,7 +911,7 @@ function checkText(text, where) {
     }
   }
   // V2-1138 — no :focus-visible on a page with interactive elements.
-  // Hallmark floor 26a: every interactive element has :focus-visible,
+  // Floor 26a: every interactive element has :focus-visible,
   // appearing instantly. Fires once per file when the page has a link,
   // button, input, select, textarea or tabindex and the CSS never
   // mentions :focus-visible. The NovaTrend page proved the gap: it
@@ -901,9 +920,9 @@ function checkText(text, where) {
     const hasInteractive = /<(a\b[^>]*href|button\b|input\b|select\b|textarea\b|[^>]*\btabindex\s*=)/i.test(scriptless);
     const hasFocusVisible = /:focus-visible/.test(text);
     if (hasInteractive && !hasFocusVisible)
-      add('FAIL', 'V2-1138', where, 'Interactive elements with no :focus-visible style — keyboard users get no focus ring. Add :focus-visible (Hallmark floor 26a).');
+      add('FAIL', 'V2-1138', where, 'Interactive elements with no :focus-visible style — keyboard users get no focus ring. Add :focus-visible (Floor 26a).');
   }
-  // V2-1139 — no overflow-x: clip on html/body. Hallmark floor 34:
+  // V2-1139 — no overflow-x: clip on html/body. Floor 34:
   // overflow-x: clip on both html and body, never hidden, never
   // 100vw. Fires once per file when the CSS never puts overflow-x:
   // clip on an html/body rule. A page with no CSS at all does not
@@ -918,7 +937,7 @@ function checkText(text, where) {
       }
     }
     if (cssRules.length > 0 && !hasClip)
-      add('FAIL', 'V2-1139', where, 'No overflow-x: clip on html/body — add it (Hallmark floor 34); never hidden, never 100vw.');
+      add('FAIL', 'V2-1139', where, 'No overflow-x: clip on html/body — add it (Floor 34); never hidden, never 100vw.');
   }
   // V2-1140 — mobile nav hidden with no hamburger replacement. A
   // CSS rule inside a max-width media query that sets display: none
@@ -1143,7 +1162,7 @@ function checkText(text, where) {
             }
           }
           for (const u of index.unassigned || []) if (u.id) known.add(u.id);
-          const named = [...text.matchAll(/(?:collectui|supp)-[a-z0-9-]+/g)].map((m) => m[0]);
+          const named = [...text.matchAll(/(?:pat|supp)-[a-z0-9-]+/g)].map((m) => m[0]);
           for (const id of [...new Set(named)]) {
             if (!known.has(id)) {
               add('FAIL', 'V2-1162', where, `Output names pattern "${id}", but the pattern index does not know it — use a recorded pattern id or record the pattern first.`);
@@ -1169,8 +1188,12 @@ function checkText(text, where) {
     if (patMatch && !/no industry entry matches/.test(text)) {
       const indId = patMatch[1];
       // The applied set: "<part> <id> → <variant>" segments.
+      // §41: the id group is any slug, not only the pattern-library
+      // prefixes — a reference layout claims its part the same way
+      // ("landing <ref-id> → <variant>"), and the → anchor keeps
+      // the "none recorded" segments from matching.
       const claimed = new Map();
-      for (const m of text.matchAll(/\b(landing|hero|navigation|footer|cta)\s+((?:collectui|supp)-[a-z0-9-]+)\s*→\s*([a-z-]+)/g)) {
+      for (const m of text.matchAll(/\b(landing|hero|navigation|footer|cta)\s+([a-z0-9-]+)\s*→\s*([a-z-]+)/g)) {
         claimed.set(m[1], { id: m[2], variant: m[3] });
       }
       // The rendered markers, per element. Each part's element carries
@@ -1215,6 +1238,11 @@ function checkText(text, where) {
         }
       }
       // V2-1171 — every rendered pattern belongs to the named industry.
+      // §41: a rendered marker whose id is the named reference's id
+      // is a reference layout, not a borrowed industry pattern —
+      // it is skipped here (its application is checked by V2-1158).
+      const refMatch = text.match(/Reference:\s*([a-z0-9-]+)/);
+      const refId = refMatch ? refMatch[1] : null;
       let index = null;
       try {
         index = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'staging', 'references', 'industry-patterns.json'), 'utf8'));
@@ -1230,6 +1258,7 @@ function checkText(text, where) {
           if (p && p.id) own.add(p.id);
         }
         for (const [part, r] of rendered) {
+          if (r.id === refId) continue;
           if (!own.has(r.id)) {
             add('FAIL', 'V2-1171', where, `Page renders ${part} pattern "${r.id}", but industry "${indId}" does not record it — a part never borrows another industry's pattern silently.`);
           }
@@ -1651,7 +1680,7 @@ function walk(path) {
 /* ---------- URL mode ---------- */
 async function fetchText(url) {
   try {
-    const r = await fetch(url, { headers: { 'user-agent': 'V2-check/0.4.0' }, signal: AbortSignal.timeout(15000) });
+    const r = await fetch(url, { headers: { 'user-agent': 'V2-check/0.5.0' }, signal: AbortSignal.timeout(15000) });
     return { ok: r.ok, status: r.status, text: r.ok ? await r.text() : '' };
   } catch {
     try {
@@ -1666,7 +1695,7 @@ async function fetchText(url) {
 async function checkUrl(url) {
   const res = await fetchText(url);
   if (!res.ok || !res.text) {
-    console.log(`V2 check v0.4.0 — ${url}`);
+    console.log(`V2 check v0.5.0 — ${url}`);
     console.log(`FAIL V2-LINK ${url}: could not fetch (status ${res.status || 'network error'}).`);
     console.log('Note: fetching a URL needs direct internet or a working proxy on this machine.');
     process.exit(2);
@@ -1709,7 +1738,7 @@ if (isUrl) {
   await checkUrl(target);
 } else {
   const files = walk(target);
-  if (!files.length) { console.log(`V2 check v0.4.0 — no checkable files under ${target}.`); process.exit(0); }
+  if (!files.length) { console.log(`V2 check v0.5.0 — no checkable files under ${target}.`); process.exit(0); }
   for (const f of files) checkText(readFileSync(f, 'utf8'), f);
 }
 
@@ -1744,7 +1773,7 @@ if (baselineMode) {
   }
 }
 
-console.log(`\nV2 check v0.4.0 — ${target}`);
+console.log(`\nV2 check v0.5.0 — ${target}`);
 if (!findings.length) {
   console.log('No mechanical findings. The judgment rules (identity, taste, "does it feel generic") still need the agent plus references/detection-rules.md.');
 } else {

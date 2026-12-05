@@ -92,6 +92,17 @@ describe('checker: fixtures', () => {
     assert.equal(r.status, 0, `expected exit 0, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
     assert.match(r.stdout, /0 FAIL, 0 WARN/, `expected "0 FAIL, 0 WARN" in output:\n${r.stdout}`);
   });
+
+  it('duplicate id yields FAIL V2-1188 at the second occurrence (exit 1)', () => {
+    withTempDir((dir) => {
+      const file = join(dir, 'dup-id.html');
+      writeFileSync(file, '<!DOCTYPE html>\n<html><head><title>T</title></head><body>\n<section id="book"><h1>T</h1></section>\n<section id="book"><h2>U</h2></section>\n</body></html>\n', 'utf8');
+      const r = runChecker([file]);
+      assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
+      assert.match(r.stdout, /FAIL V2-1188\b/, `expected FAIL V2-1188 in output:\n${r.stdout}`);
+      assert.match(r.stdout, /Duplicate id "book"/, `expected the duplicated id named in output:\n${r.stdout}`);
+    });
+  });
 });
 
 describe('checker: --score', () => {
@@ -525,7 +536,7 @@ describe('vibe truth + asset fit + references first (V2-1146–V2-1159)', () => 
     const r = runChecker([join(fixtures, 'ref-1159-unknown.html')]);
     assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
     assert.equal((r.stdout.match(/FAIL V2-1159/g) || []).length, 1, `expected exactly 1 FAIL V2-1159:\n${r.stdout}`);
-    assert.match(r.stdout, /costar-dashboard, got-tea-matcha-branding, elsies-dairy-branding, financial-dashboard, two26-studio, skeltch-stationery, auge-xp, sweet-tape, the-digital-third/);
+    assert.match(r.stdout, /saas-dashboard-orange, matcha-brand-green, heritage-dairy-cream, finance-dashboard-mono, studio-showcase-orange, stationery-foil-copper, experience-wordmark-yellow, tape-brand-lime, editorial-community-red/);
   });
 });
 
@@ -537,7 +548,7 @@ describe('industry patterns (V2-1162)', () => {
     const r = runChecker([join(fixtures, 'pat-1162-unknown-id.html')]);
     assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
     assert.equal((r.stdout.match(/FAIL V2-1162/g) || []).length, 1, `expected exactly 1 FAIL V2-1162:\n${r.stdout}`);
-    assert.match(r.stdout, /Output names pattern "collectui-landing-bogus-01"/);
+    assert.match(r.stdout, /Output names pattern "pat-landing-bogus-01"/);
   });
 
   it('V2-1162 fires on an industry the index does not know', () => {
@@ -573,7 +584,7 @@ describe('applied patterns must be true (V2-1170–V2-1172, §34)', () => {
     const r = runChecker([join(fixtures, 'pat-1170-claim-no-marker.html')]);
     assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
     assert.equal((r.stdout.match(/FAIL V2-1170/g) || []).length, 1, `expected exactly 1 FAIL V2-1170:\n${r.stdout}`);
-    assert.match(r.stdout, /claims cta applies "collectui-cta-saas-01" as "pricing-offer", but the page carries no cta marker/);
+    assert.match(r.stdout, /claims cta applies "pat-cta-saas-01" as "pricing-offer", but the page carries no cta marker/);
     assert.doesNotMatch(r.stdout, /FAIL V2-1171/);
     assert.doesNotMatch(r.stdout, /FAIL V2-1172/);
   });
@@ -582,14 +593,14 @@ describe('applied patterns must be true (V2-1170–V2-1172, §34)', () => {
     const r = runChecker([join(fixtures, 'pat-1170-marker-no-claim.html')]);
     assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
     assert.equal((r.stdout.match(/FAIL V2-1170/g) || []).length, 1, `expected exactly 1 FAIL V2-1170:\n${r.stdout}`);
-    assert.match(r.stdout, /Page marks footer as pattern "collectui-footer-saas-01"/);
+    assert.match(r.stdout, /Page marks footer as pattern "pat-footer-saas-01"/);
   });
 
   it('V2-1170 fires when the line and the marker disagree on the variant', () => {
     const r = runChecker([join(fixtures, 'pat-1170-mismatch.html')]);
     assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
     assert.equal((r.stdout.match(/FAIL V2-1170/g) || []).length, 1, `expected exactly 1 FAIL V2-1170:\n${r.stdout}`);
-    assert.match(r.stdout, /marks footer as "collectui-footer-saas-01" \/ "giant-striped-wordmark"/);
+    assert.match(r.stdout, /marks footer as "pat-footer-saas-01" \/ "giant-striped-wordmark"/);
   });
 
   it('V2-1170 does not trip on a testimonial blockquote <footer> before the page footer', () => {
@@ -603,8 +614,19 @@ describe('applied patterns must be true (V2-1170–V2-1172, §34)', () => {
     const r = runChecker([join(fixtures, 'pat-1171-foreign.html')]);
     assert.equal(r.status, 1, `expected exit 1, got ${r.status}. stdout:\n${r.stdout}\nstderr:\n${r.stderr}`);
     assert.equal((r.stdout.match(/FAIL V2-1171/g) || []).length, 1, `expected exactly 1 FAIL V2-1171:\n${r.stdout}`);
-    assert.match(r.stdout, /renders footer pattern "collectui-footer-finance-01", but industry "saas" does not record it/);
+    assert.match(r.stdout, /renders footer pattern "pat-footer-finance-01", but industry "saas" does not record it/);
     assert.doesNotMatch(r.stdout, /FAIL V2-1170/);
+  });
+
+  it('V2-1170–V2-1171 pass on a reference layout claimed the same way (§41)', () => {
+    // A reference layout claims its part in the Patterns line with
+    // the reference id, and the page marks it with the same id —
+    // the claim is true, and the marker is not a borrowed industry
+    // pattern, so neither rule fires.
+    const r = runChecker([join(fixtures, 'ref-layout-1170.html')]);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1170/, r.stdout);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1171/, r.stdout);
+    assert.doesNotMatch(r.stdout, /FAIL V2-1158/, r.stdout);
   });
 
   it('V2-1172 fires on the recorded design\u2019s example price inside the applied variant', () => {

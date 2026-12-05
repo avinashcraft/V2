@@ -1,14 +1,14 @@
 ---
 name: Carnival
 slug: carnival
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: carnival.jpg
 genre: editorial
 ---
 
 # Carnival
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 A loud, screen-printed register. Tinted paper, deep warm ink, Big Shoulders Display capitals over Golos Text, a hard ink shadow, and two accents that compete. Every surface is a flat fill with a hard edge, like a print pinned to a wall, and photographs come close and hot, framed the same way. The loudest thing on a page is a fact in the capitals at poster size, not a picture. It is not a pastel playground, a soft-shadow app, or a retro costume.
 

@@ -8,7 +8,7 @@ together.
 Sources: the severity of every rule (FAIL / WARN) is locked in
 `staging/detection-rules-v1.md` (Part A identity, Part J V2-300, Part O
 V2-191–V2-198, Part N components). The scoring shape borrows from the
-source skills without copying their text: hallmark (nothing ships with
+source skills without copying their text: theme library (nothing ships with
 an open FAIL), impeccable (P0–P3), stop-slop (revise below 35/50),
 motionsites (target average 8/10 with no score under 7).
 
@@ -98,7 +98,7 @@ score the script prints carries this label:
   workflow numbers, pipeline figures, dead nav anchors. The agent
   still checks scrollspy behaviour (V2-1127) and whether a pipeline
   figure was hardcoded rather than computed (V2-1126).
-- Hallmark Floor cap (GAP-7, §31): a page failing any Floor item
+- the Floor cap (GAP-7, §31): a page failing any Floor item
   with a V2 FAIL rule (V2-010, V2-027, V2-044, V2-047, V2-111,
   V2-142, V2-200, V2-201, V2-1138, V2-1139) cannot score "ship it" —
   the score caps at 89. The NovaTrend page proved the gap: 98/100
@@ -117,7 +117,7 @@ score the script prints carries this label:
   gate (V2-1148–V2-1150) and the generate tests (V2-1148–V2-1159)
   check them, not the score. The agent still judges whether a
   motion recipe suits the design (V2-1150 — motion follows the
-- CollectUI industry patterns (Part X, V2-1160–V2-1166): the script
+- pattern-library industry patterns (Part X, V2-1160–V2-1166): the script
   checks V2-1162 (a named pattern id must exist in the index).
   V2-1160, V2-1161, V2-1163, V2-1164 and V2-1166 are generator
   rules — the generate tests check them; V2-1165 is the `v2
@@ -127,7 +127,7 @@ score the script prints carries this label:
   design, never motion for motion's sake) and whether a supplied
   image is cropped right for its slot (V2-1154 — the script checks
   the ratio, not the crop).
-- CollectUI patterns application (Part Y, V2-1167–V2-1174): the script
+- pattern-library patterns application (Part Y, V2-1167–V2-1174): the script
   checks V2-1170 (markers agree with the Patterns line), V2-1171
   (never the wrong industry's pattern) and V2-1172 (no copied example
   data). V2-1167–V2-1169 and V2-1173–V2-1174 are generator rules —

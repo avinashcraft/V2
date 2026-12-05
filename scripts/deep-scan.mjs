@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* V2 deep scan, v0.4.0 (staging).
+/* V2 deep scan, v0.5.0 (staging).
  * Renders the target in real Chromium (Playwright) and runs axe-core
  * against the rendered DOM, plus V2 computed-style checks that a text
  * scanner cannot see: real body font size, real 375px overflow, real
@@ -58,7 +58,7 @@ import { pathToFileURL } from 'node:url';
 import http from 'node:http';
 import { loadBaseline, saveBaseline, filterNew, resolveBaselinePath } from './baseline.mjs';
 
-const VERSION = 'v0.4.0';
+const VERSION = 'v0.5.0';
 const INSTALL_CMD = 'npm i -D playwright @axe-core/playwright && npx playwright install chromium';
 
 const args = process.argv.slice(2);
@@ -123,6 +123,9 @@ const CHECKS = [
   ['V2-129', 'Hover state on primary CTA and nav links'],
   ['V2-130', 'Visible focus indicator on keyboard Tab'],
   ['V2-954', 'Tap targets under 24px (rendered)'],
+  ['V2-1195', 'Page loads clean: no console errors, no failed requests'],
+  ['V2-1196', 'Fonts load'],
+  ['V2-1197', 'Videos play or fail loudly'],
   ['V2-057', 'Document language (axe html-has-lang)'],
   ['V2-197', 'Exactly one h1 (axe page-has-heading-one)'],
   ['V2-194', 'Page title (axe document-title)'],
@@ -172,6 +175,9 @@ const FIXES = {
   'V2-752': 'Give it descriptive text or an aria-label.',
   'V2-953': 'Fix the flagged issue, or map it to a V2 rule if one fits.',
   'V2-954': 'Make the target at least 24px on each side.',
+  'V2-1195': 'Fix the errors and the failed files so the page loads clean.',
+  'V2-1196': 'Fix the font file or the @font-face rule so text renders in the page font.',
+  'V2-1197': 'Fix or remove the video.',
 };
 
 /* Split a finding message into a "what" and a "fix" for the report tables. */
@@ -331,6 +337,7 @@ try { mkdirSync(shotDir, { recursive: true }); } catch { /* screenshots will fai
 const shotDesktop = join(shotDir, 'v2-deep-desktop.png');
 const shotMobile = join(shotDir, 'v2-deep-mobile.png');
 const shotHover = join(shotDir, 'v2-deep-hover.png');
+const shotEarly = join(shotDir, 'v2-deep-early.png');
 
 /* ---------- lazy Playwright + axe-core ---------- */
 let chromium;
@@ -488,12 +495,20 @@ function collectRendered() {
     buttonsNoName: [],
     linksNoName: [],
     smallTargets: [],
+    overflowEls: [],
     primaryCta: null,
   };
   const els = Array.from(document.querySelectorAll('body *')).slice(0, 2000);
   for (const el of els) {
     const cs = getComputedStyle(el);
     const s = sel(el);
+    // Offending overflow elements, only when the page itself scrolls
+    // sideways — a wide element inside a scroll container is not an
+    // offence, a page that scrolls sideways is (V2-072).
+    if (out.scrollWidth > out.innerWidth && out.overflowEls.length < 5) {
+      const r = el.getBoundingClientRect();
+      if (r.right > out.innerWidth + 1) out.overflowEls.push(s);
+    }
     const bg = cs.backgroundImage || '';
     if (/gradient\(/i.test(bg)) {
       if (isPurpleBlue(bg)) {
@@ -589,6 +604,20 @@ let fail = false;
 try {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await ctx.newPage();
+  /* QA checklist (take item 6): console errors and failed requests
+   * are collected from the moment the page starts loading — a
+   * listener attached after goto would miss the early ones. */
+  const consoleErrors = [];
+  const failedRequests = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text().slice(0, 200));
+  });
+  page.on('pageerror', (err) => {
+    consoleErrors.push(String(err).slice(0, 200));
+  });
+  page.on('requestfailed', (req) => {
+    failedRequests.push(`${req.url().slice(0, 120)} (${(req.failure() && req.failure().errorText) || 'failed'})`);
+  });
   try {
     await page.goto(scanUrl, { waitUntil: 'load', timeout: 30000 });
   } catch (e) {
@@ -597,7 +626,23 @@ try {
     if (server) server.close();
     process.exit(2);
   }
-  try { await page.waitForTimeout(500); } catch { /* page already closed */ }
+  /* Early frame at ~0.35s: the first-paint evidence for the rubric's
+   * white-flash check. Viewport only, not full page — the first
+   * paint is what the visitor sees. */
+  try { await page.waitForTimeout(350); } catch { /* page already closed */ }
+  try {
+    await page.screenshot({ path: shotEarly });
+    shots.push(shotEarly);
+  } catch (e) {
+    console.error(`Could not write screenshot ${shotEarly}: ${e.message}`);
+  }
+  /* Full-page shot at ~3.2s, not ~0.5s: below-fold sections carry
+   * .reveal and only show on scroll or at the page's 3000ms reveal
+   * failsafe (V2-1192) — a shot at 500ms shows an empty middle on
+   * every generated page, which reads as a broken page. The early
+   * shot above is the first-paint evidence; this one is the page
+   * as a visitor sees it after scrolling. */
+  try { await page.waitForTimeout(2850); } catch { /* page already closed */ }
 
   try {
     await page.screenshot({ path: shotDesktop, fullPage: true });
@@ -637,7 +682,8 @@ try {
     add('FAIL', 'V2-054', 'body', `Body text renders at ${d.bodyFontPx}px. Set body text to 16px with line height 1.5 to 1.65.`);
   }
   if (d.scrollWidth > d.innerWidth) {
-    add('FAIL', 'V2-072', '1280px viewport', `Page scrolls sideways at 1280px (scroll width ${d.scrollWidth}px, viewport ${d.innerWidth}px). Use width 100 percent and overflow-x clip on html and body.`);
+    const who = d.overflowEls && d.overflowEls.length ? ` Offending elements: ${d.overflowEls.join(', ')}.` : '';
+    add('FAIL', 'V2-072', '1280px viewport', `Page scrolls sideways at 1280px (scroll width ${d.scrollWidth}px, viewport ${d.innerWidth}px).${who} Use width 100 percent and overflow-x clip on html and body.`);
   }
   for (const g of d.purpleGradients) {
     add('FAIL', 'V2-010', g.where, `Purple or blue gradient in the rendered page (${g.gradient}). Pick one solid anchor hue instead.`);
@@ -667,24 +713,81 @@ try {
     add('FAIL', 'V2-954', t.where, `Tap target renders at ${t.size}px, under the 24px minimum. Make the target at least 24px on each side.`);
   }
 
+  /* QA checklist (take item 6, V2-1195–V2-1197): a page that throws,
+   * fails to load its own files, or renders in fallback fonts is not
+   * shippable even if every other rule passes. One finding per
+   * type — the message carries the count and the first examples. */
+  if (consoleErrors.length > 0) {
+    add('FAIL', 'V2-1195', 'console', `${consoleErrors.length} console error${consoleErrors.length > 1 ? 's' : ''}: ${consoleErrors.slice(0, 3).join(' | ')}. Fix the errors so the page loads clean.`);
+  }
+  if (failedRequests.length > 0) {
+    add('FAIL', 'V2-1195', 'network', `${failedRequests.length} failed request${failedRequests.length > 1 ? 's' : ''}: ${failedRequests.slice(0, 3).join(' | ')}. Fix or remove the files so the page loads clean.`);
+  }
+  const media = await page.evaluate(() => {
+    const fonts = [];
+    for (const f of document.fonts) {
+      if (f.status === 'error' || f.status === 'loading') fonts.push(`${f.family} ${f.weight} (${f.status})`);
+    }
+    const videos = [];
+    const vids = Array.from(document.querySelectorAll('video'));
+    for (let i = 0; i < vids.length; i++) {
+      const v = vids[i];
+      const src = (v.currentSrc || v.getAttribute('src') || '').slice(0, 80);
+      const where = src || `video ${i + 1}`;
+      if (v.error) videos.push({ where, kind: 'error', code: v.error.code });
+      else if (v.autoplay && v.paused && v.readyState < 2) videos.push({ where, kind: 'autoplay-stalled' });
+    }
+    return { fonts: fonts.slice(0, 5), videos: videos.slice(0, 5) };
+  });
+  for (const f of media.fonts) {
+    add('FAIL', 'V2-1196', f, `Font did not load: ${f}. Fix the font file or the @font-face rule so text renders in the page font.`);
+  }
+  for (const v of media.videos) {
+    if (v.kind === 'error') add('FAIL', 'V2-1197', v.where, `Video failed to load (error ${v.code}). Fix or remove the video.`);
+    else add('WARN', 'V2-1197', v.where, 'Autoplay video is still paused after load. Check the video file and the autoplay setup.');
+  }
+
   /* Hover probe: primary CTA plus up to 3 nav links. A control that
    * shows no computed change on hover is a WARN under V2-129, not a
    * FAIL: the script cannot prove the state is missing, only that
    * nothing visible changed, so the agent confirms it. */
   const hoverTargets = await page.evaluate(() => {
+    /* A bare tag selector resolves to the FIRST matching element, so
+       three classless nav links all probed the same first anchor —
+       and after the first hover the mouse never left it, so the
+       second and third reads matched their own "before" and warned
+       (V2-129) on a control that was never actually hovered. Disam-
+       biguate with :nth-of-type, like collectRendered's sel(). A
+       link that is display:none (minimal nav behind its toggle)
+       then throws on hover and is skipped, not warned. */
     function sel(el) {
       const tag = el.tagName.toLowerCase();
       if (el.id) return tag + '#' + el.id;
       const cls = (typeof el.className === 'string' ? el.className.trim().split(/\s+/)[0] : '');
-      return tag + (cls ? '.' + cls : '');
+      let s = tag + (cls ? '.' + cls : '');
+      const parent = el.parentElement;
+      if (parent) {
+        const sibs = Array.from(parent.children).filter((c) => c.tagName === el.tagName);
+        if (sibs.length > 1) s += ':nth-of-type(' + (sibs.indexOf(el) + 1) + ')';
+      }
+      return s;
     }
     const out = [];
-    const cta = document.querySelector('main button, main a[href], header button, button, a[href]');
+    /* Prefer a real button for the primary CTA: a single selector
+       list returns the first match in document order, so an early
+       nav link ("a[href]") used to beat a later button and the
+       "primary CTA" target WAS the first nav link. */
+    const cta = document.querySelector('main button, header button, button') || document.querySelector('main a[href], a[href]');
     if (cta) out.push({ where: sel(cta), label: 'primary CTA' });
     for (const a of Array.from(document.querySelectorAll('nav a[href]')).slice(0, 3)) {
       out.push({ where: sel(a), label: 'nav link' });
     }
-    return out;
+    /* Dedupe by selector: the same element probed twice warns
+       falsely — after the first hover the mouse is still on it, so
+       the second read's "before" is already the hovered state and
+       matches its own "after". */
+    const seen = new Set();
+    return out.filter((t) => { if (seen.has(t.where)) return false; seen.add(t.where); return true; });
   });
   const hoverProps = ['backgroundColor', 'color', 'boxShadow', 'transform', 'textDecorationLine', 'borderColor', 'opacity'];
   async function styleOf(where) {
@@ -776,7 +879,10 @@ try {
   const mpage = await mctx.newPage();
   try {
     await mpage.goto(scanUrl, { waitUntil: 'load', timeout: 30000 });
-    await mpage.waitForTimeout(500);
+    /* Same 3.2s wait as the desktop full-page shot: below-fold
+       sections only show on scroll or at the 3000ms reveal
+       failsafe (V2-1192), and a 500ms shot shows an empty middle. */
+    await mpage.waitForTimeout(3200);
   } catch (e) {
     console.error(`Error: could not load ${target} at 375px (${e.message.split('\n')[0]}).`);
     await browser.close();

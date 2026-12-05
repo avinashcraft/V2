@@ -1,14 +1,14 @@
 ---
 name: Refract
 slug: refract
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: refract.jpg
 genre: atmospheric
 ---
 
 # Refract
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 White plaster in strong sun, with light doing the decorating. A net of water caustics moves across the ground, or a prism throws a spectrum and its bright cusps over the page. Everything else is quiet: deep pool-blue ink, Funnel Display at a light weight, clear surfaces whose shadows carry a tint of the light that passed through them. It feels like a cool room on a hot afternoon. It is not a rainbow gradient, not frosted glass on a blur, and not a blue tech landing page.
 

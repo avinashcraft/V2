@@ -1,0 +1,1498 @@
+{
+  "harvest": "2026-11-30, live browser (cloud): 179 designs — landing 36 (pages 1–2 of 12, ~288), hero 30 (page 1 + first 6 of page 2 of 7, 168), navigation 25 (page 1 + first card of page 2 of 2, 32), footer 24 (page 1 of 3), CTA 35 (both pages, category total), mobile menu 13 + header navigation 16 (both full). All designs seen live; no hex and no font family is stated anywhere on pattern library (0 sampled). §33 text-fetch record (23 designs, search-snippet-only / third-party-sheet) retained in unassigned except pattern library-landing-page-c5a82260, which moved into agency.landing as pattern library-landing-agency-01.",
+  "industries": [
+    {
+      "aliases": [
+        "shopping",
+        "ecommerce",
+        "e-commerce",
+        "store",
+        "online store",
+        "boutique",
+        "drops"
+      ],
+      "id": "shopping",
+      "name": "Shopping / eCommerce",
+      "notes": "Live-browser harvest 2026-11-30: footer + CTA recorded. Landing/hero/navigation still unrecorded — no confirmed shopping design appeared in the 36 landings, 30 heroes or 25 navigations (closest landing is silkarthouse #21, selling unverified).",
+      "patterns": {
+        "cta": {
+          "distinct": "Skeuomorphic glossy gel \"Order Now\" buttons (orange + silver) stacked in a purple dashed frame.",
+          "id": "pat-cta-shopping-01",
+          "industry": "shopping",
+          "layout": "Centred column inside a purple dashed rounded frame; two stacked glossy pill buttons.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Button",
+            "CTA"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Skeuomorphic exploration for a logistic project",
+          "cta_type": "inline (button pair)",
+          "source_link": "https://x.com/Razthedesigner/status/2056486927453274137",
+          "gallery_url": null
+        },
+        "footer": {
+          "distinct": "Deep-blue 'sequel' footer by Pranav: newsletter + sitemap columns under a mountain line-art band.",
+          "id": "pat-footer-shopping-01",
+          "industry": "shopping",
+          "layout": "Newsletter + sitemap columns, deep-blue band, mountain line-art.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Footer"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "sequel",
+          "footer_type": "newsletter + sitemap, deep-blue band",
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category).",
+          "gallery_url": null
+        },
+        "hero": null,
+        "landing": null,
+        "navigation": null
+      },
+      "vibe_industries": [
+        "online store / eCommerce",
+        "premium brands / boutique",
+        "youth / drops / hype"
+      ]
+    },
+    {
+      "aliases": [
+        "saas",
+        "software",
+        "developer tools",
+        "devtools",
+        "crm"
+      ],
+      "id": "saas",
+      "name": "SaaS / developer tools",
+      "notes": "Live-browser harvest 2026-11-30: all five parts recorded.",
+      "patterns": {
+        "cta": {
+          "distinct": "SaaS pricing section by Željko: three tiers, middle Gold tier highlighted in blue gradient with a \"Most popular\" badge, Monthly/Annually toggle.",
+          "id": "pat-cta-saas-01",
+          "industry": "saas",
+          "layout": "Centred white section, blue PRICING pill, Monthly/Annually toggle (Annually on), \"No credit card required.\", three cards: SILVER $24/month, GOLD $39/month \"Most popular\" (blue gradient), AGENCIES $149/month.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Pricing",
+            "Card",
+            "Switch Button",
+            "CTA"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Website design for SaaS startup",
+          "cta_type": "pricing-offer",
+          "source_link": "https://x.com/byzeljko/status/2054956094825378218",
+          "gallery_url": null
+        },
+        "footer": {
+          "distinct": "Mobbin footer by Jiho Lim: giant cropped wordmark (the dominant footer pattern in the harvest).",
+          "id": "pat-footer-saas-01",
+          "industry": "saas",
+          "layout": "Giant cropped wordmark footer.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Footer"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Mobbin",
+          "footer_type": "giant cropped wordmark",
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category).",
+          "gallery_url": null
+        },
+        "hero": {
+          "distinct": "Notes app hero by Ayda Oz: dark graph-of-notes visual with three function cards under the headline.",
+          "id": "pat-hero-saas-01",
+          "industry": "saas",
+          "layout": "Headline centred at top (\"Your notes, managed\"), node-graph visual below, three small cards (Connect/Ask/Manage).",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Hero Section"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Your notes, managed",
+          "hero_type": "centered",
+          "gallery_url": null
+        },
+        "landing": {
+          "distinct": "Stacker landing by Bakers Studio: bright blue full-bleed hero frame, tilted dashboard mockup, yellow \"Meet Stacker\" panel.",
+          "id": "pat-landing-saas-01",
+          "industry": "saas",
+          "layout": "Bright blue full-bleed hero frame, white headline left + copy/CTAs right, large tilted dashboard mockup centred, logo strip (FedEx, Amazon, Google, IBM), then a yellow \"Meet Stacker\" panel.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Hero Section",
+            "Dashboard",
+            "Landing Page"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Stacker Landing Page Design",
+          "gallery_url": null
+        },
+        "navigation": {
+          "distinct": "Interfere sidebar by Jakub Krehel (SaaS product sidebar, navigation category).",
+          "id": "pat-navigation-saas-01",
+          "industry": "saas",
+          "layout": "Sidebar nav (seen live, navigation category).",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Navigation"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "nav_type": "sidebar",
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (navigation task a63a6bc7, page 1 of the navigation category).",
+          "gallery_url": null
+        }
+      },
+      "vibe_industries": [
+        "developer products / SaaS",
+        "developer tools / productivity",
+        "devtools / data / labs",
+        "sales / CRM / revenue teams"
+      ]
+    },
+    {
+      "aliases": [
+        "food",
+        "restaurant",
+        "cafe",
+        "farm",
+        "makers"
+      ],
+      "id": "food",
+      "name": "Food / farm / makers",
+      "notes": "No pattern library pattern recorded yet — no food design appeared in the 179-design live harvest.",
+      "patterns": {
+        "cta": null,
+        "footer": null,
+        "hero": null,
+        "landing": null,
+        "navigation": null
+      },
+      "vibe_industries": [
+        "food / farm / makers"
+      ]
+    },
+    {
+      "aliases": [
+        "fitness",
+        "gym",
+        "sports",
+        "workout"
+      ],
+      "id": "fitness",
+      "name": "Fitness / sports",
+      "notes": "No pattern library pattern recorded yet — no fitness design appeared in the 179-design live harvest.",
+      "patterns": {
+        "cta": null,
+        "footer": null,
+        "hero": null,
+        "landing": null,
+        "navigation": null
+      },
+      "vibe_industries": [
+        "fitness / sports"
+      ]
+    },
+    {
+      "aliases": [
+        "health",
+        "clinic",
+        "dental",
+        "care",
+        "pharmacy",
+        "healthcare"
+      ],
+      "id": "health",
+      "name": "Health / care / pharmacy",
+      "notes": "Live-browser harvest 2026-11-30: hero + CTA recorded. Landing/navigation/footer still unrecorded — no health design appeared in the 36 landings, 25 navigations or 24 footers.",
+      "patterns": {
+        "cta": {
+          "distinct": "\"Your session is live!\" health-consultation booking modal with a copyable booking link (same modal as CTA #22, different crop/post).",
+          "id": "pat-cta-health-01",
+          "industry": "health",
+          "layout": "Centred dark modal over a dimmed \"Create New Session\" dashboard — light-blue gradient banner + white profile card, copy-link field + \"Copy link\", white pill \"View Live Page\".",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Modal",
+            "CTA",
+            "Button",
+            "Dark Mode"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Recent work",
+          "cta_type": "modal",
+          "source_link": "https://x.com/hey_giift/status/2061120579457921088",
+          "gallery_url": null
+        },
+        "footer": null,
+        "hero": {
+          "distinct": "Habit-app hero: copy + stats strip left, pink/orange-striped app mockup right.",
+          "id": "pat-hero-health-01",
+          "industry": "health",
+          "layout": "Split — copy and stats left (48,000+, 82%, 1:1, 4.8), pink/orange-striped app mockup right.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Hero Section",
+            "Landing Page"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Healthy habits that stick, built around your real life.",
+          "hero_type": "split",
+          "url_note": "Design-page UUID not captured (hero #2–#24: designer profile URL only).",
+          "gallery_url": null
+        },
+        "landing": null,
+        "navigation": null
+      },
+      "vibe_industries": [
+        "health / care / pharmacy",
+        "government / public services / healthcare booking"
+      ]
+    },
+    {
+      "aliases": [
+        "finance",
+        "banking",
+        "fintech",
+        "accounting",
+        "legal"
+      ],
+      "id": "finance",
+      "name": "Finance / banking",
+      "notes": "Live-browser harvest 2026-11-30: landing + hero + footer + CTA recorded. Navigation still unrecorded.",
+      "patterns": {
+        "cta": {
+          "distinct": "Card-issuing banner by Emon: gradient \"Build the Perfect Card\" headline + three feature cards, each with a card visual.",
+          "id": "pat-cta-finance-01",
+          "industry": "finance",
+          "layout": "Header row (eyebrow \"THE FUTURE OF CARD ISSUING, TODAY\", headline \"Build the Perfect Card\" with \"Perfect Card\" in a red-orange gradient, dark-green \"Get Started →\" right), three feature cards below.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Landing Section",
+            "Features",
+            "CTA",
+            "Card"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Keep Creating",
+          "cta_type": "banner (landing-section)",
+          "source_link": "https://x.com/emonpixels/status/2001351021004788004",
+          "gallery_url": null
+        },
+        "footer": {
+          "distinct": "Solmara red-band bank footer by Erfan Bashiri.",
+          "id": "pat-footer-finance-01",
+          "industry": "finance",
+          "layout": "Red-band bank footer.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Footer"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Solmara",
+          "footer_type": "red-band bank footer",
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category).",
+          "gallery_url": null
+        },
+        "hero": {
+          "distinct": "Renaissance-imagery finance hero: serif headline left, classical hand holding a coin / stone arches photo right.",
+          "id": "pat-hero-finance-01",
+          "industry": "finance",
+          "layout": "Split — serif headline and copy left (\"Let's build a stronger foundation for your financial future\"), Renaissance hand holding a coin / stone arches photo right.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Hero Section",
+            "Landing Page"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "hero_type": "split",
+          "url_note": "Design-page UUID not captured (hero #2–#24: designer profile URL only).",
+          "gallery_url": null
+        },
+        "landing": {
+          "distinct": "Obsidian wealth-management landing by Bakers Studio: diagonal 3D-line ribbon framing a dark dashboard.",
+          "id": "pat-landing-finance-01",
+          "industry": "finance",
+          "layout": "Full-screen black hero, headline left + description right, logo strip (JPMorganChase / BlackRock), dark dashboard mockup (Home / Day plan / Meetings / Post meeting / Tasks) overlapping an orange-and-blue 3D line/ribbon background.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Landing Page"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "experiments with 3d line backgrounds",
+          "gallery_url": null
+        },
+        "navigation": null
+      },
+      "vibe_industries": [
+        "finance / accounting / banking",
+        "finance / legal / government / institutions"
+      ]
+    },
+    {
+      "aliases": [
+        "travel",
+        "hospitality",
+        "hotel",
+        "tourism"
+      ],
+      "id": "travel",
+      "name": "Travel / hospitality",
+      "notes": "Live-browser harvest 2026-11-30: navigation + footer recorded. Landing/hero/CTA still unrecorded — no travel design appeared in the 36 landings, 30 heroes or 35 CTAs.",
+      "patterns": {
+        "cta": null,
+        "footer": {
+          "distinct": "wandor landmark-band footer by Harshit @oiharshit — the same footer in 3 posts (static, interactive stickers, full landing page).",
+          "id": "pat-footer-travel-01",
+          "industry": "travel",
+          "layout": "Landmark-band footer.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Footer"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "wandor",
+          "footer_type": "landmark-band footer",
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category).",
+          "gallery_url": null
+        },
+        "hero": null,
+        "landing": null,
+        "navigation": {
+          "distinct": "Flood Navigation by Details: the dropdown floods with a new image per menu item (surf site — Stay / Surf / Explore). Also seen as navigation-category #2.",
+          "id": "pat-navigation-travel-01",
+          "industry": "travel",
+          "layout": "Top pill nav over a tropical surf photo; hovering a menu item fills the dropdown with a new image that expands from that item, soft edges, panel height adapts to the link count.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Navigation",
+            "Header Navigation"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Flood Navigation",
+          "nav_type": "top pill nav with image-filling dropdown",
+          "source_link": "https://x.com/details_so/status/2117963960557183484",
+          "gallery_url": null
+        }
+      },
+      "vibe_industries": [
+        "travel / hospitality / real estate / events"
+      ]
+    },
+    {
+      "aliases": [
+        "real estate",
+        "realestate",
+        "property",
+        "realtor"
+      ],
+      "id": "real-estate",
+      "name": "Real estate",
+      "notes": "Live-browser harvest 2026-11-30: landing recorded (Balearics studio). Hero/navigation/footer/CTA still unrecorded.",
+      "patterns": {
+        "cta": null,
+        "footer": null,
+        "hero": null,
+        "landing": {
+          "distinct": "Quiet Balearic real-estate studio site by Ramin Nasibov (layout not verifiable — detail preview black).",
+          "id": "pat-landing-real-estate-01",
+          "industry": "real-estate",
+          "layout": "Not verifiable in the captures (detail preview black). Tags: Loading Animation, Scroll Animation, Scroll Transition.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Landing Page",
+            "Loading Animation",
+            "Scroll Animation",
+            "Scroll Transition"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Website for a quiet real estate studio in the Balearics",
+          "gallery_url": null
+        },
+        "navigation": null
+      },
+      "vibe_industries": []
+    },
+    {
+      "aliases": [
+        "education",
+        "learning",
+        "school",
+        "course",
+        "kids"
+      ],
+      "id": "education",
+      "name": "Education / learning",
+      "notes": "Live-browser harvest 2026-11-30: landing + CTA recorded. Hero/navigation/footer still unrecorded.",
+      "patterns": {
+        "cta": {
+          "distinct": "Progress-driven certificate CTA by Elaya: green \"Get started\" tied to a 17% completion bar.",
+          "id": "pat-cta-education-01",
+          "industry": "education",
+          "layout": "Single centred white card — cream illustration area with a laurel/badge emblem, \"Earn your course certificate\", green progress bar (\"17% Completed\"), bright-green pill \"Get started\".",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Progress",
+            "Card",
+            "CTA"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "User Progress Card",
+          "cta_type": "inline (card CTA with progress)",
+          "source_link": "https://x.com/elayadesigns/status/1995552853314994505",
+          "gallery_url": null
+        },
+        "footer": null,
+        "hero": null,
+        "landing": {
+          "distinct": "Enlightr e-learning theme by Michael Andreuzza: full theme (courses, curriculum, video, free previews, learning paths) for Astro/Sanity. Layout not verifiable in the captures.",
+          "id": "pat-landing-education-01",
+          "industry": "education",
+          "layout": "Not verifiable in the captures.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Landing Page"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Enlightr, an e-learning theme for online academies and course creators",
+          "gallery_url": null
+        },
+        "navigation": null
+      },
+      "vibe_industries": [
+        "learning / kids / casual consumer",
+        "education / culture / studios"
+      ]
+    },
+    {
+      "aliases": [
+        "agency",
+        "studio",
+        "portfolio",
+        "branding",
+        "creative"
+      ],
+      "id": "agency",
+      "name": "Agency / studio / portfolio",
+      "notes": "Live-browser harvest 2026-11-30: landing + hero + navigation + footer recorded. CTA still unrecorded.",
+      "patterns": {
+        "cta": null,
+        "footer": {
+          "distinct": "BLUM Agency footer by Kuba: big CTA + sitemap columns.",
+          "id": "pat-footer-agency-01",
+          "industry": "agency",
+          "layout": "Big CTA + sitemap columns.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Footer"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "BLUM Agency",
+          "footer_type": "big CTA + sitemap",
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category).",
+          "gallery_url": null
+        },
+        "hero": {
+          "distinct": "Portfolio hero by Joanna Bui: copy left, one orange sphere with a dotted arc right, dark brown background.",
+          "id": "pat-hero-agency-01",
+          "industry": "agency",
+          "layout": "Split/editorial — copy left, orange sphere with dotted arc right, dark brown background.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Hero Section",
+            "Landing Page"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Joanna Bui is a designer creating and prototyping tools for play and creativity",
+          "hero_type": "split",
+          "url_note": "Design-page UUID not captured (hero #2–#24: designer profile URL only).",
+          "gallery_url": null
+        },
+        "landing": {
+          "distinct": "Bakers Studio own site (\"Rug Studio\" origin story): bold folk-art illustration with a cat, ornate rug border, \"RUG STUDIO\" lettering. Moved out of unassigned (was pattern library-landing-page-c5a82260, §33).",
+          "id": "pat-landing-agency-01",
+          "industry": "agency",
+          "layout": "Bold folk-art illustration with a cat, ornate rug border, \"RUG STUDIO\" lettering (grid thumbnail).",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Landing Page",
+            "Illustration"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Bakers was almost Rug Studio…",
+          "gallery_url": null
+        },
+        "navigation": {
+          "distinct": "WenLaunch floating black pill nav by Mason Price: the pill carries a live local-time clock next to the call-to-action.",
+          "id": "pat-navigation-agency-01",
+          "industry": "agency",
+          "layout": "Fixed floating black pill nav centred at top (logo, Projects, Socials, live \"LA, USA\" clock, orange-red \"Schedule a call\" pill); content scrolls beneath it.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Landing Page",
+            "Header Navigation",
+            "Scroll Animation"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Shipped a new site over the weekend for my studio.",
+          "nav_type": "fixed floating black pill nav",
+          "source_link": "https://x.com/masonwenlaunch/status/2030828254769344831",
+          "gallery_url": null
+        }
+      },
+      "vibe_industries": [
+        "agencies / studios / portfolios",
+        "creative studios / events / fashion / toys"
+      ]
+    },
+    {
+      "aliases": [
+        "crypto",
+        "web3",
+        "blockchain",
+        "defi"
+      ],
+      "id": "crypto",
+      "name": "Crypto / Web3",
+      "notes": "Live-browser harvest 2026-11-30: CTA recorded (AsterDex deposit modal). Landing + hero keep the §33 text-harvest clip (same design, ids unchanged). Navigation + footer still unrecorded.",
+      "patterns": {
+        "cta": {
+          "distinct": "AsterDex deposit-approval modal inside a phone mockup: approve a 300 USDC deposit into a Flexible Yield Vault (Solana).",
+          "id": "pat-cta-crypto-01",
+          "industry": "crypto",
+          "layout": "Phone mockup centred on light background — crypto wallet (Portfolio Balance $12,260.10, 24-Hour P&L +4.90%), dark \"Deposit Approval\" modal filling the lower half (\"Approve Deposit\" + \"Cancel\").",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Modal",
+            "CTA"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Aura salad",
+          "cta_type": "modal",
+          "source_link": "https://x.com/ayotheUX/status/2047330841886372187",
+          "gallery_url": null
+        },
+        "footer": null,
+        "hero": {
+          "distinct": "Same design as pattern library-landing-crypto-01 — one clip tagged for both the landing and hero categories. Its hero type is not verifiable without seeing it.",
+          "hero_type": "not verifiable by text fetch — needs live browser",
+          "id": "pat-hero-crypto-01",
+          "industry": "crypto",
+          "layout": "not verifiable by text fetch — needs live browser",
+          "palette": null,
+          "palette_note": "Motion clip; no hex values visible in any text source.",
+          "source": null,
+          "tags": [
+            "Crypto",
+            "Landing Page",
+            "Hero Section"
+          ],
+          "typography": null,
+          "typography_note": "No font names visible in any text source.",
+          "verified": "search-snippet-only",
+          "gallery_url": null
+        },
+        "landing": {
+          "distinct": "Motion clip (1824x1080 desktop) tagged Crypto + Landing Page + Hero Section — the only industry-tagged design in the §33 harvest. Same design also serves the crypto hero pattern.",
+          "id": "pat-landing-crypto-01",
+          "industry": "crypto",
+          "layout": "not verifiable by text fetch — needs live browser",
+          "palette": null,
+          "palette_note": "Motion clip; no hex values visible in any text source.",
+          "source": null,
+          "tags": [
+            "Crypto",
+            "Landing Page",
+            "Hero Section"
+          ],
+          "typography": null,
+          "typography_note": "No font names visible in any text source.",
+          "verified": "search-snippet-only",
+          "gallery_url": null
+        },
+        "navigation": null
+      },
+      "vibe_industries": []
+    },
+    {
+      "aliases": [
+        "gaming",
+        "game",
+        "esports",
+        "streetwear"
+      ],
+      "id": "gaming",
+      "name": "Gaming / streetwear",
+      "notes": "Live-browser harvest 2026-11-30: navigation recorded (PlayStation-themed navbar). Landing/hero/footer/CTA still unrecorded.",
+      "patterns": {
+        "cta": null,
+        "footer": null,
+        "hero": null,
+        "landing": null,
+        "navigation": {
+          "distinct": "PlayStation-themed navbar (navigation category; designer not recorded in the compacted handoff).",
+          "id": "pat-navigation-gaming-01",
+          "industry": "gaming",
+          "layout": "Top bar, PlayStation-themed (seen live, navigation category).",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Navigation"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "nav_type": "top bar (PlayStation-themed)",
+          "url_note": "Designer + design-page URL not preserved in the compacted browser handoff (navigation task a63a6bc7, page 1 of the navigation category).",
+          "gallery_url": null
+        }
+      },
+      "vibe_industries": [
+        "gaming / streetwear / events"
+      ]
+    },
+    {
+      "aliases": [
+        "wellness",
+        "spa",
+        "calm",
+        "lifestyle"
+      ],
+      "id": "wellness",
+      "name": "Wellness / spa / calm brands",
+      "notes": "Live-browser harvest 2026-11-30: CTA recorded (voxel meditation cards). Landing/hero/navigation/footer still unrecorded.",
+      "patterns": {
+        "cta": {
+          "distinct": "Voxel-art meditation cards by Keileth: voxel Buddha + voxel mountain landscape, dark-green \"Get started ›\" pill.",
+          "id": "pat-cta-wellness-01",
+          "industry": "wellness",
+          "layout": "Two cards on light grey — left: serif headline \"Meditation without the mysticism. Just the science. Just the practice.\", dark-green \"Get started ›\" pill, voxel mountain; right: \"Stillness\", voxel Buddha over voxel terrain.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "CTA",
+            "Card"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Card concept exploring voxel art style",
+          "cta_type": "inline (card CTA)",
+          "source_link": "https://x.com/keilethh/status/2048095390923100439",
+          "gallery_url": null
+        },
+        "footer": null,
+        "hero": null,
+        "landing": null,
+        "navigation": null
+      },
+      "vibe_industries": [
+        "consumer / lifestyle / wellness apps",
+        "wellness / spa / calm brands"
+      ]
+    },
+    {
+      "aliases": [
+        "ai",
+        "ai tools",
+        "3d",
+        "creative tools"
+      ],
+      "id": "ai-tools",
+      "name": "AI / 3D / creative tools",
+      "notes": "Live-browser harvest 2026-11-30: all five parts recorded.",
+      "patterns": {
+        "cta": {
+          "distinct": "Pioneer terminal hero by Bakers Studio: live curl request/response over a desert-dusk photo, \"$200 free credit\" pill.",
+          "id": "pat-cta-ai-tools-01",
+          "industry": "ai-tools",
+          "layout": "Dark full-screen hero — two-column headline/copy, orange pill \"Start with $200 free credit →\" + dark \"Get a demo\", terminal window below with a curl request and JSON response over a desert-dusk photo.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Landing Page",
+            "Terminal Aesthetic",
+            "Hero Section",
+            "CTA"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "When did terminal become this sexy?",
+          "cta_type": "full-screen (hero) + pricing-offer",
+          "source_link": "https://x.com/studiobakers/status/2054815466854416668",
+          "gallery_url": null
+        },
+        "footer": {
+          "distinct": "Particle footer by Kyle Anthony Miller: giant striped wordmark.",
+          "id": "pat-footer-ai-tools-01",
+          "industry": "ai-tools",
+          "layout": "Giant striped wordmark footer.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Footer"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Particle",
+          "footer_type": "giant striped wordmark",
+          "url_note": "Design-page URL not preserved in the compacted browser handoff (footer task 714329a6, page 1 of the footer category).",
+          "gallery_url": null
+        },
+        "hero": {
+          "distinct": "\"Human, meet Agent.\": serif headline left, a human hand reaching toward an AI particle field right.",
+          "id": "pat-hero-ai-tools-01",
+          "industry": "ai-tools",
+          "layout": "Split — serif headline left, hand reaching toward particles right, light grey background.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Hero Section",
+            "Landing Page"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Human, meet Agent.",
+          "hero_type": "split",
+          "url_note": "Design-page UUID not captured (hero #2–#24: designer profile URL only).",
+          "gallery_url": null
+        },
+        "landing": {
+          "distinct": "AI customer-support hero by Aswin Bhagat: bold green hero panel, large headline, product mockup.",
+          "id": "pat-landing-ai-tools-01",
+          "industry": "ai-tools",
+          "layout": "Green hero panel, large headline (\"AI That Resolves Customer Requests\"), product mockup (grid thumbnail).",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Landing Page"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "AI That Resolves Customer Requests",
+          "gallery_url": null
+        },
+        "navigation": {
+          "distinct": "Raycast command-palette search (navigation category): Cmd+K wayfinding for an AI/productivity tool.",
+          "id": "pat-navigation-ai-tools-01",
+          "industry": "ai-tools",
+          "layout": "Command palette (seen live, navigation category).",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Navigation"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "nav_type": "command palette (Cmd+K wayfinding)",
+          "url_note": "Designer + design-page URL not preserved in the compacted browser handoff (navigation task a63a6bc7, page 1 of the navigation category).",
+          "gallery_url": null
+        }
+      },
+      "vibe_industries": [
+        "AI / 3D / film / creative tools"
+      ]
+    },
+    {
+      "aliases": [
+        "editorial",
+        "publishing",
+        "magazine",
+        "culture"
+      ],
+      "id": "editorial",
+      "name": "Editorial / publishing",
+      "notes": "Live-browser harvest 2026-11-30: hero recorded (children's-publishing full-bleed photo hero). Landing/navigation/footer/CTA still unrecorded.",
+      "patterns": {
+        "cta": null,
+        "footer": null,
+        "hero": {
+          "distinct": "Children's-publishing hero by Bakers Studio: full-bleed photo of a furry blue creature and a child in yellow — the only full-bleed photo hero in the 30.",
+          "id": "pat-hero-editorial-01",
+          "industry": "editorial",
+          "layout": "Full-bleed photo of a furry blue creature and a child in yellow, text overlaid (\"Kids imagine more than we can see. Children's books…\").",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Hero Section",
+            "Landing Page"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Kids imagine more than we can see. Children's books…",
+          "hero_type": "editorial",
+          "url_note": "Design-page UUID not captured (hero #2–#24: designer profile URL only).",
+          "gallery_url": null
+        },
+        "landing": null,
+        "navigation": null
+      },
+      "vibe_industries": [
+        "publishing / editorial / culture"
+      ]
+    },
+    {
+      "aliases": [
+        "entertainment",
+        "streaming",
+        "video",
+        "music",
+        "creator"
+      ],
+      "id": "entertainment",
+      "name": "Entertainment / streaming / creator media",
+      "notes": "Live-browser harvest 2026-11-30: landing + CTA recorded. Hero/navigation/footer still unrecorded.",
+      "patterns": {
+        "cta": {
+          "distinct": "Clova music-app CTA by Shah: coral-red gradient panel (\"Dont Just Listen\") + App Store / Google Play badges over a black footer; a floating X post card overlaps the seam.",
+          "id": "pat-cta-entertainment-01",
+          "industry": "entertainment",
+          "layout": "Coral-red gradient CTA panel on top (copy, App Store + Google Play badges, floating app icons) over a black footer with columns (Platform / Company / Resources / Legal).",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Footer",
+            "Landing Section",
+            "CTA"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Dont Just Listen (Clova music app)",
+          "cta_type": "banner (landing-section/footer CTA with app-store badges)",
+          "source_link": "https://x.com/ai_with_shah/status/1999048740506865743",
+          "gallery_url": null
+        },
+        "footer": null,
+        "hero": null,
+        "landing": {
+          "distinct": "Framer-built football site by Till Janek (Awwwards-nominated): black hero, huge white type.",
+          "id": "pat-landing-entertainment-01",
+          "industry": "entertainment",
+          "layout": "Black hero, huge white type (grid thumbnail).",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Framer",
+            "Scroll Animation",
+            "Landing Page"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "football site (Framer, Awwwards-nominated)",
+          "gallery_url": null
+        },
+        "navigation": null
+      },
+      "vibe_industries": [
+        "music / creator media / youth ecommerce",
+        "streaming / film / video platforms"
+      ]
+    },
+    {
+      "aliases": [
+        "startup",
+        "startups",
+        "waitlist",
+        "indie",
+        "personal"
+      ],
+      "id": "startup",
+      "name": "Startup / waitlist / indie",
+      "notes": "Live-browser harvest 2026-11-30: landing + hero recorded. Navigation/footer/CTA still unrecorded.",
+      "patterns": {
+        "cta": null,
+        "footer": null,
+        "hero": {
+          "distinct": "WeOs AI-builder hero: centred headline, \"Start Building\" / \"How it works\" buttons, orange pill below; cream background with a yellow left edge.",
+          "id": "pat-hero-startup-01",
+          "industry": "startup",
+          "layout": "Centred headline (\"AI made everyone a builder. WeOs makes building multiplayer\" / \"Chat an idea, watch AI build it\"), buttons below, orange pill; cream background with a yellow left edge.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Hero Section",
+            "Landing Page"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "WeOs — AI made everyone a builder",
+          "hero_type": "centered",
+          "url_note": "Design-page UUID not captured (hero #2–#24: designer profile URL only).",
+          "gallery_url": null
+        },
+        "landing": {
+          "distinct": "\"Incredible\" reasoning-model landing by Pankaj: serif headline + warm photographic sky hero with a glass prompt box, waitlist CTA, \"10k+ users already joined\".",
+          "id": "pat-landing-startup-01",
+          "industry": "startup",
+          "layout": "Cream centred hero, announcement pill, large black serif headline, \"Join the waitlist\" CTA, \"10k+ users already joined\", wide golden sunset clouds/field photograph with a glass prompt box (\"Ask anything…\", chips: Analyze my contract / Summarize this log / Review my code), trusted-by logo strip.",
+          "palette": null,
+          "palette_note": "No hex published or sampled — descriptive colours only.",
+          "source": null,
+          "tags": [
+            "Landing Page",
+            "Hero Section"
+          ],
+          "typography": null,
+          "typography_note": "No font family stated on the page — style described, family never named.",
+          "verified": "live-browser",
+          "title": "Incredible — the reasoning model built for what matters",
+          "gallery_url": null
+        },
+        "navigation": null
+      },
+      "vibe_industries": [
+        "pre-launch / waitlists / personal sites",
+        "startups / creator tools / indie products"
+      ]
+    }
+  ],
+  "note": "pattern library pattern library (§33 + live-browser fill 2026-11-30). Industry → the pattern library landing / hero / navigation / footer / CTA pattern recorded for it. A pattern is a design VERIFIED live in the browser (its pattern library page URL + designer + source link where captured) — except the two crypto landing/hero patterns, which are still the §33 search-snippet-only clip. A null slot means NO pattern is recorded for that industry+part — the generate falls back to vibe defaults and says so (V2-1166), never borrowing another industry's pattern. A null palette/typography means the source records none — never an invented hex or a guessed font name. Footer/navigation designs whose exact design-page URL was not preserved in the compacted browser handoff carry url_note instead of a URL — never a reconstructed URL. Coverage limits: footer pages 2–3, hero pages 3–7, landing pages 3–12, navigation page-2 cards 2–8 (outline only) not covered. Per-record sources were removed in the 2026-12-03 rename — see staging/references/SOURCES.md.",
+  "sources": "See staging/references/SOURCES.md — per-part/per-gallery source URLs were removed in the 2026-12-03 rename.",
+  "unassigned": [
+    {
+      "distinct": "Motion clip, 2236x1440 desktop landscape. Tags as listed adjacent in the crawl excerpt; tag-to-item attribution is approximate.",
+      "id": "pat-landing-clip-2122244729429475328",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "palette": null,
+      "parts": [
+        "landing",
+        "hero"
+      ],
+      "source": null,
+      "tags": [
+        "Landing Page",
+        "Hero Section"
+      ],
+      "typography": null,
+      "verified": "search-snippet-only",
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Motion clip, 960x720. The excerpt also shows 'Landing Page, Illustration, Landing Page' between this item and the next — attribution approximate.",
+      "id": "pat-landing-clip-2121486433286549504",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "palette": null,
+      "parts": [
+        "landing"
+      ],
+      "source": null,
+      "tags": [
+        "Landing Page",
+        "Scroll Animation"
+      ],
+      "typography": null,
+      "verified": "search-snippet-only",
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Motion clip, 1280x720. Five further 'Landing Page' tags follow it in the excerpt — they may belong to this item or to neighbouring image-only items.",
+      "id": "pat-landing-clip-2118764610400739328",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "palette": null,
+      "parts": [
+        "landing"
+      ],
+      "source": null,
+      "tags": [
+        "Landing Page"
+      ],
+      "typography": null,
+      "verified": "search-snippet-only",
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Motion clip, 1440x1440 square. Tags shown as 'Landing Page, Loading Animation, +2' — two further tags hidden behind the +2 counter.",
+      "id": "pat-landing-clip-2118098631118991360",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "palette": null,
+      "parts": [
+        "landing",
+        "hero"
+      ],
+      "source": null,
+      "tags": [
+        "Landing Page",
+        "Loading Animation",
+        "Hero Section"
+      ],
+      "typography": null,
+      "verified": "search-snippet-only",
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Motion clip, 1722x1080 desktop landscape.",
+      "id": "pat-landing-clip-2107101070787010560",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "palette": null,
+      "parts": [
+        "landing"
+      ],
+      "source": null,
+      "tags": [
+        "Scroll Animation",
+        "Landing Page"
+      ],
+      "typography": null,
+      "verified": "search-snippet-only",
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Motion clip, 2866x1792 (very high-resolution desktop).",
+      "id": "pat-landing-clip-2107796915303878656",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "palette": null,
+      "parts": [
+        "landing",
+        "hero"
+      ],
+      "source": null,
+      "tags": [
+        "Landing Page",
+        "Hero Section"
+      ],
+      "typography": null,
+      "verified": "search-snippet-only",
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Motion clip, 1852x1080 desktop landscape. Only the 'Landing Page' tag is visible adjacent to it; it also carries a Hero Section tag in the hero harvest.",
+      "id": "pat-landing-clip-2105339834810466304",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "palette": null,
+      "parts": [
+        "landing",
+        "hero"
+      ],
+      "source": null,
+      "tags": [
+        "Landing Page"
+      ],
+      "typography": null,
+      "verified": "search-snippet-only",
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Motion clip, 1600x1200. Tags shown as 'Landing Page, Hero Section, +2' — two further tags hidden.",
+      "id": "pat-landing-clip-2105222472349986816",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "palette": null,
+      "parts": [
+        "landing",
+        "hero"
+      ],
+      "source": null,
+      "tags": [
+        "Landing Page",
+        "Hero Section"
+      ],
+      "typography": null,
+      "verified": "search-snippet-only",
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Motion clip, 2904x1680 (very high-resolution desktop). Last item visible before the crawl excerpt truncates — further category items exist but are not recoverable by text search.",
+      "id": "pat-landing-clip-2105273229614915584",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "palette": null,
+      "parts": [
+        "landing",
+        "hero"
+      ],
+      "source": null,
+      "tags": [
+        "Landing Page",
+        "Hero Section"
+      ],
+      "typography": null,
+      "verified": "search-snippet-only",
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Motion clip, 3482x2000 (very high-resolution desktop). Found via the WebGL category page, tagged Hero Section.",
+      "hero_type": "not verifiable by text fetch — needs live browser",
+      "id": "pat-hero-clip-2095644810463895552",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "palette": null,
+      "parts": [
+        "hero"
+      ],
+      "source": null,
+      "tags": [
+        "Hero Section",
+        "WebGL"
+      ],
+      "typography": null,
+      "verified": "search-snippet-only",
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Motion clip, 1280x720. Found via the WebGL category page, tagged Hero Section.",
+      "hero_type": "not verifiable by text fetch — needs live browser",
+      "id": "pat-hero-clip-1993342726763327488",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "palette": null,
+      "parts": [
+        "hero"
+      ],
+      "source": null,
+      "tags": [
+        "WebGL",
+        "Hero Section"
+      ],
+      "typography": null,
+      "verified": "search-snippet-only",
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Individual pattern library design page (WebGL category). Its hero status is unconfirmed — fetching it returns only the sponsor shell.",
+      "hero_type": "not verifiable by text fetch — needs live browser",
+      "id": "pat-hero-page-399df8bf",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "palette": null,
+      "parts": [
+        "hero"
+      ],
+      "source": null,
+      "tags": [
+        "WebGL"
+      ],
+      "typography": null,
+      "verified": "search-snippet-only",
+      "live_check": "Not matched by the live harvest (no UUID/content match among the 179 live designs) — stays unassigned, still search-snippet-only.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Active indicator travels along a curve on scroll. FOUND live — the §33 sheet citation is confirmed by the live view.",
+      "id": "pat-nav-bezier-9f343652",
+      "industry": "unverified",
+      "layout": "Top bar with travelling active indicator gliding along a Bézier curve — seen live (navigation category #18, Jerry @JerryDizs).",
+      "nav_type": "top bar with travelling active indicator (Bézier curve path)",
+      "palette": null,
+      "parts": [
+        "navigation"
+      ],
+      "provenance": "Titles, designer and X link as cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (author pulled the URLs from pattern library 2026-09-07). The pattern library page itself returns only the sponsor shell to a text fetcher, so the visuals are unverified.",
+      "source": null,
+      "source_link": "https://x.com/JerryDizs/status/2092359439793705232",
+      "tags": [
+        "Navigation"
+      ],
+      "title": "Navbar indicator on a Bézier curve",
+      "typography": null,
+      "verified": "live-browser",
+      "gallery_url": null
+    },
+    {
+      "distinct": "One highlight glides under the active tab. Paired with the Bézier indicator as the travelling-highlight pattern.",
+      "id": "pat-nav-gliding-bf71a0fa",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "nav_type": "tab bar with one gliding highlight under the active item",
+      "palette": null,
+      "parts": [
+        "navigation"
+      ],
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
+      "source_link": "https://x.com/kail_designs/status/2060051529835688054",
+      "tags": [
+        "Navigation"
+      ],
+      "title": "Gliding tab highlight",
+      "typography": null,
+      "verified": "third-party-sheet",
+      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See pattern library-navigation-patterns.md for the closest live analogues.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Projects nav as a bottom floating dock. FOUND live.",
+      "id": "pat-nav-projects-67e80690",
+      "industry": "unverified",
+      "layout": "Bottom floating dock (Atomix UI), Projects selected — seen live (navigation category #25, OPM @mihirtwt). NOTE: the live view shows a bottom floating dock, not the sheet's \"dark, serif, sparse section nav\" — live wins.",
+      "nav_type": "bottom floating dock (Atomix UI), Projects selected",
+      "palette": null,
+      "parts": [
+        "navigation"
+      ],
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
+      "source_link": "https://x.com/mihirtwt/status/2016164301329871130",
+      "tags": [
+        "Navigation"
+      ],
+      "title": "Projects nav",
+      "typography": null,
+      "verified": "live-browser",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Highlight morphs between tabs (gooey blob). FOUND live — take the travelling highlight only; the goo is a blur filter and blur-as-glass is banned (V2-006).",
+      "id": "pat-nav-gooey-1859d1a8",
+      "industry": "unverified",
+      "layout": "Floating pill navbar, vivid orange-red gooey active pill slides and stretches between tabs — seen live (header-navigation H12, Swami @SwamiMalode).",
+      "nav_type": "header nav with morphing/travelling highlight between tabs",
+      "palette": null,
+      "parts": [
+        "navigation"
+      ],
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
+      "source_link": "https://x.com/SwamiMalode/status/2094065656648134690",
+      "tags": [
+        "Header Navigation"
+      ],
+      "title": "Gooey navbar",
+      "typography": null,
+      "verified": "live-browser",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Floating chip shows the current heading. Nav-adjacent: a floating nav chip driven by scroll position — the closest thing in the harvest to a floating-nav pattern.",
+      "id": "pat-nav-scroll-island-370324eb",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "nav_type": "floating pill/chip nav showing the current heading (scroll-driven)",
+      "palette": null,
+      "parts": [
+        "navigation"
+      ],
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
+      "source_link": "https://x.com/shariar_design/status/2046252889447039253",
+      "tags": [
+        "Scroll Animation"
+      ],
+      "title": "Scroll Island",
+      "typography": null,
+      "verified": "third-party-sheet",
+      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See pattern library-navigation-patterns.md for the closest live analogues.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "A catalogue index that marks the current row as you scroll. Nav-adjacent: sticky side index with scroll-spy state.",
+      "id": "pat-nav-catalogue-d12510a3",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "nav_type": "sticky side index / scroll-spy rail",
+      "palette": null,
+      "parts": [
+        "navigation"
+      ],
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
+      "source_link": "https://x.com/bemiiis/status/2088828952944988464",
+      "tags": [
+        "Scroll Animation"
+      ],
+      "title": "Catalogue index",
+      "typography": null,
+      "verified": "third-party-sheet",
+      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See pattern library-navigation-patterns.md for the closest live analogues.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "A bar whose rows carry metadata chips. Nav-adjacent: command-palette (Cmd+K) wayfinding with metadata chips per row.",
+      "id": "pat-nav-metadata-cbefe0d1",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "nav_type": "command bar / command palette (keyboard wayfinding)",
+      "palette": null,
+      "parts": [
+        "navigation"
+      ],
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
+      "source_link": "https://x.com/ilyamiskov/status/2087550129976787173",
+      "tags": [
+        "Command Bar"
+      ],
+      "title": "Metadata-chip bar",
+      "typography": null,
+      "verified": "third-party-sheet",
+      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See pattern library-navigation-patterns.md for the closest live analogues.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "Fade effect on scroll overflow with CSS masking. Nav-adjacent: command palette with masked overflow fade at the list edges.",
+      "id": "pat-nav-command-31f84a41",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "nav_type": "command bar / command palette",
+      "palette": null,
+      "parts": [
+        "navigation"
+      ],
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
+      "source_link": "https://x.com/pacovitiello/status/2001972145413656601",
+      "tags": [
+        "Command Bar"
+      ],
+      "title": "Base UI Command",
+      "typography": null,
+      "verified": "third-party-sheet",
+      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See pattern library-navigation-patterns.md for the closest live analogues.",
+      "gallery_url": null
+    },
+    {
+      "distinct": "'What if scrollbars were less boring'. Nav-adjacent: scrollbar that reads position/section — wayfinding chrome.",
+      "id": "pat-nav-scrollbars-905e2d60",
+      "industry": "unverified",
+      "layout": "not verifiable by text fetch — needs live browser",
+      "nav_type": "scrollbar as position/section indicator (wayfinding chrome)",
+      "palette": null,
+      "parts": [
+        "navigation"
+      ],
+      "provenance": "As cited in rakshit-737/portfolio docs/pattern library-improvisation-prompt.md (2026-09-07). Visuals unverified.",
+      "source": null,
+      "source_link": "https://x.com/lucashjin/status/2091183304506507434",
+      "tags": [
+        "Scroll Animation"
+      ],
+      "title": "Less boring scrollbars",
+      "typography": null,
+      "verified": "third-party-sheet",
+      "live_check": "NOT seen in the live harvest (navigation 25 + header-navigation 16 + mobile-menu 13). See pattern library-navigation-patterns.md for the closest live analogues.",
+      "gallery_url": null
+    }
+  ],
+  "version": 2
+}

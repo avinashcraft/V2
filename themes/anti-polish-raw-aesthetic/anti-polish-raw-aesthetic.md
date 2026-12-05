@@ -1,6 +1,6 @@
 # Anti-Polish / Raw Aesthetic — DRAFT
 
-Status: DRAFT. Written fresh in V2's own words from the UI Lingo style
+Status: DRAFT. Written fresh in V2's own words from a style catalog
 page — no text or code copied from the source. Values below come only
 from what the source page states; anything the page did not publish
 (font names, exact palette hex values) is marked TBD and must be set at
@@ -9,7 +9,7 @@ review. Photo `anti-polish-raw-aesthetic.jpg` — supplied by Avinash.
 ---
 name: Anti-Polish / Raw Aesthetic
 slug: anti-polish-raw-aesthetic
-source: "Reference: https://uilingo.dev/styles/anti-polish-raw-aesthetic/ (UI Lingo), inspired by"
+source: "Reference: style catalog, inspired by"
 photo: anti-polish-raw-aesthetic.jpg
 genre: handmade-raw
 ---

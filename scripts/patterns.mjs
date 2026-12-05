@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* V2 patterns — look up the CollectUI industry patterns (§33).
+/* V2 patterns — look up the pattern-library industry patterns (§33).
  * Zero dependencies, Node 18+.
  * Reads staging/references/industry-patterns.json and prints the
  * patterns recorded for an industry: one landing, hero, navigation,
@@ -15,7 +15,10 @@ import { PARTS, loadIndustryPatterns, resolveIndustry, knownIndustryIds } from '
 
 function fmtPattern(p) {
   if (!p) return 'none recorded';
-  const bits = [`${p.id}`, `source: ${p.source}`];
+  // §41: the per-record source was removed in the rename (see
+  // SOURCES.md) — print it only when a record still carries one.
+  const bits = [`${p.id}`];
+  if (p.source) bits.push(`source: ${p.source}`);
   if (p.verified) bits.push(`verified: ${p.verified}`);
   return bits.join(' — ');
 }

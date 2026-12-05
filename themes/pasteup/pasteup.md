@@ -1,14 +1,14 @@
 ---
 name: Paste-up
 slug: pasteup
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: pasteup.jpg
 genre: playful
 ---
 
 # Paste-up
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 A hand-made flyer pinned to a board. Kraft board, near-black toner, big condensed capitals over a serif galley, white copy paper lifted on real paper shadows, and one sheet of fluorescent yellow. Photos come off the copier in hard black and white, greys crushed. The look lives in the paper, the tilt and the lift. It is not a grunge texture pack, not a scrapbook of stickers and tape, and not a clean modern poster.
 

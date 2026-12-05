@@ -1,14 +1,14 @@
 ---
 name: Riso
 slug: riso
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: riso.jpg
 genre: editorial
 ---
 
 # Riso
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 A small-press run from two drums and nothing else. Bright uncoated stock, a medium blue drum that sets every word and a fluorescent pink drum for the fills, crossing in a purple nobody mixed. Cabinet Grotesk 800 heads over a Literata body, grain where the ink skips, one word a hair out of register. It reads handmade because the imperfection is in the ink, not in tape and scribbles. It is not clean vector flatness, not a neon zine, and never black.
 

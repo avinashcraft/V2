@@ -1,8 +1,8 @@
 ---
 name: Garden
 slug: garden
-source: "Reference: hallmark (MIT), inspired by"
-photo: garden.jpg (hallmark, MIT)
+source: "Reference: theme library (MIT), inspired by"
+photo: garden.jpg (theme library, MIT)
 genre: editorial
 ---
 

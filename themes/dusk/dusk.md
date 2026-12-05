@@ -1,8 +1,8 @@
 ---
 name: Dusk
 slug: dusk
-source: "Reference: hallmark (MIT), inspired by"
-photo: dusk.jpg (hallmark, MIT)
+source: "Reference: theme library (MIT), inspired by"
+photo: dusk.jpg (theme library, MIT)
 genre: modern-minimal
 ---
 

@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +16,12 @@ function runGenerate(args) {
   return spawnSync(process.execPath, [generateScript, ...args], {
     cwd: repoRoot,
     encoding: 'utf8',
+    // Pin the random reference fallback (§41) so the suite is
+    // deterministic: matcha-brand-green leads nothing (no palette,
+    // no fonts, no layout mapping), so it never changes a page's
+    // colours, fonts or structure. Production leaves it unset and
+    // the fallback is random.
+    env: { ...process.env, V2_REFERENCE_FALLBACK: 'matcha-brand-green' },
   });
 }
 
@@ -58,6 +64,136 @@ test('generate: clinic writes a booking section', () => {
   assert.match(html, /Cancel or reschedule/);
 });
 
+test('generate: clinic output has no duplicate id and the CTA id is "cta" (V2-1188)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'clinic.html');
+  const r = runGenerate(['clinic', '--name', 'Riverside Dental', '--headline', 'Book in under a minute.', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  const html = readFileSync(out, 'utf8');
+  const ids = [...html.matchAll(/id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, ids.length, `duplicate ids in output: ${ids.filter((id, i) => ids.indexOf(id) !== i).join(', ')}`);
+  assert.match(html, /<section class="cta reveal" id="cta"/);
+  assert.equal(ids.filter((id) => id === 'book').length, 1, 'only the booking section may carry id="book" (clinic is a booking entry, so its form always renders)');
+});
+
+test('generate: Book actions land on #book only with a booking form, else on #cta (V2-1188 follow-on, V2-1127)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'saas.html');
+  const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  let html = readFileSync(out, 'utf8');
+  assert.doesNotMatch(html, /href="#book"/);
+  assert.match(html, /<a href="#cta">[\s\S]*?Book<\/a>/);
+  assert.match(html, /<section class="cta reveal" id="cta"/);
+  const out2 = join(dir, 'saas-book.html');
+  const r2 = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--booking', '--out', out2]);
+  assert.equal(r2.status, 0, r2.stderr || r2.stdout);
+  html = readFileSync(out2, 'utf8');
+  assert.match(html, /<a href="#book">[\s\S]*?Book<\/a>/);
+  assert.match(html, /<section class="booking reveal" id="book">/);
+});
+
+test('generate: clinic has no phone-hero panel without --app, and has one with --app (V2-1189)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'clinic.html');
+  const r = runGenerate(['clinic', '--name', 'Riverside Dental', '--headline', 'Book in under a minute.', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /fell back to photo-hero \(V2-1189\)/);
+  const html = readFileSync(out, 'utf8');
+  assert.doesNotMatch(html, /Your app, on the phone/);
+  assert.match(html, /photo-hero/);
+  const outApp = join(dir, 'clinic-app.html');
+  const rApp = runGenerate(['clinic', '--app', '--name', 'Riverside Dental', '--headline', 'Book in under a minute.', '--out', outApp]);
+  assert.equal(rApp.status, 0, rApp.stderr || rApp.stdout);
+  assert.match(readFileSync(outApp, 'utf8'), /Your app, on the phone/);
+});
+
+test('generate: clinic writes a wireframe with image slots, prompts and the content map (V2-1191)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'clinic.html');
+  const r = runGenerate(['clinic', '--name', 'RM Dental Studio', '--headline', 'We Create Beautiful Natural Long Lasting Smiles', '--subhead', 'Transform your smile in just one day. Board-certified prosthodontist in Richmond, VA.', '--cta', 'Book Online', '--booking', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  const wireframe = join(dir, 'clinic-wireframe.md');
+  assert.ok(existsSync(wireframe), 'wireframe file must sit beside the HTML');
+  assert.match(r.stdout, /Wrote wireframe: /);
+  const md = readFileSync(wireframe, 'utf8');
+  assert.match(md, /## 1\. Sitemap/);
+  assert.match(md, /## 7\. Final check/);
+  assert.match(md, /Image slot: hero/);
+  assert.match(md, /Generation prompt for the collaborating agent\/AI/);
+  assert.match(md, /assets\/hero\.jpg/);
+  assert.match(md, /All on 4/);
+  assert.match(md, /\$397/);
+  assert.match(md, /Proceed Finance/);
+});
+
+test('generate: clinic hero image is local to the output dir (V2-1190)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'clinic.html');
+  const r = runGenerate(['clinic', '--name', 'Riverside Dental', '--headline', 'Book in under a minute.', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  const html = readFileSync(out, 'utf8');
+  assert.match(html, /src="assets\/dose\.jpg"/);
+  assert.doesNotMatch(html, /src="\.\.\//);
+  assert.ok(existsSync(join(dir, 'assets', 'dose.jpg')), 'theme photo must be copied into the output assets/');
+});
+
+test('generate: landing reveal carries a 3000ms failsafe and nav hover + tap targets (V2-1192, V2-129, V2-954)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'clinic.html');
+  const r = runGenerate(['clinic', '--name', 'Riverside Dental', '--headline', 'Book in under a minute.', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  const html = readFileSync(out, 'utf8');
+  assert.match(html, /setTimeout\(function \(\) \{ document\.querySelectorAll\('\.reveal:not\(\.in\)'\)\.forEach\(reveal\); \}, 3000\)/);
+  assert.match(html, /html\.js \.reveal\.in \{ opacity: 1; transform: none; \}/);
+  assert.match(html, /header nav a:hover/);
+  assert.match(html, /\.btn:hover, \.btn:focus-visible \{[^}]*background: color-mix/);
+  assert.match(html, /\.booking button\[type="submit"\] \{[^}]*min-height: 44px/);
+});
+
+test('generate: clinic prints the 7-step workflow plan and the redesign match line (V2-1193)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'clinic.html');
+  const r = runGenerate(['clinic', '--name', 'Riverside Dental', '--headline', 'Book in under a minute.', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /Redesign match: reference matcha-brand-green \(Matcha branding and campaign\) \+ vibe health-clinic-care \(theme dose\)/);
+  assert.match(r.stdout, /Design workflow \(Avinash, 2026-11-29/);
+  assert.match(r.stdout, /1\. Sitemap — pages\/sections \+ what each does/);
+  assert.match(r.stdout, /7\. Final check — every item verified/);
+  assert.match(r.stdout, /Slop re-check \(V2-1194\)/);
+});
+
+test('generate: --redesign checks the old design first and records it in the wireframe (V2-1193)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const old = join(dir, 'old.html');
+  writeFileSync(old, '<!DOCTYPE html>\n<html><head><title>Old</title></head><body>\n<section id="book"><h1>Old</h1></section>\n<section id="book"><h2>Old again</h2></section>\n</body></html>\n', 'utf8');
+  const out = join(dir, 'clinic.html');
+  const r = runGenerate(['clinic', '--redesign', old, '--name', 'Riverside Dental', '--headline', 'Book in under a minute.', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /Redesign: old design .* — Score:/);
+  assert.match(r.stdout, /Old FAIL: FAIL V2-1188/);
+  const md = readFileSync(join(dir, 'clinic-wireframe.md'), 'utf8');
+  assert.match(md, /## Redesign mode — what this redesign replaced/);
+  assert.match(md, /Old design checked first/);
+});
+
+test('generate: wireframe uses the exact locked workflow headings and names agent steps (V2-1191, V2-1194)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'clinic.html');
+  const r = runGenerate(['clinic', '--name', 'Riverside Dental', '--headline', 'Book in under a minute.', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  const md = readFileSync(join(dir, 'clinic-wireframe.md'), 'utf8');
+  assert.match(md, /## 1\. Sitemap — pages\/sections \+ what each does/);
+  assert.match(md, /## 2\. Structure — layout, grid, hierarchy/);
+  assert.match(md, /## 3\. Colour — palette from the theme\/combo, exact values/);
+  assert.match(md, /## 4\. Typography — fonts, scale, hierarchy/);
+  assert.match(md, /## 5\. Animation — entrance, scroll, state changes per ux-motion/);
+  assert.match(md, /## 6\. Balance pass — spacing, rhythm, contrast/);
+  assert.match(md, /## 7\. Final check — every item verified \(first-impressions gate \+ v2 check \+ deep-scan \+ real-browser scroll-through\)/);
+  assert.match(md, /Agent step \(not code\)/);
+  assert.match(md, /Slop re-check loop \(V2-1194\)/);
+});
+
 test('generate: unknown vibe exits 1', () => {
   const r = runGenerate(['quux', 'zorp']);
   assert.equal(r.status, 1);
@@ -76,6 +212,50 @@ test('generate: --combo C-03 uses the combo palette and passes its own check', (
   assert.match(html, /combo C-03/);
   assert.match(r.stdout, /Palette: combo C-03/);
   assert.match(r.stdout, /Score: 100\/100/);
+});
+
+test('generate: auto-pick matches the brief words to a reference and names why (§41)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'studio.html');
+  const r = runGenerate(['branding', 'agency', 'studio', '--name', 'Test Studio', '--headline', 'Test headline.', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /Reference auto-picked: studio-showcase-orange \(Boutique studio showcase\) — matched: branding, agency, studio\./);
+  assert.match(r.stdout, /Reference: studio-showcase-orange \(Boutique studio showcase\) — layout \(studio-showcase applied as landing black-type-hero\) \+ motion \(signature recipe marquee\) lead;/);
+  const html = readFileSync(out, 'utf8');
+  assert.match(html, /Reference: studio-showcase-orange/);
+  assert.match(html, /data-landing="black-type-hero"/);
+  assert.match(r.stdout, /Score: 100\/100/);
+});
+
+test('generate: auto-pick falls back to a reference when nothing matches — never empty (§41)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'gym2.html');
+  const r = runGenerate(['hardcore', 'gym', '--name', 'Iron Works', '--headline', 'Train hard. Leave stronger.', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /Reference auto-picked: matcha-brand-green \(Matcha branding and campaign\) — random fallback \(no brief word matched a reference\)\./);
+  assert.match(r.stdout, /Reference: matcha-brand-green/);
+  const html = readFileSync(out, 'utf8');
+  // The pinned fallback leads nothing, so the vibe palette stands.
+  assert.match(html, /#C8E928/);
+  assert.match(r.stdout, /Score: 100\/100/);
+});
+
+test('generate: an explicit --reference wins over the auto-pick (§41)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'explicit.html');
+  const r = runGenerate(['branding', 'agency', 'studio', '--name', 'Test', '--headline', 'Test headline.', '--reference', 'experience-wordmark-yellow', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.doesNotMatch(r.stdout, /Reference auto-picked:/);
+  assert.match(r.stdout, /Reference: experience-wordmark-yellow/);
+});
+
+test('generate: --palette disables the auto-pick (§41)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'palette.html');
+  const r = runGenerate(['branding', 'agency', 'studio', '--name', 'Test', '--headline', 'Test headline.', '--palette', '#FFFFFF,#111111,#FF6B35', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.doesNotMatch(r.stdout, /Reference auto-picked:/);
+  assert.doesNotMatch(r.stdout, /Reference:/);
 });
 
 test('generate: --color "jet black" picks a black-led combo and prints its id', () => {
@@ -609,9 +789,9 @@ test('generate: clinic is lenis-only with its own fonts, minimal nav — the hea
   // industry has a recorded split hero pattern (live harvest), so
   // V2-1163 applies the split — the nav, fonts and lenis-only
   // motion are untouched.
-  assert.match(html, /<section class="hero reveal" data-hero="split" data-pattern="collectui-hero-health-01">/);
+  assert.match(html, /<section class="hero reveal" data-hero="split" data-pattern="pat-hero-health-01">/);
   // §34: the health CTA is a modal (copy-link + live-page pill).
-  assert.match(html, /<section class="cta reveal" id="book" data-cta="modal" data-pattern="collectui-cta-health-01">/);
+  assert.match(html, /<section class="cta reveal" id="cta" data-cta="modal" data-pattern="pat-cta-health-01">/);
   // Lenis-only vibe: the hero entrance is the shared .reveal, and
   // no other motion lib is claimed (the hero assertion above already
   // pins the .reveal class on the section).
@@ -769,65 +949,330 @@ test('generate: store product images carry their natural dims (V2-1154)', () => 
   assert.match(r.stdout, /Score: 100\/100/);
 });
 
-test('generate: --reference costar-dashboard leads with its tokens (V2-1158–V2-1159)', () => {
+test('generate: --reference saas-dashboard-orange leads with its tokens (V2-1158–V2-1159)', () => {
   const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
-  const out = join(dir, 'costar.html');
-  const r = runGenerate(['finance', 'loan', 'dashboard', '--name', 'Meridian Loans', '--headline', 'Risk, priced in plain sight.', '--reference', 'costar-dashboard', '--out', out]);
+  const out = join(dir, 'saas.html');
+  const r = runGenerate(['finance', 'loan', 'dashboard', '--name', 'Meridian Loans', '--headline', 'Risk, priced in plain sight.', '--reference', 'saas-dashboard-orange', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Reference: costar-dashboard \(CoStar SaaS Dashboard\) — palette \+ fonts lead; gaps filled by vibe defaults: layout \(a top-nav dashboard layout — this is a landing page\); motion \(the reference shows no live motion\); semantic colours \(recorded in the reference file, no palette slot yet\)\./);
+  assert.match(r.stdout, /Reference: saas-dashboard-orange \(SaaS dashboard, orange risk radar\) — palette \+ fonts \+ motion \(signature recipe endless-loop\) lead; gaps filled by vibe defaults: layout \(a top-nav dashboard layout — this is a landing page\); semantic colours \(recorded in the reference file, no palette slot yet\)\./);
   const html = readFileSync(out, 'utf8');
   assert.match(html, /--color-dominant: #F7F7F7;/);
   assert.match(html, /--color-secondary: #000000;/);
   assert.match(html, /--color-accent: #FF8800;/);
   assert.match(html, /'Urbanist'/);
-  assert.match(html, /Reference: costar-dashboard/);
+  assert.match(html, /Reference: saas-dashboard-orange/);
   assert.match(r.stdout, /Score: 100\/100/);
   assert.match(r.stdout, /First-impressions gate: 6\/6/);
 });
 
-test('generate: --reference financial-dashboard names every gap, elsies, got-tea, two26 and skeltch do the same (V2-1158)', () => {
+test('generate: every reference leads on motion (signature recipe) and the layout-mapped ones lead on layout too (V2-1158, §41)', () => {
   const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
-  for (const [brief, ref, layout, motionGap, score] of [
-    [['finance', 'dashboard'], 'financial-dashboard', 'four-zone-desktop', 'the reference shows no live motion', 100],
-    [['heritage', 'dairy', 'farm', 'milk'], 'elsies-dairy-branding', 'split-board-editorial', 'the reference shows no live motion', 100],
-    [['matcha', 'tea', 'cafe'], 'got-tea-matcha-branding', 'chapter-boards-vertical', 'the reference shows no live motion', 100],
-    [['branding', 'agency', 'studio'], 'two26-studio', 'studio-showcase', 'observed live on the site — no template recipe yet', 100],
-    [['playful', 'consumer', 'brand'], 'sweet-tape', 'floating-header-scroll', 'observed live on the site — no template recipe yet', 100],
-    [['creative', 'studio', 'events'], 'the-digital-third', 'single-page-pillars', 'observed live on the site — no template recipe yet', 98],
+  for (const [brief, ref, layout, signature, score, applies] of [
+    [['finance', 'dashboard'], 'finance-dashboard-mono', 'four-zone-desktop', 'stacking-cards', 100, null],
+    [['heritage', 'dairy', 'farm', 'milk'], 'heritage-dairy-cream', 'split-board-editorial', 'split-text', 100, 'hero editorial'],
+    [['matcha', 'tea', 'cafe'], 'matcha-brand-green', 'chapter-boards-vertical', 'endless-loop', 100, null],
+    [['branding', 'agency', 'studio'], 'studio-showcase-orange', 'studio-showcase', 'marquee', 100, 'landing black-type-hero'],
+    [['playful', 'consumer', 'brand'], 'tape-brand-lime', 'floating-header-scroll', 'floating-pill-nav', 100, 'navigation floating-pill'],
+    [['creative', 'studio', 'events'], 'editorial-community-red', 'single-page-pillars', 'marquee', 98, null],
     // The Digital Third is 98, not 100: the live-harvest agency hero
     // pattern (split) now overrides the memphis-retro vibe's centered
     // hero, so the split hero embeds the theme photo
     // (memphis-design.jpg, 319KB) and V2-191 warns once — the same
-    // shape of reason as SKELTCH's 98 below.
-    // SKELTCH is 98, not 100: premium-boutique has no theme photo,
+    // shape of reason as the stationery reference's 98 below.
+    // The stationery reference is 98, not 100: premium-boutique has no theme photo,
     // so V2-196 warns once (no og:image) — the same documented
     // reason as the shopping vibe's 98 in §31.
-    [['premium', 'boutique'], 'skeltch-stationery', 'filmstrip-vertical', 'the reference shows no live motion', 98],
+    [['premium', 'boutique'], 'stationery-foil-copper', 'filmstrip-vertical', 'depth-carousel', 98, null],
   ]) {
     const out = join(dir, `${ref}.html`);
     const r = runGenerate([...brief, '--name', 'Test', '--headline', 'Test headline.', '--reference', ref, '--out', out]);
     assert.equal(r.status, 0, r.stderr || r.stdout);
-    assert.match(r.stdout, new RegExp(`Reference: ${ref} \\(.+?\\) — nothing leads yet; gaps filled by vibe defaults: palette \\(the reference records no hex values\\); fonts \\(the reference names no font\\); layout \\(${layout} — no template variant yet\\); motion \\(${motionGap}\\)\\.`));
+    if (applies) {
+      // §41: a reference whose registry entry records a layout
+      // mapping applies it — the layout leads, not a gap — and its
+      // signature recipe leads on motion.
+      assert.match(r.stdout, new RegExp(`Reference: ${ref} \\(.+?\\) — layout \\(${layout} applied as ${applies}\\) \\+ motion \\(signature recipe ${signature}\\) lead; gaps filled by vibe defaults: palette \\(the reference records no hex values\\); fonts \\(the reference names no font\\)\\.`));
+    } else {
+      assert.match(r.stdout, new RegExp(`Reference: ${ref} \\(.+?\\) — motion \\(signature recipe ${signature}\\) lead; gaps filled by vibe defaults: palette \\(the reference records no hex values\\); fonts \\(the reference names no font\\); layout \\(${layout} — no template variant yet\\)\\.`));
+    }
     assert.match(r.stdout, new RegExp(`Score: ${score}\\/100`));
   }
 });
 
-test('generate: --reference auge-xp leads with its sampled palette (V2-1158)', () => {
-  // AUGE is the only reference so far whose palette is recorded in
+test('generate: --reference experience-wordmark-yellow leads with its sampled palette and layout (V2-1158, §41)', () => {
+  // The experience reference is the only reference so far whose palette is recorded in
   // full (single consistent samples, not a range) — so it leads
-  // with palette alone, while fonts/layout/motion fall back.
+  // with palette, and its recorded layout mapping applies the
+  // landing as black-type-hero (§41); fonts fall back, and its
+  // signature recipe leads on motion.
   const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
-  const out = join(dir, 'auge.html');
-  const r = runGenerate(['branding', 'agency', 'studio', '--name', 'Test', '--headline', 'Test headline.', '--reference', 'auge-xp', '--out', out]);
+  const out = join(dir, 'experience.html');
+  const r = runGenerate(['branding', 'agency', 'studio', '--name', 'Test', '--headline', 'Test headline.', '--reference', 'experience-wordmark-yellow', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Reference: auge-xp \(AUGE Experience\) — palette lead; gaps filled by vibe defaults: fonts \(the reference names no font\); layout \(wordmark-marquee — no template variant yet\); motion \(observed live on the site — no template recipe yet\)\./);
+  assert.match(r.stdout, /Reference: experience-wordmark-yellow \(Digital experience, giant wordmark\) — palette \+ layout \(wordmark-marquee applied as landing black-type-hero\) \+ motion \(signature recipe marquee\) lead; gaps filled by vibe defaults: fonts \(the reference names no font\)\./);
+  assert.match(r.stdout, /Reference layout: landing pattern pat-landing-agency-01 → illustration-border replaced by reference experience-wordmark-yellow → black-type-hero \(references first\)\./);
+  assert.match(r.stdout, /Patterns: agency — landing experience-wordmark-yellow → black-type-hero;/);
   const html = readFileSync(out, 'utf8');
   assert.match(html, /--color-dominant: #EDEEE5;/);
   assert.match(html, /--color-secondary: #000000;/);
   assert.match(html, /--color-accent: #FDF48B;/);
-  assert.match(html, /Reference: auge-xp/);
+  assert.match(html, /Reference: experience-wordmark-yellow/);
+  assert.match(html, /<body[^>]*data-landing="black-type-hero" data-pattern="experience-wordmark-yellow"/);
   assert.match(r.stdout, /Score: 100\/100/);
   assert.match(r.stdout, /First-impressions gate: 6\/6/);
+});
+
+test('generate: --copy fills the landing copy — a complete brief leaves no copy brackets (§41)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'copy.html');
+  const copyFile = join(dir, 'copy.json');
+  writeFileSync(copyFile, JSON.stringify({
+    value: 'We build fast, honest websites for small studios that want to be found and booked.',
+    features: [
+      { title: 'Built in a week', text: 'From brief to live page in seven days, with two revision rounds included.' },
+      { title: 'No templates', text: 'Every page is designed from your brief, not picked from a gallery.' },
+      { title: 'Yours to keep', text: 'You own the files, the copy and the domain — no lock-in, no monthly fee.' },
+    ],
+    proof: 'Northwind Studio booked 14 new clients in the first month after launch.',
+    heroProof: 'Northwind Studio — 14 new clients in the first month.',
+    ctaHeading: 'Ready to be found? Start with a call.',
+    city: 'Indore, India',
+    timezone: 'Asia/Kolkata',
+  }));
+  const r = runGenerate(['hardcore', 'gym', '--name', 'Iron Works', '--headline', 'Train hard. Leave stronger.', '--booking', '--copy', copyFile, '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  const html = readFileSync(out, 'utf8');
+  // Every supplied field lands in the page, in the right section.
+  assert.match(html, /We build fast, honest websites for small studios/);
+  assert.match(html, /Built in a week/);
+  assert.match(html, /No templates/);
+  assert.match(html, /Yours to keep/);
+  assert.match(html, /Northwind Studio booked 14 new clients/);
+  assert.match(html, /Ready to be found\? Start with a call\./);
+  assert.match(html, /Iron Works \| Indore, India\./);
+  assert.match(html, /Asia\/Kolkata/);
+  // And none of the copy brackets survive.
+  for (const b of ['[Your first feature]', '[Your second feature]', '[Your third feature]', '[Add one real result here', '[Say in one plain sentence', '[A named result from a real client', '[Your call to action', '[Your city]', '[Your business timezone here.]']) {
+    assert.ok(!html.includes(b), `copy bracket still present: ${b}`);
+  }
+  assert.match(r.stdout, /Copy: .* — value, features \(3\), proof, hero proof, CTA heading, city, timezone filled; nothing left bracketed\./);
+  assert.match(r.stdout, /Score: 100\/100/);
+  assert.match(r.stdout, /First-impressions gate: 6\/6/);
+});
+
+test('generate: --copy partial fills only what it is given, and names what is missing (§41)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'copy-partial.html');
+  const copyFile = join(dir, 'copy.json');
+  writeFileSync(copyFile, JSON.stringify({ value: 'We build fast, honest websites for small studios.' }));
+  const r = runGenerate(['hardcore', 'gym', '--name', 'Iron Works', '--headline', 'Train hard. Leave stronger.', '--copy', copyFile, '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  const html = readFileSync(out, 'utf8');
+  assert.match(html, /We build fast, honest websites for small studios/);
+  assert.ok(!html.includes('[Say in one plain sentence'));
+  assert.ok(html.includes('[Your first feature]'), 'unsupplied features stay bracketed');
+  assert.ok(html.includes('[Add one real result here'), 'unsupplied hero proof stays bracketed');
+  assert.match(r.stdout, /Copy: .* — value filled; proof, hero proof, CTA heading, city, timezone, features not supplied \(brackets kept\)\./);
+});
+
+test('generate: --copy rejects a bad file, an unknown key, a bad feature, and more than 3 features (§41)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'copy-bad.html');
+  const cases = [
+    ['bad json', '{not json', /cannot read --copy file/],
+    ['unknown key', JSON.stringify({ value: 'x', nope: 1 }), /--copy key "nope" .* is not known/],
+    ['empty value', JSON.stringify({ value: '  ' }), /--copy "value" .* must be a non-empty string/],
+    ['four features', JSON.stringify({ features: [{ title: 'a', text: 'b' }, { title: 'c', text: 'd' }, { title: 'e', text: 'f' }, { title: 'g', text: 'h' }] }), /--copy "features" .* must be a list of 1–3 features/],
+    ['feature without text', JSON.stringify({ features: [{ title: 'Only a title' }] }), /--copy "features" .* need a non-empty "title" and "text"/],
+  ];
+  for (const [label, body, re] of cases) {
+    const copyFile = join(dir, `copy-${label.replace(/[^a-z]+/g, '-')}.json`);
+    writeFileSync(copyFile, body);
+    const r = runGenerate(['hardcore', 'gym', '--name', 'Iron Works', '--headline', 'Train hard.', '--copy', copyFile, '--out', out]);
+    assert.equal(r.status, 2, `${label}: expected exit 2, got ${r.status}: ${r.stderr || r.stdout}`);
+    assert.match(r.stderr, re, label);
+  }
+});
+
+test('generate: --copy needs a landing page — it exits 2 with --ecommerce or --dashboard (§41)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'copy-store.html');
+  const copyFile = join(dir, 'copy.json');
+  writeFileSync(copyFile, JSON.stringify({ value: 'x' }));
+  const store = runGenerate(['premium', 'ecommerce', 'store', '--name', 'Test', '--headline', 'Test.', '--ecommerce', '--copy', copyFile, '--out', out]);
+  assert.equal(store.status, 2, store.stderr || store.stdout);
+  assert.match(store.stderr, /--copy is for landing pages — a store takes its copy from --products\./);
+  const dash = runGenerate(['clinic', '--name', 'Test', '--headline', 'Test.', '--dashboard', '--copy', copyFile, '--out', join(dir, 'dash')]);
+  assert.equal(dash.status, 2, dash.stderr || dash.stdout);
+  assert.match(dash.stderr, /--copy is for landing pages — a dashboard takes its data from --data\./);
+});
+
+test('generate: --reference tape-brand-lime applies its layout as navigation floating-pill (§41)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'sweet.html');
+  const r = runGenerate(['playful', 'consumer', 'brand', '--name', 'Test', '--headline', 'Test headline.', '--reference', 'tape-brand-lime', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /Reference: tape-brand-lime \(Tape brand, lime and forest green\) — layout \(floating-header-scroll applied as navigation floating-pill\) \+ motion \(signature recipe floating-pill-nav\) lead;/);
+  assert.match(r.stdout, /Patterns: wellness — .*navigation tape-brand-lime → floating-pill;/);
+  const html = readFileSync(out, 'utf8');
+  assert.match(html, /<header[^>]*data-pattern="tape-brand-lime"/);
+  // The clock's initial text is neutral, never a bracket (§41).
+  assert.match(html, /<span class="nav-clock" data-clock>--:--<\/span>/);
+  assert.ok(!html.includes('[Local time]'));
+  assert.match(r.stdout, /Score: 100\/100/);
+  assert.match(r.stdout, /First-impressions gate: 6\/6/);
+});
+
+test('generate: --reference heritage-dairy-cream applies its layout as hero editorial (§41)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'heritage.html');
+  const r = runGenerate(['heritage', 'dairy', 'farm', 'milk', '--name', 'Test', '--headline', 'Test headline.', '--reference', 'heritage-dairy-cream', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /Reference: heritage-dairy-cream \(Heritage dairy branding\) — layout \(split-board-editorial applied as hero editorial\) \+ motion \(signature recipe split-text\) lead;/);
+  assert.match(r.stdout, /Patterns: food — .*hero heritage-dairy-cream → editorial;/);
+  const html = readFileSync(out, 'utf8');
+  assert.match(html, /<section class="hero[^"]*" data-hero="editorial" data-pattern="heritage-dairy-cream"/);
+  assert.match(r.stdout, /Score: 100\/100/);
+  assert.match(r.stdout, /First-impressions gate: 6\/6/);
+});
+
+test('generate: the hero image is the LCP element — eager with fetchpriority, never lazy (§41, sloplint 28a)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'studio.html');
+  copyFileSync(join(repoRoot, 'themes', 'dose', 'dose.jpg'), join(dir, 'hero.jpg'));
+  copyFileSync(join(repoRoot, 'themes', 'dose', 'dose.jpg'), join(dir, 'value.jpg'));
+  const assetsFile = join(dir, 'assets.json');
+  writeFileSync(assetsFile, JSON.stringify({ hero: 'hero.jpg', sections: { value: 'value.jpg' } }));
+  const r = runGenerate(['branding', 'agency', 'studio', '--name', 'Test Studio', '--headline', 'Test headline.', '--assets', assetsFile, '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  const html = readFileSync(out, 'utf8');
+  const heroImg = html.match(/<section class="hero[^>]*>[\s\S]*?<img[^>]*>/);
+  assert.ok(heroImg, 'a hero image is rendered');
+  assert.match(heroImg[0], /fetchpriority="high"/);
+  assert.doesNotMatch(heroImg[0], /loading="lazy"/);
+  // Below-fold section figures stay lazy — only the hero is eager.
+  assert.match(html, /<figure class="section-media"><img[^>]*loading="lazy"/);
+});
+
+test('generate: motion recipes apply — split-text is the hero entrance, marquee loops the signature (§41)', () => {
+  // The heritage reference's signature is split-text: it IS the
+  // hero's single entrance, so the hero carries no .reveal and the
+  // lib entrance is off (V2-161 — one entrance, never two). Its
+  // supporter marquee loops the landing signature (product-hero
+  // here, which has no ids to duplicate).
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'heritage.html');
+  const r = runGenerate(['heritage', 'dairy', 'farm', 'milk', '--name', 'Test', '--headline', 'Test headline.', '--reference', 'heritage-dairy-cream', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /Motion recipes: split-text \(signature\) \+ marquee \(supporter\)\./);
+  const html = readFileSync(out, 'utf8');
+  assert.match(html, /<h1 class="recipe-split-text">/);
+  assert.doesNotMatch(html, /<section class="hero[^"]*reveal/);
+  assert.match(html, /\.recipe-split-text/);
+  assert.match(html, /\.recipe-marquee-track/);
+  assert.match(html, /recipe-marquee-track"><section/);
+  assert.match(r.stdout, /Score: 100\/100/);
+  assert.match(r.stdout, /First-impressions gate: 6\/6/);
+});
+
+test('generate: motion recipes apply — floating-pill-nav on the header, stacking-cards on the features (§41)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const tape = join(dir, 'tape.html');
+  const r1 = runGenerate(['playful', 'consumer', 'brand', '--name', 'Test', '--headline', 'Test headline.', '--reference', 'tape-brand-lime', '--out', tape]);
+  assert.equal(r1.status, 0, r1.stderr || r1.stdout);
+  assert.match(r1.stdout, /Motion recipes: floating-pill-nav \(signature\) \+ marquee \(supporter\)\./);
+  const tapeHtml = readFileSync(tape, 'utf8');
+  assert.match(tapeHtml, /<header class="recipe-floating-pill-nav"/);
+  assert.match(tapeHtml, /\.recipe-floating-pill-nav/);
+  assert.match(r1.stdout, /Score: 100\/100/);
+
+  const fin = join(dir, 'finance.html');
+  const r2 = runGenerate(['finance', 'dashboard', '--name', 'Test', '--headline', 'Test headline.', '--reference', 'finance-dashboard-mono', '--out', fin]);
+  assert.equal(r2.status, 0, r2.stderr || r2.stdout);
+  assert.match(r2.stdout, /Motion recipes: stacking-cards \(signature\) \+ magnetic-hover \(supporter\)\./);
+  const finHtml = readFileSync(fin, 'utf8');
+  assert.match(finHtml, /<section class="features recipe-stacking-cards reveal"/);
+  assert.match(finHtml, /<article class="recipe-stack-card">/);
+  assert.match(finHtml, /class="btn recipe-magnetic-hover"/);
+  assert.match(r2.stdout, /Score: 100\/100/);
+});
+
+test('generate: endless-loop applies and scores clean — no hype word, no linear-easing warn (§41)', () => {
+  // The loop is a continuous motion like a marquee, so linear is
+  // correct (V2-959 exemption covers "loop"), and the id carries
+  // no hype word (V2-141 — the old "seamless-loop" id failed both).
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'saas.html');
+  const r = runGenerate(['finance', 'loan', 'dashboard', '--name', 'Meridian Loans', '--headline', 'Risk, priced in plain sight.', '--reference', 'saas-dashboard-orange', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /Motion recipes: endless-loop \(signature\) \+ magnetic-hover \(supporter\)\./);
+  const html = readFileSync(out, 'utf8');
+  assert.match(html, /recipe-endless-loop-track/);
+  assert.ok(!html.includes('seamless'), 'no "seamless" anywhere in the page');
+  assert.match(r.stdout, /Score: 100\/100/);
+});
+
+test('generate: a loop recipe drops when the page has no signature to loop (§41)', () => {
+  // The experience reference's signature is marquee, but its
+  // landing is black-type-hero, which renders no signature section
+  // — so the marquee drops, named, and the magnetic-hover
+  // supporter still applies. The Reference line still names the
+  // signature as the intent; the recipe line reports the outcome.
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'experience.html');
+  const r = runGenerate(['branding', 'agency', 'studio', '--name', 'Test', '--headline', 'Test headline.', '--reference', 'experience-wordmark-yellow', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /Motion recipes: magnetic-hover \(supporter\); not applied: marquee \(signature — no landing signature to loop on this page\)\./);
+  const html = readFileSync(out, 'utf8');
+  assert.doesNotMatch(html, /recipe-marquee-track/);
+  assert.match(r.stdout, /Score: 100\/100/);
+});
+
+test('generate: reference layout wins over an industry pattern on the same part (§41)', () => {
+  // The agency industry records a floating-pill nav; the reference
+  // records the same variant — references first, so the Patterns
+  // line claims the reference, not the industry pattern.
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'override.html');
+  const r = runGenerate(['branding', 'agency', 'studio', '--name', 'Test', '--headline', 'Test headline.', '--reference', 'tape-brand-lime', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /Reference layout: navigation pattern pat-navigation-agency-01 → floating-pill replaced by reference tape-brand-lime → floating-pill \(references first\)\./);
+  assert.match(r.stdout, /Patterns: agency — .*navigation tape-brand-lime → floating-pill;/);
+  const html = readFileSync(out, 'utf8');
+  assert.match(html, /<header[^>]*data-pattern="tape-brand-lime"/);
+  assert.match(r.stdout, /Score: 100\/100/);
+  assert.match(r.stdout, /First-impressions gate: 6\/6/);
+});
+
+test('generate: floating-pill nav pages carry scroll-margin so anchor jumps clear the fixed nav (§41.10)', () => {
+  // The pill nav is fixed (top 16px, ~52px tall, bottom ~68px) and the
+  // landing template had no scroll-margin, so an anchor jump landed the
+  // section top under the nav — measured coveredPx 84.1 on the proof
+  // page at 1280x700. The margin must clear the nav with room.
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'pill.html');
+  const r = runGenerate(['branding', 'agency', 'studio', '--name', 'Test', '--headline', 'Test headline.', '--reference', 'tape-brand-lime', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  const html = readFileSync(out, 'utf8');
+  assert.match(html, /header\[data-nav="floating-pill"\] \{ position: fixed;/);
+  assert.match(html, /section\[id\] \{ scroll-margin-top: 96px; \}/);
+  assert.match(r.stdout, /Score: 100\/100/);
+});
+
+test('generate: reference layout stays a named gap on a store page (§41)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'store-ref.html');
+  const productsFile = join(dir, 'products.json');
+  writeFileSync(productsFile, JSON.stringify({
+    products: [{ name: 'Essential Hoodie', price: 59.99, image: 'hoodie.jpg', category: 'Hoodies' }],
+  }));
+  // The image file must exist for loadProducts to copy it.
+  copyFileSync(join(repoRoot, 'themes', 'dose', 'dose.jpg'), join(dir, 'hoodie.jpg'));
+  const r = runGenerate(['premium', 'ecommerce', 'store', 'shopping', '--name', 'Test Store', '--headline', 'Shop the drop.', '--ecommerce', '--products', productsFile, '--reference', 'experience-wordmark-yellow', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /Reference: experience-wordmark-yellow \(Digital experience, giant wordmark\) — palette lead; gaps filled by vibe defaults: fonts \(the reference names no font\); layout \(wordmark-marquee — applies as landing black-type-hero on a landing page, not a store page\); motion \(observed live on the site — no template recipe yet\)\./);
+  assert.doesNotMatch(r.stdout, /Reference layout: landing pattern/);
+  assert.match(r.stdout, /Score: 100\/100/);
 });
 
 test('generate: unknown --reference exits 2 naming the known ids (V2-1159)', () => {
@@ -836,15 +1281,15 @@ test('generate: unknown --reference exits 2 naming the known ids (V2-1159)', () 
   const r = runGenerate(['finance', 'loan', 'dashboard', '--reference', 'unknown-ref', '--out', out]);
   assert.equal(r.status, 2);
   assert.match(r.stderr, /no reference "unknown-ref"/);
-  assert.match(r.stderr, /costar-dashboard/);
-  assert.match(r.stderr, /elsies-dairy-branding/);
-  assert.match(r.stderr, /got-tea-matcha-branding/);
-  assert.match(r.stderr, /financial-dashboard/);
-  assert.match(r.stderr, /two26-studio/);
-  assert.match(r.stderr, /skeltch-stationery/);
-  assert.match(r.stderr, /auge-xp/);
-  assert.match(r.stderr, /sweet-tape/);
-  assert.match(r.stderr, /the-digital-third/);
+  assert.match(r.stderr, /saas-dashboard-orange/);
+  assert.match(r.stderr, /heritage-dairy-cream/);
+  assert.match(r.stderr, /matcha-brand-green/);
+  assert.match(r.stderr, /finance-dashboard-mono/);
+  assert.match(r.stderr, /studio-showcase-orange/);
+  assert.match(r.stderr, /stationery-foil-copper/);
+  assert.match(r.stderr, /experience-wordmark-yellow/);
+  assert.match(r.stderr, /tape-brand-lime/);
+  assert.match(r.stderr, /editorial-community-red/);
   assert.ok(!existsSync(out));
 });
 
@@ -861,16 +1306,16 @@ test('generate: --industry shopping names its footer + CTA patterns and the two 
   const out = join(dir, 'shop.html');
   const r = runGenerate(['premium', 'ecommerce', 'store', 'shopping', '--name', 'NovaTrend', '--headline', 'Shop the drop.', '--assets', assetsFile, '--industry', 'shopping', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: shopping — landing supp-land-p12-05 → product-grid; hero none recorded; navigation none recorded; footer collectui-footer-shopping-01 → newsletter-sitemap; cta collectui-cta-shopping-01 → button-pair\. Gaps filled by vibe defaults: hero; navigation\./);
+  assert.match(r.stdout, /Patterns: shopping — landing supp-land-p12-05 → product-grid; hero none recorded; navigation none recorded; footer pat-footer-shopping-01 → newsletter-sitemap; cta pat-cta-shopping-01 → button-pair\. Gaps filled by vibe defaults: hero; navigation\./);
   const html = readFileSync(out, 'utf8');
-  assert.match(html, /Patterns: shopping — landing supp-land-p12-05 → product-grid; hero none recorded; navigation none recorded; footer collectui-footer-shopping-01 → newsletter-sitemap; cta collectui-cta-shopping-01 → button-pair/);
+  assert.match(html, /Patterns: shopping — landing supp-land-p12-05 → product-grid; hero none recorded; navigation none recorded; footer pat-footer-shopping-01 → newsletter-sitemap; cta pat-cta-shopping-01 → button-pair/);
   // §34: the two shopping patterns are applied, not just named.
   // §36: the product grid applies too — four labelled tiles, never
   // a faked product photo.
   assert.match(html, /<body data-landing="product-grid" data-pattern="supp-land-p12-05">/);
   assert.match(html, /class="product-tiles"/);
-  assert.match(html, /<footer data-footer="newsletter-sitemap" data-pattern="collectui-footer-shopping-01">/);
-  assert.match(html, /<section class="cta reveal" id="book" data-cta="button-pair" data-pattern="collectui-cta-shopping-01">/);
+  assert.match(html, /<footer data-footer="newsletter-sitemap" data-pattern="pat-footer-shopping-01">/);
+  assert.match(html, /<section class="cta reveal" id="cta" data-cta="button-pair" data-pattern="pat-cta-shopping-01">/);
   assert.match(html, /<header data-nav="edge"/);
   assert.match(html, /<section class="hero reveal" data-hero="split">/);
   // 98, not 100: the shopping vibe has no theme photo, so V2-196
@@ -887,7 +1332,7 @@ test('generate: brief-detected industry matches --industry shopping (V2-1161)', 
   const out = join(dir, 'shop.html');
   const r = runGenerate(['premium', 'ecommerce', 'store', 'shopping', '--name', 'NovaTrend', '--headline', 'Shop the drop.', '--assets', assetsFile, '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: shopping — landing supp-land-p12-05 → product-grid; hero none recorded; navigation none recorded; footer collectui-footer-shopping-01 → newsletter-sitemap; cta collectui-cta-shopping-01 → button-pair\. Gaps filled by vibe defaults: hero; navigation\./);
+  assert.match(r.stdout, /Patterns: shopping — landing supp-land-p12-05 → product-grid; hero none recorded; navigation none recorded; footer pat-footer-shopping-01 → newsletter-sitemap; cta pat-cta-shopping-01 → button-pair\. Gaps filled by vibe defaults: hero; navigation\./);
   assert.match(r.stdout, /Score: 98\/100/);
   assert.match(r.stdout, /First-impressions gate: 6\/6/);
 });
@@ -897,18 +1342,18 @@ test('generate: --industry crypto names its five patterns and keeps the SaaS vib
   const out = join(dir, 'crypto-saas.html');
   const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'crypto', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: crypto — landing collectui-landing-crypto-01; hero collectui-hero-crypto-01; navigation supp-nav-crypto-01; footer supp-foot-p3-08 → sitemap-columns; cta collectui-cta-crypto-01 → approval-modal\. Gaps filled by vibe defaults: none\. Type not applied \(no template variant yet\): landing \(collectui-landing-crypto-01\); hero \(collectui-hero-crypto-01\); navigation \(supp-nav-crypto-01\)\./);
+  assert.match(r.stdout, /Patterns: crypto — landing pat-landing-crypto-01; hero pat-hero-crypto-01; navigation supp-nav-crypto-01; footer supp-foot-p3-08 → sitemap-columns; cta pat-cta-crypto-01 → approval-modal\. Gaps filled by vibe defaults: none\. Type not applied \(no template variant yet\): landing \(pat-landing-crypto-01\); hero \(pat-hero-crypto-01\); navigation \(supp-nav-crypto-01\)\./);
   const html = readFileSync(out, 'utf8');
-  assert.match(html, /Patterns: crypto — landing collectui-landing-crypto-01/);
+  assert.match(html, /Patterns: crypto — landing pat-landing-crypto-01/);
   // The crypto landing + hero patterns' layout is not verifiable,
   // so both stay named gaps — the SaaS vibe's own centered hero and
   // minimal nav stay exactly as the vibe pins them. §34: the crypto
   // CTA applies as an approval modal in a phone mockup. §36: the
-  // crypto footer applies as sitemap columns, and the ConsenSys nav
+  // crypto footer applies as sitemap columns, and the crypto-company nav
   // (layout not verifiable) joins the type gaps.
   assert.match(html, /<header data-nav="minimal"/);
   assert.match(html, /<section class="hero reveal" data-hero="centered">/);
-  assert.match(html, /<section class="cta reveal" id="book" data-cta="approval-modal" data-pattern="collectui-cta-crypto-01">/);
+  assert.match(html, /<section class="cta reveal" id="cta" data-cta="approval-modal" data-pattern="pat-cta-crypto-01">/);
   assert.match(html, /class="phone-mockup"/);
   assert.match(html, /<footer data-footer="sitemap-columns" data-pattern="supp-foot-p3-08">/);
   assert.match(r.stdout, /Score: 100\/100/);
@@ -927,17 +1372,17 @@ test('generate: --industry finance applies the recorded split hero over the vibe
   const out = join(dir, 'finance.html');
   const r = runGenerate(['bank', 'regulated', 'institution', '--name', 'Meridian Trust', '--headline', 'Banking you can trust.', '--assets', assetsFile, '--industry', 'finance', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: finance — landing collectui-landing-finance-01 → ribbon-dashboard; hero collectui-hero-finance-01 → split; navigation none recorded; footer collectui-footer-finance-01 → band; cta collectui-cta-finance-01 → banner-cards\. Gaps filled by vibe defaults: navigation\./);
+  assert.match(r.stdout, /Patterns: finance — landing pat-landing-finance-01 → ribbon-dashboard; hero pat-hero-finance-01 → split; navigation none recorded; footer pat-footer-finance-01 → band; cta pat-cta-finance-01 → banner-cards\. Gaps filled by vibe defaults: navigation\./);
   const html = readFileSync(out, 'utf8');
-  assert.match(html, /Patterns: finance — landing collectui-landing-finance-01/);
+  assert.match(html, /Patterns: finance — landing pat-landing-finance-01/);
   // The vibe's own nav (edge) stays — finance has no nav pattern.
   assert.match(html, /<header data-nav="edge"/);
   // The vibe's own hero is editorial; the recorded pattern overrides it to split.
-  assert.match(html, /<section class="hero reveal" data-hero="split" data-pattern="collectui-hero-finance-01">/);
+  assert.match(html, /<section class="hero reveal" data-hero="split" data-pattern="pat-hero-finance-01">/);
   // §34: the landing ribbon, band footer and banner CTA apply too.
-  assert.match(html, /data-landing="ribbon-dashboard" data-pattern="collectui-landing-finance-01"/);
-  assert.match(html, /<footer data-footer="band" data-pattern="collectui-footer-finance-01">/);
-  assert.match(html, /data-cta="banner-cards" data-pattern="collectui-cta-finance-01"/);
+  assert.match(html, /data-landing="ribbon-dashboard" data-pattern="pat-landing-finance-01"/);
+  assert.match(html, /<footer data-footer="band" data-pattern="pat-footer-finance-01">/);
+  assert.match(html, /data-cta="banner-cards" data-pattern="pat-cta-finance-01"/);
   // 98, not 100: V2-196 warns once (no og:image — the trust-authority
   // theme has no reference photo), the same documented reason as §33.
   assert.match(r.stdout, /Score: 98\/100/);
@@ -949,14 +1394,14 @@ test('generate: --industry saas applies all five patterns with markers (V2-1167�
   const out = join(dir, 'saas.html');
   const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'saas', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: saas — landing collectui-landing-saas-01 → full-bleed-frame; hero collectui-hero-saas-01 → centered; navigation collectui-navigation-saas-01 → sidebar; footer collectui-footer-saas-01 → giant-wordmark; cta collectui-cta-saas-01 → pricing-offer\. Gaps filled by vibe defaults: none\./);
+  assert.match(r.stdout, /Patterns: saas — landing pat-landing-saas-01 → full-bleed-frame; hero pat-hero-saas-01 → centered; navigation pat-navigation-saas-01 → sidebar; footer pat-footer-saas-01 → giant-wordmark; cta pat-cta-saas-01 → pricing-offer\. Gaps filled by vibe defaults: none\./);
   const html = readFileSync(out, 'utf8');
   // Every applied part marks its own element (V2-1170).
-  assert.match(html, /<body class="has-sidebar" data-landing="full-bleed-frame" data-pattern="collectui-landing-saas-01">/);
-  assert.match(html, /<section class="hero reveal" data-hero="centered" data-pattern="collectui-hero-saas-01">/);
-  assert.match(html, /<header data-nav="sidebar" data-pattern="collectui-navigation-saas-01">/);
-  assert.match(html, /<footer data-footer="giant-wordmark" data-pattern="collectui-footer-saas-01">/);
-  assert.match(html, /<section class="cta reveal" id="book" data-cta="pricing-offer" data-pattern="collectui-cta-saas-01">/);
+  assert.match(html, /<body class="has-sidebar" data-landing="full-bleed-frame" data-pattern="pat-landing-saas-01">/);
+  assert.match(html, /<section class="hero reveal" data-hero="centered" data-pattern="pat-hero-saas-01">/);
+  assert.match(html, /<header data-nav="sidebar" data-pattern="pat-navigation-saas-01">/);
+  assert.match(html, /<footer data-footer="giant-wordmark" data-pattern="pat-footer-saas-01">/);
+  assert.match(html, /<section class="cta reveal" id="cta" data-cta="pricing-offer" data-pattern="pat-cta-saas-01">/);
   // The landing variant's signature sections render: tilted mockup,
   // logo strip, and the Meet panel.
   assert.match(html, /class="mockup mockup-tilt"/);
@@ -974,13 +1419,13 @@ test('generate: --industry ai-tools applies all five patterns (V2-1167–V2-1172
   const out = join(dir, 'ai-tools.html');
   const r = runGenerate(['AI', 'tool', 'dark', '--name', 'Night Shift', '--headline', 'Render after dark.', '--industry', 'ai-tools', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: ai-tools — landing collectui-landing-ai-tools-01 → panel-hero; hero collectui-hero-ai-tools-01 → split; navigation collectui-navigation-ai-tools-01 → command-palette; footer collectui-footer-ai-tools-01 → giant-striped-wordmark; cta collectui-cta-ai-tools-01 → terminal-hero\. Gaps filled by vibe defaults: none\./);
+  assert.match(r.stdout, /Patterns: ai-tools — landing pat-landing-ai-tools-01 → panel-hero; hero pat-hero-ai-tools-01 → split; navigation pat-navigation-ai-tools-01 → command-palette; footer pat-footer-ai-tools-01 → giant-striped-wordmark; cta pat-cta-ai-tools-01 → terminal-hero\. Gaps filled by vibe defaults: none\./);
   const html = readFileSync(out, 'utf8');
-  assert.match(html, /<body data-landing="panel-hero" data-pattern="collectui-landing-ai-tools-01">/);
-  assert.match(html, /data-hero="split" data-pattern="collectui-hero-ai-tools-01"/);
-  assert.match(html, /<header data-nav="command-palette" data-pattern="collectui-navigation-ai-tools-01">/);
-  assert.match(html, /<footer data-footer="giant-striped-wordmark" data-pattern="collectui-footer-ai-tools-01">/);
-  assert.match(html, /data-cta="terminal-hero" data-pattern="collectui-cta-ai-tools-01"/);
+  assert.match(html, /<body data-landing="panel-hero" data-pattern="pat-landing-ai-tools-01">/);
+  assert.match(html, /data-hero="split" data-pattern="pat-hero-ai-tools-01"/);
+  assert.match(html, /<header data-nav="command-palette" data-pattern="pat-navigation-ai-tools-01">/);
+  assert.match(html, /<footer data-footer="giant-striped-wordmark" data-pattern="pat-footer-ai-tools-01">/);
+  assert.match(html, /data-cta="terminal-hero" data-pattern="pat-cta-ai-tools-01"/);
   assert.match(html, /class="terminal"/);
   assert.match(r.stdout, /Score: 100\/100/);
   assert.match(r.stdout, /First-impressions gate: 6\/6/);
@@ -996,24 +1441,24 @@ test('generate: --ecommerce --industry shopping applies footer + CTA and names t
   const out = join(dir, 'store.html');
   const r = runGenerate(['premium', 'ecommerce', 'store', 'shopping', '--name', 'NovaTrend', '--headline', 'Shop the drop.', '--subhead', 'New pieces, every week.', '--ecommerce', '--products', productsFile, '--industry', 'shopping', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: shopping — landing supp-land-p12-05 \(store page — standard store chrome\); hero none recorded; navigation none recorded; footer collectui-footer-shopping-01 → newsletter-sitemap; cta collectui-cta-shopping-01 → button-pair\. Gaps filled by vibe defaults: hero; navigation\. Store page — standard store chrome: landing \(supp-land-p12-05\)\./);
+  assert.match(r.stdout, /Patterns: shopping — landing supp-land-p12-05 \(store page — standard store chrome\); hero none recorded; navigation none recorded; footer pat-footer-shopping-01 → newsletter-sitemap; cta pat-cta-shopping-01 → button-pair\. Gaps filled by vibe defaults: hero; navigation\. Store page — standard store chrome: landing \(supp-land-p12-05\)\./);
   const html = readFileSync(out, 'utf8');
-  assert.match(html, /<footer data-footer="newsletter-sitemap" data-pattern="collectui-footer-shopping-01">/);
-  assert.match(html, /<section class="cta reveal" data-cta="button-pair" data-pattern="collectui-cta-shopping-01">/);
+  assert.match(html, /<footer data-footer="newsletter-sitemap" data-pattern="pat-footer-shopping-01">/);
+  assert.match(html, /<section class="cta reveal" data-cta="button-pair" data-pattern="pat-cta-shopping-01">/);
   assert.match(r.stdout, /Score: 100\/100/);
   assert.match(r.stdout, /First-impressions gate: 6\/6/);
 });
 
-test('generate: --industry travel applies all five patterns (V2-1168, V2-1170, §36)', () => {
+test('generate: --industry travel applies all five patterns (V2-1168, V2-1170, §36, with --app)', () => {
   const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
   const out = join(dir, 'travel.html');
-  const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'travel', '--out', out]);
+  const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'travel', '--app', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: travel — landing supp-land-p10-06 → phone-hero; hero supp-hero-p6-129 → photo-phones; navigation collectui-navigation-travel-01 → media-dropdown; footer collectui-footer-travel-01 → landmark-band; cta supp-cta-travel-01 → image-card\. Gaps filled by vibe defaults: none\./);
+  assert.match(r.stdout, /Patterns: travel — landing supp-land-p10-06 → phone-hero; hero supp-hero-p6-129 → photo-phones; navigation pat-navigation-travel-01 → media-dropdown; footer pat-footer-travel-01 → landmark-band; cta supp-cta-travel-01 → image-card\. Gaps filled by vibe defaults: none\./);
   const html = readFileSync(out, 'utf8');
-  assert.match(html, /<header data-nav="media-dropdown" data-pattern="collectui-navigation-travel-01">/);
+  assert.match(html, /<header data-nav="media-dropdown" data-pattern="pat-navigation-travel-01">/);
   assert.match(html, /class="nav-drop"/);
-  assert.match(html, /<footer data-footer="landmark-band" data-pattern="collectui-footer-travel-01">/);
+  assert.match(html, /<footer data-footer="landmark-band" data-pattern="pat-footer-travel-01">/);
   // §36: the travel landing is a phone hero, the hero is the lake
   // photo with two phone mockups, and the CTA is an image card —
   // no recorded copy anywhere (no "Your journeys, beautifully
@@ -1033,9 +1478,9 @@ test('generate: --industry startup applies the waitlist-photo-hero landing (V2-1
   const out = join(dir, 'startup.html');
   const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'startup', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: startup — landing collectui-landing-startup-01 → waitlist-photo-hero; hero collectui-hero-startup-01 → centered; navigation none recorded; footer none recorded; cta none recorded\. Gaps filled by vibe defaults: navigation; footer; cta\./);
+  assert.match(r.stdout, /Patterns: startup — landing pat-landing-startup-01 → waitlist-photo-hero; hero pat-hero-startup-01 → centered; navigation none recorded; footer none recorded; cta none recorded\. Gaps filled by vibe defaults: navigation; footer; cta\./);
   const html = readFileSync(out, 'utf8');
-  assert.match(html, /<body data-landing="waitlist-photo-hero" data-pattern="collectui-landing-startup-01">/);
+  assert.match(html, /<body data-landing="waitlist-photo-hero" data-pattern="pat-landing-startup-01">/);
   assert.match(html, /class="waitlist-form"/);
   assert.match(html, /class="prompt-box"/);
   assert.match(r.stdout, /Score: 100\/100/);
@@ -1047,9 +1492,9 @@ test('generate: --industry education applies the wireframe hero, wordmark footer
   const out = join(dir, 'edu.html');
   const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'education', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: education — landing collectui-landing-education-01; hero supp-hero-p3-69 → wireframe; navigation none recorded; footer supp-foot-p3-09 → giant-wordmark; cta collectui-cta-education-01 → progress-card\. Gaps filled by vibe defaults: navigation\. Type not applied \(no template variant yet\): landing \(collectui-landing-education-01\)\./);
+  assert.match(r.stdout, /Patterns: education — landing pat-landing-education-01; hero supp-hero-p3-69 → wireframe; navigation none recorded; footer supp-foot-p3-09 → giant-wordmark; cta pat-cta-education-01 → progress-card\. Gaps filled by vibe defaults: navigation\. Type not applied \(no template variant yet\): landing \(pat-landing-education-01\)\./);
   const html = readFileSync(out, 'utf8');
-  assert.match(html, /data-cta="progress-card" data-pattern="collectui-cta-education-01"/);
+  assert.match(html, /data-cta="progress-card" data-pattern="pat-cta-education-01"/);
   assert.match(html, /class="progress-track"/);
   // §36: the SevenLabs blue-wireframe hero and the 15th GRADE
   // giant wordmark footer apply — no recorded copy ("Professors
@@ -1068,14 +1513,19 @@ test('generate: --industry agency applies the illustration border, floating pill
   const out = join(dir, 'agency.html');
   const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'agency', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: agency — landing collectui-landing-agency-01 → illustration-border; hero collectui-hero-agency-01 → split; navigation collectui-navigation-agency-01 → floating-pill; footer collectui-footer-agency-01 → cta-sitemap; cta supp-cta-agency-01\. Gaps filled by vibe defaults: none\. Type not applied \(no template variant yet\): cta \(supp-cta-agency-01\)\./);
+  assert.match(r.stdout, /Patterns: agency — landing pat-landing-agency-01 → illustration-border; hero pat-hero-agency-01 → split; navigation pat-navigation-agency-01 → floating-pill; footer pat-footer-agency-01 → cta-sitemap; cta supp-cta-agency-01\. Gaps filled by vibe defaults: none\. Type not applied \(no template variant yet\): cta \(supp-cta-agency-01\)\./);
   const html = readFileSync(out, 'utf8');
-  assert.match(html, /<body data-landing="illustration-border" data-pattern="collectui-landing-agency-01">/);
-  assert.match(html, /data-hero="split" data-pattern="collectui-hero-agency-01"/);
-  assert.match(html, /<header data-nav="floating-pill" data-pattern="collectui-navigation-agency-01">/);
+  assert.match(html, /<body data-landing="illustration-border" data-pattern="pat-landing-agency-01">/);
+  assert.match(html, /data-hero="split" data-pattern="pat-hero-agency-01"/);
+  assert.match(html, /<header data-nav="floating-pill" data-pattern="pat-navigation-agency-01">/);
   assert.match(html, /data-clock/);
   assert.match(html, /class="frame-wordmark"/);
-  assert.match(html, /<footer data-footer="cta-sitemap" data-pattern="collectui-footer-agency-01">/);
+  assert.match(html, /<footer data-footer="cta-sitemap" data-pattern="pat-footer-agency-01">/);
+  // §41 browser verdict: the cta-sitemap footer must not repeat the
+  // CTA section's heading + button identically — a compact link row.
+  assert.doesNotMatch(html, /<div class="footer-cta"><h2>/, 'footer must not repeat the CTA heading + button');
+  assert.match(html, /<p class="footer-cta"><a href="#cta">/, 'footer CTA is a compact link row');
+  assert.equal((html.match(/\[Your call to action: one line, one button\.\]/g) || []).length, 1, 'CTA heading appears once (CTA section only, not the footer)');
   assert.match(r.stdout, /Score: 100\/100/);
   assert.match(r.stdout, /First-impressions gate: 6\/6/);
 });
@@ -1110,12 +1560,12 @@ test('generate: --industry fitness applies the framed-photo hero (§36)', () => 
   assert.match(r.stdout, /First-impressions gate: 6\/6/);
 });
 
-test('generate: --industry health applies the phone hero and photo-sitemap footer (§36)', () => {
+test('generate: --industry health applies the phone hero and photo-sitemap footer (§36, with --app, V2-1189)', () => {
   const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
   const out = join(dir, 'health.html');
-  const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'health', '--out', out]);
+  const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'health', '--app', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: health — landing supp-land-p3-03 → phone-hero; hero collectui-hero-health-01 → split; navigation none recorded; footer supp-foot-p2-20 → photo-sitemap; cta collectui-cta-health-01 → modal\. Gaps filled by vibe defaults: navigation\./);
+  assert.match(r.stdout, /Patterns: health — landing supp-land-p3-03 → phone-hero; hero pat-hero-health-01 → split; navigation none recorded; footer supp-foot-p2-20 → photo-sitemap; cta pat-cta-health-01 → modal\. Gaps filled by vibe defaults: navigation\./);
   const html = readFileSync(out, 'utf8');
   assert.match(html, /<body data-landing="phone-hero" data-pattern="supp-land-p3-03">/);
   assert.match(html, /<section class="landing-panel phone-hero reveal">/);
@@ -1127,12 +1577,27 @@ test('generate: --industry health applies the phone hero and photo-sitemap foote
   assert.match(r.stdout, /First-impressions gate: 6\/6/);
 });
 
+test('generate: --industry health without --app falls back to photo-hero, not phone-hero (V2-1189)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
+  const out = join(dir, 'health.html');
+  const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'health', '--out', out]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /phone-hero gated, V2-1189/);
+  assert.match(r.stdout, /Patterns: health — landing supp-land-p3-03 → photo-hero \(phone-hero gated, V2-1189\)/);
+  const html = readFileSync(out, 'utf8');
+  assert.match(html, /<body data-landing="photo-hero" data-pattern="supp-land-p3-03">/);
+  assert.doesNotMatch(html, /landing-panel phone-hero/);
+  assert.doesNotMatch(html, /Your app, on the phone/);
+  assert.match(r.stdout, /Score: 100\/100/);
+  assert.match(r.stdout, /First-impressions gate: 6\/6/);
+});
+
 test('generate: --industry real-estate applies the photo-trio hero and photo-sitemap footer (§36)', () => {
   const dir = mkdtempSync(join(tmpdir(), 'v2-generate-'));
   const out = join(dir, 're.html');
   const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'real-estate', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: real-estate — landing collectui-landing-real-estate-01; hero supp-hero-p6-143 → photo-trio; navigation none recorded; footer supp-foot-p2-14 → photo-sitemap; cta none recorded\. Gaps filled by vibe defaults: navigation; cta\. Type not applied \(no template variant yet\): landing \(collectui-landing-real-estate-01\)\./);
+  assert.match(r.stdout, /Patterns: real-estate — landing pat-landing-real-estate-01; hero supp-hero-p6-143 → photo-trio; navigation none recorded; footer supp-foot-p2-14 → photo-sitemap; cta none recorded\. Gaps filled by vibe defaults: navigation; cta\. Type not applied \(no template variant yet\): landing \(pat-landing-real-estate-01\)\./);
   const html = readFileSync(out, 'utf8');
   assert.match(html, /<section class="hero reveal hero-photo-trio" data-hero="photo-trio" data-pattern="supp-hero-p6-143">/);
   assert.match(html, /class="hero-trio"/);
@@ -1146,7 +1611,7 @@ test('generate: --industry wellness applies the product hero and giant-wordmark-
   const out = join(dir, 'wellness.html');
   const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'wellness', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: wellness — landing supp-land-p6-03 → product-hero; hero none recorded; navigation none recorded; footer supp-foot-p3-10 → giant-wordmark-newsletter; cta collectui-cta-wellness-01 → duo-cards\. Gaps filled by vibe defaults: hero; navigation\./);
+  assert.match(r.stdout, /Patterns: wellness — landing supp-land-p6-03 → product-hero; hero none recorded; navigation none recorded; footer supp-foot-p3-10 → giant-wordmark-newsletter; cta pat-cta-wellness-01 → duo-cards\. Gaps filled by vibe defaults: hero; navigation\./);
   const html = readFileSync(out, 'utf8');
   assert.match(html, /<body data-landing="product-hero" data-pattern="supp-land-p6-03">/);
   assert.match(html, /class="product-showcase"/);
@@ -1162,7 +1627,7 @@ test('generate: --industry editorial applies the photo hero, sticky TOC nav and 
   const out = join(dir, 'editorial.html');
   const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'editorial', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: editorial — landing supp-land-p9-07 → photo-hero; hero collectui-hero-editorial-01 → editorial; navigation supp-nav2-editorial-01 → toc; footer none recorded; cta supp-cta-editorial-01 → newsletter-signup\. Gaps filled by vibe defaults: footer\./);
+  assert.match(r.stdout, /Patterns: editorial — landing supp-land-p9-07 → photo-hero; hero pat-hero-editorial-01 → editorial; navigation supp-nav2-editorial-01 → toc; footer none recorded; cta supp-cta-editorial-01 → newsletter-signup\. Gaps filled by vibe defaults: footer\./);
   const html = readFileSync(out, 'utf8');
   assert.match(html, /<body class="has-toc" data-landing="photo-hero" data-pattern="supp-land-p9-07">/);
   assert.match(html, /class="photo-hero-panel"/);
@@ -1179,7 +1644,7 @@ test('generate: --industry entertainment applies the photo hero and photo-sitema
   const out = join(dir, 'ent.html');
   const r = runGenerate(['saas', 'developer', 'product', '--name', 'Test SaaS', '--headline', 'Ship faster.', '--industry', 'entertainment', '--out', out]);
   assert.equal(r.status, 0, r.stderr || r.stdout);
-  assert.match(r.stdout, /Patterns: entertainment — landing collectui-landing-entertainment-01 → black-type-hero; hero supp-hero-p6-125 → photo; navigation none recorded; footer supp-foot-p3-02 → photo-sitemap; cta collectui-cta-entertainment-01 → app-banner\. Gaps filled by vibe defaults: navigation\./);
+  assert.match(r.stdout, /Patterns: entertainment — landing pat-landing-entertainment-01 → black-type-hero; hero supp-hero-p6-125 → photo; navigation none recorded; footer supp-foot-p3-02 → photo-sitemap; cta pat-cta-entertainment-01 → app-banner\. Gaps filled by vibe defaults: navigation\./);
   const html = readFileSync(out, 'utf8');
   assert.match(html, /<section class="hero reveal hero-photo" data-hero="photo" data-pattern="supp-hero-p6-125">/);
   assert.match(html, /class="hero-overlay"/);

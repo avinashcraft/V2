@@ -4,7 +4,7 @@
 
 V2 looks at a design, copy through layout, and turns it into its Version 2: faster, cleaner UI, AI slop gone.
 
-> Status: **v0.4.0 — public.** 928 detection rules, 89 reference styles, 27 vibe entries. Scoring formula v1 is locked (2026-12-01).
+> Status: **v0.5.0 — install system staged, not published yet.** 938 detection rules, 89 reference styles, 27 vibe entries. Scoring formula v1 is locked (2026-12-01). The npm package, the VS Code extension and the Claude Code plugin are built and tested in this repo but not published: publishing waits for the security fix in SECURITY.md plus Avinash's go.
 
 Every file in this repo is in English. You can trigger V2 in Hinglish, for example by saying "checklist check karo". V2 understands the trigger and answers in English.
 
@@ -22,37 +22,54 @@ One honest limit: V2 spots slop signals and audits quality. It can't prove with 
 
 ## Install
 
+The easy way — no ZIP download, no copying files by hand:
+
 ```bash
-git clone https://github.com/avinashcraft/V2.git
-cd V2
-npm install
+npm i -g @avinashcraft/v2
+v2 install
+v2 doctor
 ```
+
+`v2 install` copies the skill into every IDE it finds on your machine (Claude Code, Cursor, Codex, OpenCode, Gemini CLI, Antigravity, VS Code Copilot). It only writes inside `<ide-skills-dir>/v2/` and never creates an IDE directory that is not already there. `v2 doctor` reports what it found and which skill version each IDE has. To install into one IDE only: `v2 install --ide cursor`. To see every supported IDE and path first: `v2 install --list`.
 
 That is all it costs: nothing. No server, no API key, no paid plan. The text scan runs on plain Node and needs nothing else.
 
 ```bash
-npx v2 check ./src
-npx v2 deep ./dist
+v2 check ./src
+v2 deep ./dist
 ```
 
-- `npx v2 check ./src` runs the text scan on your source files. It reads the code and the copy, flags AI slop, and exits 1 when anything fails. Add `--score` to print the V2 score and grade, or `--report <file.md>` to save the findings as a Markdown report. You can point it at a folder, a file, or a live URL.
-- `npx v2 deep ./dist` runs the deep scan on your built site. It opens the page in a real browser and checks what the text scan cannot see: the rendered layout, hover and focus states, and accessibility. Point it at a folder, a file, or a live URL.
-- `npx v2 generate hardcore gym --name "Iron Works" --headline "Train hard. Leave stronger."` writes a complete landing page from a vibe and a brief, in that vibe's theme and palette, to `generated/hardcore-gym.html`. A clinic or coach vibe, or `--booking`, adds a booking section built to the Part S rules. Copy is your words where given and clearly-marked placeholders where not — nothing is invented. It then runs `v2 check` on the page and prints the score.
-- `npx v2 color "jet black"` looks a colour up in the colour-combos map and prints the combos that use it — the 61 screenshot combos (C-01..C-61) and the 3 locked 2-colour combos (LC-1..LC-3). Give a name ("jet black", "dark", "neon lime") or an exact hex ("#080808"). `npx v2 generate <vibe> --combo C-03` builds the page with that combo's palette instead of the vibe entry's.
-- `npx v2 generate clinic dashboard --dashboard --data data-snapshot.json --out dashboard-v2-new` builds a dashboard from a vibe and a JSON data file: theme tokens verbatim, numbers baked into the HTML as the no-JS fallback, fonts vendored locally, hand-built SVG charts (no chart library — ECharts is gone, build 1.4 MB to 344 KB). A `pipeline` field in the data is stripped, never shown; the 4th KPI is the free consultation value (booked x $397). The page genuinely loads its data: it fetches `assets/data.json` at runtime with skeleton placeholders while it loads, then re-renders; Refresh re-reads it with a check-draw success signal. Motion is built in: Lenis smooth scroll (vendored, native fallback), one 350ms load entrance (no settle on any below-fold section — V2-161, reworded 2026-11-29), funnel fills and charts that draw on view only when actually in view (threshold 0.5), a header that gains a shadow on scroll, a scroll progress bar, inline SVG nav icons, and a reduced-motion path that turns it all off. It then runs `v2 check` plus the first-impressions gate (nav icons, loading state, smooth scroll with reveals, motion plan, no blank first paint, content without JS — 6/6 or the build fails) and prints both scores. Every dashboard build follows the locked design workflow (sitemap → structure → colour → typography → animation → balance → final check), printed as its plan.
+The deep scan needs Playwright, which `npm install` adds as an optional extra. The first deep run downloads Chromium once (about 150 MB). If you already have Chrome on your machine, set `V2_CHROME_PATH` to its path and V2 uses your Chrome instead, with no download.
+
+### Other ways in
+
+- **From the repo (no npm):** `git clone https://github.com/avinashcraft/V2.git`, `cd V2`, `npm install`, then `node scripts/v2.mjs install` to put the skill into your IDEs, or `node scripts/v2.mjs check ./src` to run it straight from the clone.
+- **Claude Code plugin:** `/plugin marketplace add avinashcraft/V2`, then `/plugin install v2@v2-marketplace`. The plugin ships the skill; the checker runs through the npm CLI above.
+- **skills.sh:** `npx skills add avinashcraft/V2 --skill v2`. What lands is the repo-root SKILL.md — the full skill — copied with the whole repo tree into the agent's skills dir. Verified 2026-12-02 with a fixture repo and skills CLI 1.9.1: the CLI finds exactly one skill, the root one, and `--skill v2` selects it by name; the `skills/v2/` pointer is not a separate installable skill while the root SKILL.md exists, and `--full-depth` does not surface it either. If no agent is detected the CLI falls back to `~/.agents/skills/v2/`.
+- **VS Code extension:** install `v2-design-check` from the VS Code Marketplace (publisher `avinashcraft`) and run **V2: Check current file** from the Command Palette. It bundles the checker and works on the open file only.
+
+### One rule that is not optional
+
+Only run `v2 check` on URLs you trust. A URL you did not choose yourself can carry shell metacharacters, and the URL fetch path is being fixed — see SECURITY.md. When in doubt, download the page yourself first and check the local file.
+
+- `node scripts/v2.mjs check ./src` runs the text scan on your source files. It reads the code and the copy, flags AI slop, and exits 1 when anything fails. Add `--score` to print the V2 score and grade, or `--report <file.md>` to save the findings as a Markdown report. You can point it at a folder, a file, or a live URL.
+- `node scripts/v2.mjs deep ./dist` runs the deep scan on your built site. It opens the page in a real browser and checks what the text scan cannot see: the rendered layout, hover and focus states, and accessibility. Point it at a folder, a file, or a live URL.
+- `node scripts/v2.mjs generate hardcore gym --name "Iron Works" --headline "Train hard. Leave stronger."` writes a complete landing page from a vibe and a brief, in that vibe's theme and palette, to `generated/hardcore-gym.html`, plus a wireframe (`generated/hardcore-gym-wireframe.md`) — the complete design brief for the collaborating agent, with one image slot per section (subject, size, alt, generation prompt, `--assets` path). A clinic or coach vibe, or `--booking`, adds a booking section built to the Part S rules. Copy is your words where given and clearly-marked placeholders where not — nothing is invented. Pass `--copy <copy.json>` to supply the page's real copy (`value`, `features`, `proof`, `heroProof`, `ctaHeading`, `city`, `timezone`) — a complete copy file leaves no placeholder brackets. It then runs `v2 check` on the page and prints the score. A reference always leads: `--reference <id>` names one, otherwise the brief's words pick the best match (and the build names the matched words), or a random one when nothing matches — never an empty build. `--app` declares the business has an app (only then may a phone-hero pattern apply); the theme photo is copied into the output `assets/` and referenced locally.
+- `node scripts/v2.mjs color "jet black"` looks a colour up in the colour-combos map and prints the combos that use it — the 61 screenshot combos (C-01..C-61) and the 3 locked 2-colour combos (LC-1..LC-3). Give a name ("jet black", "dark", "neon lime") or an exact hex ("#080808"). `node scripts/v2.mjs generate <vibe> --combo C-03` builds the page with that combo's palette instead of the vibe entry's.
+- `node scripts/v2.mjs generate clinic dashboard --dashboard --data data-snapshot.json --out dashboard-v2-new` builds a dashboard from a vibe and a JSON data file: theme tokens verbatim, numbers baked into the HTML as the no-JS fallback, fonts vendored locally, hand-built SVG charts (no chart library — ECharts is gone, build 1.4 MB to 344 KB). A `pipeline` field in the data is stripped, never shown; the 4th KPI is the free consultation value (booked x $397). The page genuinely loads its data: it fetches `assets/data.json` at runtime with skeleton placeholders while it loads, then re-renders; Refresh re-reads it with a check-draw success signal. Motion is built in: Lenis smooth scroll (vendored, native fallback), one 350ms load entrance (no settle on any below-fold section — V2-161, reworded 2026-11-29), funnel fills and charts that draw on view only when actually in view (threshold 0.5), a header that gains a shadow on scroll, a scroll progress bar, inline SVG nav icons, and a reduced-motion path that turns it all off. It then runs `v2 check` plus the first-impressions gate (nav icons, loading state, smooth scroll with reveals, motion plan, no blank first paint, content without JS — 6/6 or the build fails) and prints both scores. Every dashboard build follows the locked design workflow (sitemap → structure → colour → typography → animation → balance → final check), printed as its plan.
 
 The deep scan needs Playwright, which `npm install` adds as an optional extra. The first deep run downloads Chromium once (about 150 MB). If you already have Chrome on your machine, set `V2_CHROME_PATH` to its path and V2 uses your Chrome instead, with no download.
 
 ```bash
-V2_CHROME_PATH=/usr/bin/google-chrome npx v2 deep ./dist
+V2_CHROME_PATH=/usr/bin/google-chrome node scripts/v2.mjs deep ./dist
 ```
 
 Give the folder to any agent (Claude Code, Cursor, Codex, OpenCode) and ask it to check a design with V2. The agent you already use does the work.
 
 ## Quickstart
 
-- `npx v2 check <url-or-path>` (or `node scripts/check.mjs <url-or-path>`) runs the mechanical rules on local files, a directory, or a live URL (fetch plus broken-link audit). It exits 1 on any FAIL.
-- `npx v2 deep <url-or-path>` (or `node scripts/deep-scan.mjs <url-or-path>`) runs the deep scan in a real browser: rendered layout, hover and focus states, accessibility. Needs Playwright; see [Install](#install).
+- `node scripts/v2.mjs check <url-or-path>` (or `node scripts/check.mjs <url-or-path>`) runs the mechanical rules on local files, a directory, or a live URL (fetch plus broken-link audit). It exits 1 on any FAIL.
+- `node scripts/v2.mjs deep <url-or-path>` (or `node scripts/deep-scan.mjs <url-or-path>`) runs the deep scan in a real browser: rendered layout, hover and focus states, accessibility. Needs Playwright; see [Install](#install).
 - `--score` prints the V2 score and grade for the target. See [Scoring](#scoring).
 - `--report <file.md>` writes the findings to a Markdown report file.
 - `node scripts/apply-theme.mjs <slug>` applies a theme from `themes/<slug>/` to the target. A theme is a kit of separable parts: ask for one piece only (for example, only the hover) and only that piece is applied. See [How V2 works](#how-v2-works).
@@ -86,9 +103,11 @@ Two more rules that shape every theme:
 
 Per-rule severity is locked (FAIL / WARN / JUDGE). V2 judges strong visual identity first: typography, spacing, and colour theory carry the score. A page can pass every mechanical check and still fail V2 if it has no identity — no chosen type voice, no spacing system, no colour logic of its own.
 
-## Detection rules — 928 rules
+Two different scores, not one scale: `v2 check` (text scan) reads code and copy; `v2 deep` (deep scan) opens the page in a real browser and checks rendered layout, hover and focus states, and accessibility. A bad test page can score 0/100 on the text scan and 81/100 ("Good") on the deep scan — both are honest, they measure different things. Read each score with its own meaning; neither alone is the whole verdict.
 
-`references/detection-rules.md` holds **928 rules** in v0.4.0, written fresh in V2's own words, each in the form:
+## Detection rules — 938 rules
+
+`references/detection-rules.md` holds **938 rules** in v0.4.0, written fresh in V2's own words, each in the form:
 
 `V2-000 — Check. → Fix. [FAIL|WARN|JUDGE] (source)`
 
@@ -96,7 +115,7 @@ Per-rule severity is locked (FAIL / WARN / JUDGE). V2 judges strong visual ident
 - **WARN** — flag it; fix unless the brief pins it on purpose and the reason is written down.
 - **JUDGE** — needs a human eye or the brief; V2 flags it with the question to ask, never auto-fails it.
 
-The rules cover identity, colour and surface, typography, layout, text, motion, components, and style-specific checks. Code breadcrumbs (a mono-font breadcrumb trail) carry the highest severity. Judgment rules (identity, taste, "does it feel generic") are not run by the script — they need the agent plus the full rules file.
+The rules cover identity, colour and surface, typography, layout, text, motion, components, and style-specific checks. Code breadcrumbs (a mono-font breadcrumb trail) carry the highest severity. Judgment rules (identity, taste, "does it feel generic") are not run by the script — they need the agent plus the full rules file. The scripts reference 151 of the 938 rule IDs; the rest are applied by the agent or a human from the full file. That is the design, not a gap: V2 is a skill for an agent, not just a linter — a rule the script cannot see is still a rule.
 
 ## Reference styles (themes) — 89 themes
 
@@ -162,17 +181,17 @@ Ask for one by name, for example "red style me bana do". The agent loads `themes
 | Overprint | `overprint` | Grey newsprint stock, heavy Anybody capitals, a teal pass. |
 | Pasteup | `pasteup` | Kraft board, League Gothic capitals, white copy paper. |
 | Piste | `piste` | Snow-white paper, Barlow Condensed 800 caps, square edges. |
-| Raycast-like | `raycast-com-like` | A launcher-style dark look built around the command palette. |
+| Dark Launcher | `dark-launcher` | A launcher-style dark look built around the command palette. |
 | Red | `red` | Bold and dark with one strong red. |
 | Refract | `refract` | Sunlit white plaster with water caustics and prism light. |
-| Resend-like | `resend-com-like` | Quiet and literary; a pure black canvas. |
+| Dark Literary | `dark-literary` | Quiet and literary; a pure black canvas. |
 | Ribbon | `ribbon` | Warm off-white or blue-black night, machined parts lit from above. |
 | Rim | `rim` | Warm black paper, Switzer 500, Geist Mono measurements. |
 | Riso | `riso` | Bright uncoated stock, blue and fluorescent pink drums, no black. |
 | Sales Intelligence Dashboard | `sales-intelligence-dashboard` | Motivates as much as it informs. |
 | Social Proof-Focused | `social-proof-focused` | Evidence replaces the product screenshot. |
 | Solstice | `solstice` | Cream paper, warm brown ink, Yeseva One, gold hairlines. |
-| Spatial UI (visionOS) | `spatial-ui-visionos` | Neutral grey glass windows floating in space. |
+| Spatial UI | `spatial-ui` | Neutral grey glass windows floating in space. |
 | Specimen | `specimen` | Warm oat paper, razor-hairline Bodoni Moda, one ink-blue signal. |
 | Spore | `spore` | Coffee-ground black, parchment ink, Young Serif. |
 | Sport | `sport` | Cool concrete paper, uppercase Saira Condensed, mono figures. |
@@ -189,12 +208,12 @@ Ask for one by name, for example "red style me bana do". The agent loads `themes
 | User Behavior Analytics | `user-behavior-analytics` | Sequences, not totals. |
 | Vantage | `vantage` | Blue-black ground, a live point cloud as the hero's light. |
 | Vellum | `vellum` | Parchment paper, Grenze Gotisch heads, a tan fibre wash. |
-| Vercel Style | `vercel-style` | Monochrome to its logical end: true black, true white. |
+| Minimal Mono | `minimal-mono` | Monochrome to its logical end: true black, true white. |
 | Vibrant & Block-based | `vibrant-block-based` | Full-width bands of solid, saturated colour, one per section. |
 | Wayfind | `wayfind` | Cool grey paper, Chivo Mono throughout, cobalt signals. |
 | Werkstatt | `werkstatt` | Warm putty ground, Jost 700 capitals over Karla. |
 
-Theme names and one-line descriptions come from the theme files themselves (`themes/<slug>/<slug>.md`). Theme reference photos (`.jpg`) are still missing — they are added once the reference photo for a theme is supplied. See [CONTRIBUTING.md](CONTRIBUTING.md) for the photo rule.
+Theme names and one-line descriptions come from the theme files themselves (`themes/<slug>/<slug>.md`). 82 of the 89 themes ship with a reference photo (`.jpg`). The 7 without one — spatial-ui, storytelling-driven, thai-pop-market, trust-authority, user-behavior-analytics, minimal-mono, vibrant-block-based — are parked until their photos are supplied. See [CONTRIBUTING.md](CONTRIBUTING.md) for the photo rule.
 
 ## DPDP check
 
@@ -214,7 +233,7 @@ Honest limit: V2 can check what is visible on the website (notice, consent, with
 
 ## References
 
-- [references/detection-rules.md](references/detection-rules.md) — 928 detection rules.
+- [references/detection-rules.md](references/detection-rules.md) — 938 detection rules.
 - [references/vibe-map.md](references/vibe-map.md) + [references/vibe-map.json](references/vibe-map.json) — vibe words to a theme and a palette (27 entries). `v2 vibe <words>` looks one up.
 - [references/fonts.md](references/fonts.md) — paid font to free font map, plus the tell-first font rule.
 - [references/motion.md](references/motion.md) — GSAP and Lenis motion recipes.

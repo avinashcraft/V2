@@ -1,8 +1,8 @@
 ---
 name: Darkroom
 slug: darkroom
-source: "Reference: hallmark (MIT), inspired by"
-photo: darkroom.jpg (hallmark, MIT)
+source: "Reference: theme library (MIT), inspired by"
+photo: darkroom.jpg (theme library, MIT)
 genre: atmospheric
 ---
 

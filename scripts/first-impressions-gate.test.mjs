@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { firstImpressionsGate } from './first-impressions-gate.mjs';
 
-function landingHtml({ nav = true, hero = true, belowFoldReveal = true, lenis = true, noLenis = false, smooth = false } = {}) {
+function landingHtml({ nav = true, hero = true, belowFoldReveal = true, lenis = true, noLenis = false, smooth = false, scripts = true } = {}) {
   const style = [
     'html.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 350ms cubic-bezier(0.22, 1, 0.36, 1), transform 350ms cubic-bezier(0.22, 1, 0.36, 1); }',
     'html.js .reveal.in { opacity: 1; transform: none; }',
@@ -21,8 +21,8 @@ function landingHtml({ nav = true, hero = true, belowFoldReveal = true, lenis = 
 <section class="hero reveal"${hero ? ' data-hero="centered"' : ''}><h1>Headline</h1><p class="lede">Lede text.</p></section>
 <section class="features${belowFoldReveal ? ' reveal' : ''}"><h2>Features</h2></section>
 </main>
-${lenis ? '<script src="assets/lenis.min.js"></script>' : ''}
-<script>if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (entries) {}); }</script>
+${lenis && scripts ? '<script src="assets/lenis.min.js"></script>' : ''}
+${scripts ? `<script>if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (entries) {}); }</script>` : ''}
 </body></html>`;
 }
 
@@ -65,4 +65,10 @@ test('gate: the named no-lenis native fallback passes (V2-1152)', () => {
   const gate = firstImpressionsGate(landingHtml({ lenis: false, smooth: true, noLenis: true }), { mode: 'landing' });
   assert.equal(gate.pass, true, JSON.stringify(gate.fails));
   assert.equal(gate.score, '6/6');
+});
+
+test('gate: zero script tags fails — full code, no exceptions (§41)', () => {
+  const gate = firstImpressionsGate(landingHtml({ scripts: false }), { mode: 'landing' });
+  assert.equal(gate.pass, false);
+  assert.deepEqual(failedIds(gate), ['smooth-scroll-reveals']);
 });

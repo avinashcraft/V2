@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* CollectUI industry patterns — pure library (§33, V2-1160–V2-1166).
+/* pattern-library industry patterns — pure library (§33, V2-1160–V2-1166).
  * Zero dependencies, Node 18+. No top-level side effects, so the
  * generate, the check and the `v2 patterns` command can all import
  * it: the index is the single source of truth
@@ -81,7 +81,7 @@ export const NAV_TYPE_TO_VARIANT = {
   'command palette (Cmd+K wayfinding)': 'command-palette',
   /* §36: the editorial fill (Chanhee's blog sticky TOC) and the
    * nav p2 alternates — exact type strings, never a remap. The
-   * Mintlify TOC is recorded right-side; the template renders the
+   * the docs TOC is recorded right-side; the template renders the
    * same sticky contents list on the left (a mirror, same
    * structure). */
   'sticky in-article table of contents / section navigation': 'toc',
@@ -100,31 +100,31 @@ export const CTA_VARIANTS = ['button-pair', 'pricing-offer', 'modal', 'banner-ca
  * guess — decides the variant. A recorded pattern whose id is not
  * in this map has no template variant yet (a named type gap). */
 export const VARIANT_BY_ID = {
-  'collectui-landing-saas-01': { part: 'landing', variant: 'full-bleed-frame' },
-  'collectui-landing-finance-01': { part: 'landing', variant: 'ribbon-dashboard' },
-  'collectui-landing-agency-01': { part: 'landing', variant: 'illustration-border' },
-  'collectui-landing-ai-tools-01': { part: 'landing', variant: 'panel-hero' },
-  'collectui-landing-entertainment-01': { part: 'landing', variant: 'black-type-hero' },
-  'collectui-landing-startup-01': { part: 'landing', variant: 'waitlist-photo-hero' },
-  'collectui-footer-shopping-01': { part: 'footer', variant: 'newsletter-sitemap' },
-  'collectui-footer-saas-01': { part: 'footer', variant: 'giant-wordmark' },
-  'collectui-footer-finance-01': { part: 'footer', variant: 'band' },
-  'collectui-footer-travel-01': { part: 'footer', variant: 'landmark-band' },
-  'collectui-footer-agency-01': { part: 'footer', variant: 'cta-sitemap' },
-  'collectui-footer-ai-tools-01': { part: 'footer', variant: 'giant-striped-wordmark' },
-  'collectui-cta-shopping-01': { part: 'cta', variant: 'button-pair' },
-  'collectui-cta-saas-01': { part: 'cta', variant: 'pricing-offer' },
-  'collectui-cta-health-01': { part: 'cta', variant: 'modal' },
-  'collectui-cta-finance-01': { part: 'cta', variant: 'banner-cards' },
-  'collectui-cta-education-01': { part: 'cta', variant: 'progress-card' },
-  'collectui-cta-crypto-01': { part: 'cta', variant: 'approval-modal' },
-  'collectui-cta-wellness-01': { part: 'cta', variant: 'duo-cards' },
-  'collectui-cta-ai-tools-01': { part: 'cta', variant: 'terminal-hero' },
-  'collectui-cta-entertainment-01': { part: 'cta', variant: 'app-banner' },
+  'pat-landing-saas-01': { part: 'landing', variant: 'full-bleed-frame' },
+  'pat-landing-finance-01': { part: 'landing', variant: 'ribbon-dashboard' },
+  'pat-landing-agency-01': { part: 'landing', variant: 'illustration-border' },
+  'pat-landing-ai-tools-01': { part: 'landing', variant: 'panel-hero' },
+  'pat-landing-entertainment-01': { part: 'landing', variant: 'black-type-hero' },
+  'pat-landing-startup-01': { part: 'landing', variant: 'waitlist-photo-hero' },
+  'pat-footer-shopping-01': { part: 'footer', variant: 'newsletter-sitemap' },
+  'pat-footer-saas-01': { part: 'footer', variant: 'giant-wordmark' },
+  'pat-footer-finance-01': { part: 'footer', variant: 'band' },
+  'pat-footer-travel-01': { part: 'footer', variant: 'landmark-band' },
+  'pat-footer-agency-01': { part: 'footer', variant: 'cta-sitemap' },
+  'pat-footer-ai-tools-01': { part: 'footer', variant: 'giant-striped-wordmark' },
+  'pat-cta-shopping-01': { part: 'cta', variant: 'button-pair' },
+  'pat-cta-saas-01': { part: 'cta', variant: 'pricing-offer' },
+  'pat-cta-health-01': { part: 'cta', variant: 'modal' },
+  'pat-cta-finance-01': { part: 'cta', variant: 'banner-cards' },
+  'pat-cta-education-01': { part: 'cta', variant: 'progress-card' },
+  'pat-cta-crypto-01': { part: 'cta', variant: 'approval-modal' },
+  'pat-cta-wellness-01': { part: 'cta', variant: 'duo-cards' },
+  'pat-cta-ai-tools-01': { part: 'cta', variant: 'terminal-hero' },
+  'pat-cta-entertainment-01': { part: 'cta', variant: 'app-banner' },
   /* §36 (V2-1175–V2-1179): the 23 supplements fills. Landing 7,
    * footer 6, CTA 2 — by recorded id, never by a type guess. The
    * three fills whose layout is not verifiable (pizza-amici
-   * food.cta, Twohands agency.cta, ConsenSys crypto.navigation)
+   * food.cta, Twohands agency.cta, crypto navigation (recorded design))
    * are NOT here — they stay named-only type gaps (V2-1173). */
   'supp-land-p12-05': { part: 'landing', variant: 'product-grid' },
   'supp-land-p10-24': { part: 'landing', variant: 'product-hero' },

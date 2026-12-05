@@ -13,7 +13,7 @@ words, with the source's numbers kept. The rules live in
 ## What V2 already had, and what was missing
 
 V2's motion coverage before this round: Part G (V2-160–V2-175, from
-hallmark / unslop / impeccable / bang-motion / Avinash) + Part P V2-954
+theme library / unslop / impeccable / bang-motion / Avinash) + Part P V2-954
 (tap target <24px FAIL) + Part B V2-015 (accent spend) + the tactile
 theme's squash recipe (theme-specific, not a general rule).
 
@@ -58,7 +58,7 @@ These four did not come from the ux-motion source — Avinash named them 2026-12
 | # | Principle | Rule |
 |---|-----------|------|
 | 21 | Postel's law (accept the variants users type; the generator's booking form already emits tel/email/date inputs with autocomplete; the script checks strict tel patterns) | V2-1182 |
-| 22 | Jakob's law (use the patterns users already know; the generator applies this through recorded CollectUI patterns) | V2-1183 |
+| 22 | Jakob's law (use the patterns users already know; the generator applies this through recorded pattern-library patterns) | V2-1183 |
 | 23 | Miller's law (ungrouped sets of seven or fewer; the script checks the primary nav) | V2-1184 |
 | 24 | Appeal (the page as a whole must be appealing, not just correct — the positive side of NO-GENERIC) | V2-1185 |
 

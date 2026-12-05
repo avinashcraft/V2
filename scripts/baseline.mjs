@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* V2 baseline — v0.4.0 (staging).
+/* V2 baseline — v0.5.0 (staging).
  * Zero dependencies, pure Node 18+.
  *
  * A baseline is a list of findings the team already knows about.

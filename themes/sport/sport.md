@@ -1,14 +1,14 @@
 ---
 name: Sport
 slug: sport
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: sport.jpg
 genre: editorial
 ---
 
 # Sport
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 A results-sheet material. Cool concrete paper, blue-black ink, Saira Condensed 800 in capitals over an Albert Sans body, big condensed figures and JetBrains Mono times, hairlines and one heavier bar rule, and volt as the only colour. Volt is a fill: ink sits on it, and it never sets a letter on paper. Photographs print in the ink, like a race programme. It reads fast because of the condensed caps, the numbers and the action, never a slant or a gradient. It is not a sportswear advert and not a neon gaming page.
 

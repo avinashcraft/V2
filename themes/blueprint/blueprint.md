@@ -1,14 +1,14 @@
 ---
 name: Blueprint
 slug: blueprint
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: blueprint.jpg
 genre: modern-minimal
 ---
 
 # Blueprint
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 A drafting sheet as a material. Prussian-blue paper, a white line for ink, Chakra Petch drafted capitals over IBM Plex Sans, mono measurements with their units, keylines instead of cards, and photographs printed as cyanotypes, the sheet's blue in the shadows and its white in the light. It reads technical because everything is a line, a dimension or a print on one ground, and the line is the only signal. It is not a dark product page with a blue gradient, and it is not a neon wireframe.
 

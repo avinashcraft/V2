@@ -1,14 +1,14 @@
 ---
 name: Almanac
 slug: almanac
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: almanac.jpg
 genre: editorial
 ---
 
 # Almanac
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 A reference book set as a web page. Cool slate stock, blue-black ink, and one deep magenta kept small, the way a sea chart prints its lights. Heads are Hanken Grotesk, prose is Newsreader, and every figure that has to be compared sits in IBM Plex Mono, lined up to the decimal. Two rule weights do the work that cards and shadows do elsewhere. It feels exact and calm, built for readers who check numbers before they trust words. It is not a dashboard on grey, and it is not a warm editorial page.
 

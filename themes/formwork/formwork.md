@@ -1,8 +1,8 @@
 ---
 name: Formwork
 slug: formwork
-source: "Reference: hallmark (MIT), inspired by"
-photo: formwork.jpg (hallmark, MIT)
+source: "Reference: theme library (MIT), inspired by"
+photo: formwork.jpg (theme library, MIT)
 genre: editorial
 ---
 

@@ -1,14 +1,14 @@
 ---
 name: Brutal
 slug: brutal
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: brutal.jpg
 genre: editorial
 ---
 
 # Brutal
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 A raw, engineered sheet. Near-white poster stock, near-black ink that arrives as 3px rules, boxed cells and solid fills, Libre Franklin at its blackest in tight capitals, zero radius, and one acid yellow that only ever fills. The grid is drawn, not implied: cells share their rules, and a number or a word set big inside a box is the page's ornament. Photographs print hard in the ink. It is not a dark hacker page, not a decorated zine, and not a sticker sheet of offset shadows.
 

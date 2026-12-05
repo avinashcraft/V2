@@ -1,14 +1,14 @@
 ---
 name: Rim
 slug: rim
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: rim.jpg
 genre: modern-minimal
 ---
 
 # Rim
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 An instrument at night. Warm black paper, warm off-white ink, Switzer at a medium weight for every head, Geist Mono for every number that measures something, square surfaces parted by hairlines, an orange signal and a sky-blue second, and the earth shown the way an instrument sees it, from straight above. It reads as exact because every edge is hard and every time carries its zone. It is not a glowing sci-fi page of starfields and halos, and not a neon dashboard.
 

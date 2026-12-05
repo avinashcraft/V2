@@ -1,12 +1,12 @@
 # Overprint - DRAFT
 
-Status: DRAFT. Written fresh in V2's own words from hallmark - no text or code copied from the source. Values below come only from what the source states; anything the source did not publish is marked TBD and must be set at review. Photo: hallmark, MIT.
+Status: DRAFT. Written fresh in V2's own words from theme library - no text or code copied from the source. Values below come only from what the source states; anything the source did not publish is marked TBD and must be set at review. Photo: theme library, MIT.
 
 ---
 name: Overprint
 slug: overprint
 genre: playful
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: overprint.jpg
 ---
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* V2 apply-theme — v0.4.0 (staging).
+/* V2 apply-theme — v0.5.0 (staging).
  * Zero dependencies, Node 18+.
  * Reads a theme file (themes/<slug>/<slug>.md), extracts its Tokens CSS
  * block, and writes a minimal starter: <out>/tokens.css + <out>/index.html.

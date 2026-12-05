@@ -1,6 +1,6 @@
 # Acid Graphics — DRAFT
 
-Status: DRAFT. Written fresh in V2's own words from the UI Lingo style
+Status: DRAFT. Written fresh in V2's own words from a style catalog
 page — no text or code copied from the source. Values below come only
 from what the source page states; anything the page did not publish
 (display font name, remaining palette hex values) is marked TBD and must
@@ -9,7 +9,7 @@ be set at review. Photo `acid-graphics.jpg` — supplied by Avinash.
 ---
 name: Acid Graphics
 slug: acid-graphics
-source: "Reference: https://uilingo.dev/styles/acid-graphics/ (UI Lingo), inspired by"
+source: "Reference: style catalog, inspired by"
 photo: acid-graphics.jpg
 genre: loud-dark
 ---

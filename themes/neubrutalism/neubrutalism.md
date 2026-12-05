@@ -1,6 +1,6 @@
 # Neubrutalism — DRAFT
 
-Status: DRAFT. Written fresh in V2's own words from the UI Lingo style
+Status: DRAFT. Written fresh in V2's own words from a style catalog
 page — no text or code copied from the source. Values below come only
 from what the source page states, except the palette and fonts set on
 2026-11-27 at Avinash's order from the ui-ux-pro-max colour and
@@ -11,7 +11,7 @@ is still TBD. Photo `neubrutalism.jpg` — supplied by Avinash.
 ---
 name: Neubrutalism
 slug: neubrutalism
-source: "Reference: https://uilingo.dev/styles/neubrutalism/ (UI Lingo), inspired by"
+source: "Reference: style catalog, inspired by"
 photo: neubrutalism.jpg
 genre: playful-brutalist
 ---

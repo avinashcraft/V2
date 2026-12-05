@@ -1,14 +1,14 @@
 ---
 name: Bloom
 slug: bloom
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: bloom.jpg
 genre: atmospheric
 ---
 
 # Bloom
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 Daylight on a working sheet. Warm off-white paper with a faint grain, the medium's own grid, a piano roll, a timeline, a ruler, printed into the ground and fading out from the stage, umber ink, Ranade with one roman Gambarino moment. The making happens on the grid in rounded clips. The parts you touch are physical: a rubber cap in a bezel, cases slid from a stack. It is not a dark generative canvas with neon glows, not a cream editorial page, and not a terracotta poster.
 

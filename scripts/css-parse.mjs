@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* V2 CSS parser - v0.4.0 (staging).
+/* V2 CSS parser - v0.5.0 (staging).
  * Zero dependencies, pure Node 18+.
  * Turns a CSS source into rules with their declarations and file
  * line numbers, so the checker can run its CSS rules on real

@@ -1,14 +1,14 @@
 ---
 name: Broadside
 slug: broadside
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: broadside.jpg
 genre: editorial
 ---
 
 # Broadside
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 A printer's bill. Grained buff stock, near-black ink, Six Caps fitted to the measure over Bevan, Archivo Narrow small print, rules at one point or five, one vermilion. It is loud because the capitals are tall and the rules heavy, never because anything is drawn. Photographs print plainly in the ink, like the plate on a sale bill. It is not a western pastiche, and it is not a soft cream editorial page.
 

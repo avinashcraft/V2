@@ -1,0 +1,1413 @@
+{
+  "entries": [
+    {
+      "avoid": "No slant or italic on the display; no warm paper; no volt type; no volt hairline on paper; no medal, trophy, podium or jersey texture.",
+      "fonts": {
+        "body": "Albert Sans",
+        "display": "Saira Condensed 800",
+        "mono": "JetBrains Mono"
+      },
+      "id": "hardcore-gym",
+      "industry": "fitness / sports",
+      "keywords": [
+        "gym",
+        "hardcore gym",
+        "fitness",
+        "training",
+        "workout",
+        "sports",
+        "athletics",
+        "running",
+        "marathon",
+        "race",
+        "scoreboard",
+        "league",
+        "club"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#C8E928",
+          "name": "volt",
+          "note": "fill only, under 5% of one screen; ink sits on it, never a letter on paper",
+          "oklch": "oklch(88% 0.200 120)",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#F6F9FC",
+          "name": "cool concrete paper",
+          "oklch": "oklch(98% 0.005 250)",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#00082E",
+          "hex_note": "nearest sRGB, OKLCH out of gamut",
+          "name": "blue-black ink",
+          "oklch": "oklch(16% 0.080 260)",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/sport/sport.md",
+        "kind": "theme",
+        "license": "theme library (MIT)",
+        "slug": "sport"
+      },
+      "nav": "edge",
+      "hero": "standard",
+      "motion": "lenis+gsap"
+    },
+    {
+      "avoid": "No rounded corners, no soft shadows, no gradients; no eased, springy or bouncy motion (linear or stepped only); no orange as text.",
+      "fonts": {
+        "body": "Barlow",
+        "body_note": "body text; set 2026-11-27",
+        "display": "Barlow Condensed",
+        "display_note": "condensed grotesque; set 2026-11-27 via ui-ux-pro-max typography search",
+        "mono": "JetBrains Mono",
+        "mono_note": "labels; set 2026-11-27"
+      },
+      "id": "esports-streetwear-drop",
+      "industry": "gaming / streetwear / events",
+      "keywords": [
+        "esports",
+        "streetwear",
+        "drop",
+        "festival",
+        "game launch",
+        "tournament",
+        "music",
+        "hype page"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#D9FF00",
+          "hex2": "#FF3B00",
+          "name": "acid + signal orange",
+          "note": "fills only, behind black text; never acid text on light, never orange text on concrete",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#F0F0EB",
+          "name": "concrete",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#000000",
+          "name": "black ink",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/kinetic-brutalism/kinetic-brutalism.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "kinetic-brutalism"
+      },
+      "nav": "edge",
+      "hero": "standard",
+      "motion": "lenis+gsap"
+    },
+    {
+      "avoid": "No rounded corners, no shadows, no second colour, no black paper, no doubled 6px seams where cells meet.",
+      "fonts": {
+        "body": "Libre Franklin",
+        "display": "Libre Franklin"
+      },
+      "id": "bold-agency-statement",
+      "industry": "agencies / studios / portfolios",
+      "keywords": [
+        "agency",
+        "brutalist",
+        "bold statement",
+        "portfolio",
+        "streetwear",
+        "zine",
+        "poster",
+        "design studio",
+        "type-forward"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#F2E309",
+          "name": "acid yellow",
+          "note": "fill only, under 5% of one screen, always under ink",
+          "oklch": "oklch(90% 0.19 105)",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#F8F7F2",
+          "name": "near-white paper",
+          "oklch": "oklch(97.5% 0.006 95)",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#040302",
+          "name": "near-black ink",
+          "oklch": "oklch(10% 0.006 95)",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/brutal/brutal.md",
+        "kind": "theme",
+        "license": "theme library (MIT)",
+        "slug": "brutal"
+      },
+      "nav": "edge",
+      "hero": "editorial",
+      "motion": "lenis+gsap"
+    },
+    {
+      "avoid": "No black outlines or hard offset shadows; no muted pastels; no pure black text and no grey UI chrome; no continuous animation behind reading text.",
+      "fonts": {
+        "body": "Nunito",
+        "body_note": "set 2026-11-27",
+        "display": "Fredoka",
+        "display_note": "big friendly face; set 2026-11-27 via ui-ux-pro-max typography search"
+      },
+      "id": "playful-consumer",
+      "industry": "consumer / lifestyle / wellness apps",
+      "keywords": [
+        "playful",
+        "happy",
+        "wellness app",
+        "habit",
+        "mood",
+        "kids",
+        "family",
+        "food delivery",
+        "snack brand",
+        "D2C",
+        "lifestyle"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#FF8A4C",
+          "hex_rotation": [
+            "#FF8A4C",
+            "#FF7EB3",
+            "#C9F55B",
+            "#9D86FF",
+            "#FFD84D",
+            "#6FD3FF"
+          ],
+          "name": "one bright per card",
+          "note": "rotate the six brights; never two brights on one card",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#FFF5EA",
+          "name": "warm cream",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#2A1238",
+          "name": "deep plum text",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/dopamine-design/dopamine-design.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "dopamine-design"
+      },
+      "nav": "centered",
+      "hero": "centered",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No thin outlines or hairline borders; no grey or black drop shadows (tint them with the surface colour); no multi-line body text on saturated fills.",
+      "fonts": {
+        "body": "Nunito Sans",
+        "body_note": "set 2026-11-27",
+        "display": "Varela Round",
+        "display_note": "chunky rounded type; set 2026-11-27; never thin or condensed type here"
+      },
+      "id": "learning-kids",
+      "industry": "learning / kids / casual consumer",
+      "keywords": [
+        "learning",
+        "kids",
+        "course app",
+        "casual game",
+        "habit tracker",
+        "friendly app",
+        "onboarding",
+        "rewards"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#0F172A",
+          "name": "dark ink text",
+          "share": 10,
+          "note": "set 2026-11-27 via ui-ux-pro-max colour search"
+        },
+        "dominant": {
+          "hex": "#E9E0FF",
+          "name": "lilac page",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#D3F5E8",
+          "hex_rotation": [
+            "#D3F5E8",
+            "#FFE2D2",
+            "#DAEDFF",
+            "#FFF1BF",
+            "#FFE0EC"
+          ],
+          "name": "pastel cards",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/claymorphism/claymorphism.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "claymorphism"
+      },
+      "nav": "centered",
+      "hero": "centered",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No bright accent colours, no coloured gradients, no background blobs or spotlights; no large buttons, thick borders or drop shadows.",
+      "fonts": {
+        "body": "Figtree",
+        "body_note": "set 2026-11-30, §32 no-generic — replaces Inter, the everywhere font",
+        "display": "Cormorant Garamond",
+        "display_note": "regular-weight serif 400; set 2026-11-27; never bold",
+        "mono": "JetBrains Mono",
+        "mono_note": "code card; set 2026-11-27"
+      },
+      "id": "dark-literary",
+      "industry": "developer products / SaaS",
+      "keywords": [
+        "premium SaaS",
+        "minimal SaaS",
+        "dev API",
+        "developer product",
+        "calm launch",
+        "open source tool",
+        "SDK",
+        "changelog"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#FFFFFF",
+          "name": "light (white pill + text)",
+          "note": "no bright accent in this style; the white pill is the only bright fill",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#000000",
+          "name": "pure black canvas",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#0A0A0A",
+          "hex_steps": [
+            "#0A0A0A",
+            "#101010",
+            "#161616"
+          ],
+          "name": "dark greys + hairlines",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/dark-literary/dark-literary.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "dark-literary"
+      },
+      "nav": "minimal",
+      "hero": "centered",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No floating card with a shadow; no third signal; no colour photographs; no mono on a label, a head or a button.",
+      "fonts": {
+        "body": "Host Grotesk",
+        "display": "Host Grotesk",
+        "mono": "Atkinson Hyperlegible Mono"
+      },
+      "id": "devtool-observability",
+      "industry": "devtools / data / labs",
+      "keywords": [
+        "devtool",
+        "developer tool",
+        "observability",
+        "monitoring",
+        "lab",
+        "science",
+        "research",
+        "audit",
+        "compliance",
+        "data",
+        "engineering",
+        "telemetry",
+        "version control",
+        "operations"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#F7B83D",
+          "hex2": "#6EBCFC",
+          "hex2_oklch": "oklch(77% 0.12 245)",
+          "name": "amber (a person) + cool blue (an instrument)",
+          "note": "never swap the meanings",
+          "oklch": "oklch(82% 0.15 80)",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#0D1013",
+          "name": "graphite ground",
+          "oklch": "oklch(17% 0.008 250)",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#ECEFF2",
+          "name": "cool white ink",
+          "oklch": "oklch(95% 0.005 250)",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/console/console.md",
+        "kind": "theme",
+        "license": "theme library (MIT)",
+        "slug": "console"
+      },
+      "nav": "edge",
+      "hero": "standard",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No serif heads; no rounded corners, pills or shadows; no all-caps shout; no two picture sections in a row.",
+      "fonts": {
+        "body": "Source Serif 4",
+        "display": "Bricolage Grotesque 800 (width 75)"
+      },
+      "id": "magazine-editorial",
+      "industry": "publishing / editorial / culture",
+      "keywords": [
+        "magazine",
+        "editorial",
+        "culture",
+        "fashion",
+        "lookbook",
+        "brand story",
+        "journal",
+        "interview",
+        "longform",
+        "city guide"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#007439",
+          "hex_note": "nearest sRGB, OKLCH out of gamut",
+          "name": "printer's green",
+          "note": "under 5% of one screen",
+          "oklch": "oklch(49% 0.130 152)",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#F7F5F0",
+          "name": "warm white paper",
+          "oklch": "oklch(97% 0.007 86)",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#0C0D12",
+          "name": "printed black ink",
+          "oklch": "oklch(16% 0.012 280)",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/editorial/editorial.md",
+        "kind": "theme",
+        "license": "theme library (MIT)",
+        "slug": "editorial"
+      },
+      "nav": "centered",
+      "hero": "editorial",
+      "motion": "lenis+gsap"
+    },
+    {
+      "avoid": "No gradients, blur or soft shadows; no pastel or secondary colours as brand colours; no rounded rectangle corners.",
+      "fonts": {
+        "body": "Outfit",
+        "body_note": "set 2026-11-27",
+        "display": "Outfit",
+        "display_note": "geometric sans; set 2026-11-27; never a humanist or serif headline font"
+      },
+      "id": "school-course-museum",
+      "industry": "education / culture / studios",
+      "keywords": [
+        "school",
+        "course",
+        "learning platform",
+        "museum",
+        "gallery",
+        "design studio",
+        "architecture",
+        "kids structure"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#D42A20",
+          "hex_rotation": [
+            "#D42A20",
+            "#F2C21B",
+            "#1F4E9C"
+          ],
+          "name": "primaries, rotated in order",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#FEF3C7",
+          "name": "paper ground",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#000000",
+          "name": "black",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/bauhaus/bauhaus.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "bauhaus"
+      },
+      "nav": "centered",
+      "hero": "centered",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No red or amber for a missed or late state (grey instead); no clinical blue portal; no clinical stock photos (spilled pills, blister packs, white coats).",
+      "fonts": {
+        "body": "Instrument Sans",
+        "display": "Schibsted Grotesk 700",
+        "mono": "DM Mono"
+      },
+      "id": "health-clinic-care",
+      "industry": "health / care / pharmacy",
+      "keywords": [
+        "clinic",
+        "health",
+        "pharmacy",
+        "medication",
+        "care",
+        "carer",
+        "prescription",
+        "tracking",
+        "routine",
+        "elderly",
+        "family reminders"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#007948",
+          "hex_note": "nearest sRGB, OKLCH out of gamut",
+          "name": "pharmacy green",
+          "note": "the green does every signal",
+          "oklch": "oklch(50% 0.13 160)",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#FAF7EF",
+          "name": "warm morning paper",
+          "oklch": "oklch(97.6% 0.011 88)",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#0C1C16",
+          "name": "green-black ink",
+          "oklch": "oklch(21% 0.025 170)",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/dose/dose.md",
+        "kind": "theme",
+        "license": "theme library (MIT)",
+        "slug": "dose"
+      },
+      "nav": "minimal",
+      "hero": "centered",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No grey-sage or slate paper; no cool teal or corporate emerald; no italic or faux-bold Vollkorn; no clay on a control or a head.",
+      "fonts": {
+        "body": "Hanken Grotesk",
+        "caption": "Newsreader",
+        "display": "Vollkorn 600",
+        "mono": null
+      },
+      "id": "organic-farm-eco",
+      "industry": "food / farm / makers",
+      "keywords": [
+        "organic",
+        "farm",
+        "garden",
+        "tea",
+        "honey",
+        "orchard",
+        "nursery",
+        "seasonal",
+        "harvest",
+        "eco",
+        "small maker",
+        "provenance"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#1F6A19",
+          "name": "leaf green",
+          "oklch": "oklch(46% 0.135 142)",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#F7F1DF",
+          "name": "warm oat paper",
+          "oklch": "oklch(95.8% 0.024 90)",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#072311",
+          "name": "green-black ink",
+          "oklch": "oklch(23% 0.050 152)",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/garden/garden.md",
+        "kind": "theme",
+        "license": "theme library (MIT)",
+        "slug": "garden"
+      },
+      "nav": "centered",
+      "hero": "centered",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No warm accent; no rounded corners; no glow, halo or lamp; no light section; no daylight photography.",
+      "fonts": {
+        "body": "Mona Sans 400 (normal width)",
+        "display": "Mona Sans 300 (expanded width)"
+      },
+      "id": "ai-tool-dark",
+      "industry": "AI / 3D / film / creative tools",
+      "keywords": [
+        "AI tool",
+        "3D",
+        "render",
+        "animation",
+        "VFX",
+        "film",
+        "video",
+        "dark mode",
+        "nocturnal",
+        "after hours",
+        "model playground",
+        "generative work"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#6BCBF7",
+          "name": "azure",
+          "oklch": "oklch(80% 0.11 230)",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#02071D",
+          "name": "midnight blue ground",
+          "oklch": "oklch(14% 0.048 264)",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#071129",
+          "hex_steps": [
+            "#071129",
+            "#0F1C37"
+          ],
+          "hex_steps_oklch": [
+            "oklch(18.5% 0.052 264)",
+            "oklch(23% 0.055 264)"
+          ],
+          "ink_hex": "#E7F0F9",
+          "ink_oklch": "oklch(95% 0.016 250)",
+          "name": "lighter blue steps + cool white ink",
+          "oklch": "oklch(18.5% 0.052 264)",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/midnight/midnight.md",
+        "kind": "theme",
+        "license": "theme library (MIT)",
+        "slug": "midnight"
+      },
+      "nav": "minimal",
+      "hero": "standard",
+      "motion": "lenis+three"
+    },
+    {
+      "avoid": "Adding a third chromatic colour anyway is a FAIL (V2-321). Check contrast on the built page (V2-025).",
+      "fonts": {
+        "body": "Manrope",
+        "display": "Fraunces 600",
+        "display_note": "set 2026-11-30, §32 no-generic — was null, fell back to the Anton repo default",
+        "body_note": "set 2026-11-30, §32 no-generic — was null, fell back to the Inter repo default"
+      },
+      "id": "premium-boutique",
+      "industry": "premium brands / boutique",
+      "keywords": [
+        "premium",
+        "boutique",
+        "luxury brand",
+        "premium clinic",
+        "elegant",
+        "classic"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#1A1A1A",
+          "name": "near-black neutral text",
+          "note": "a neutral, not a third colour",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#FFF0DC",
+          "name": "warm ivory cream",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#790B13",
+          "name": "deep crimson burgundy",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "references/color-combos.md",
+        "kind": "combo",
+        "license": "V2 locked pair"
+      },
+      "nav": "centered",
+      "hero": "editorial",
+      "motion": "lenis+gsap"
+    },
+    {
+      "avoid": "Never for reading-heavy pages; a neon ground is loud. Keep cobalt areas flat and apart, the pair can vibrate at full saturation (V2-1018). No third chromatic colour.",
+      "fonts": {
+        "body": "Archivo",
+        "display": "Bebas Neue",
+        "display_note": "set 2026-11-30, §32 no-generic — was null, fell back to the Anton repo default",
+        "body_note": "set 2026-11-30, §32 no-generic — was null, fell back to the Inter repo default"
+      },
+      "id": "bold-youth-drop",
+      "industry": "youth / drops / hype",
+      "keywords": [
+        "bold",
+        "loud",
+        "youth",
+        "neon",
+        "drop",
+        "hype",
+        "rave"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#1A1A1A",
+          "name": "near-black neutral text",
+          "note": "a neutral, not a third colour",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#F5FF00",
+          "name": "vibrant neon yellow",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#0864E8",
+          "name": "electric cobalt blue",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "references/color-combos.md",
+        "kind": "combo",
+        "license": "V2 locked pair"
+      },
+      "nav": "edge",
+      "hero": "standard",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No third chromatic colour. Forest sage as body text fails contrast on its own, so text stays near-black and sage carries surfaces and accents only (V2-025).",
+      "fonts": {
+        "body": "Jost",
+        "display": "Marcellus",
+        "display_note": "set 2026-11-30, §32 no-generic — was null, fell back to the Anton repo default",
+        "body_note": "set 2026-11-30, §32 no-generic — was null, fell back to the Inter repo default"
+      },
+      "id": "calm-wellness-spa",
+      "industry": "wellness / spa / calm brands",
+      "keywords": [
+        "calm",
+        "wellness",
+        "spa",
+        "yoga",
+        "meditation",
+        "eco calm",
+        "soft"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#1A1A1A",
+          "name": "near-black neutral text",
+          "note": "a neutral, not a third colour",
+          "share": 10
+        },
+        "dominant": {
+          "hex": "#E5E8CE",
+          "name": "pale sage ivory",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#789575",
+          "name": "muted forest sage",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "references/color-combos.md",
+        "kind": "combo",
+        "license": "V2 locked pair"
+      },
+      "nav": "minimal",
+      "hero": "centered",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No gradients, blur or soft shadows; no border radius above 18px; no thin hairlines; no muted palette.",
+      "fonts": {
+        "display": "Lexend Mega",
+        "display_note": "chunky type; set 2026-11-27 via ui-ux-pro-max typography search",
+        "body": "Public Sans",
+        "body_note": "set 2026-11-27"
+      },
+      "id": "startup-sticker",
+      "industry": "startups / creator tools / indie products",
+      "keywords": [
+        "startup",
+        "indie",
+        "creator tool",
+        "newsletter",
+        "dev blog",
+        "sticker",
+        "playful brutalist",
+        "launch"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#EC4899",
+          "name": "lead bright: pink",
+          "share": 10,
+          "hex_rotation": [
+            "#EC4899",
+            "#F59E0B",
+            "#2563EB"
+          ],
+          "note": "one loud flat bright at a time; a mint 4th bright is still TBD"
+        },
+        "dominant": {
+          "hex": "#FFFBEB",
+          "name": "warm cream ground",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#0F172A",
+          "name": "near-black ink",
+          "share": 30,
+          "note": "3px black outlines"
+        }
+      },
+      "source": {
+        "file": "themes/neubrutalism/neubrutalism.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "neubrutalism"
+      },
+      "nav": "centered",
+      "hero": "centered",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "Do not tilt inputs, tables or long paragraphs; body text on solid white or a flat colour only; no muted or pastel palette; no tidy grid.",
+      "fonts": {
+        "display": "Space Grotesk",
+        "display_note": "wide grotesk; set 2026-11-27 via ui-ux-pro-max typography search",
+        "body": "Space Grotesk",
+        "body_note": "body text; set 2026-11-27",
+        "accent": "Playfair Display Italic",
+        "accent_note": "italic serif accents; set 2026-11-27",
+        "mono": "JetBrains Mono",
+        "mono_note": "stickers and labels; set 2026-11-27"
+      },
+      "id": "gen-z-chaos",
+      "industry": "music / creator media / youth ecommerce",
+      "keywords": [
+        "gen z",
+        "chaos",
+        "collage",
+        "music",
+        "streaming",
+        "creator media",
+        "youth ecommerce",
+        "social",
+        "under-25"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#EC4899",
+          "hex2": "#2563EB",
+          "name": "hot pink + electric blue",
+          "share": 10,
+          "note": "acid lime, lilac and peach are still TBD"
+        },
+        "dominant": {
+          "hex": "#FFFFFF",
+          "name": "white graph-paper ground",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#0F172A",
+          "name": "near-black ink",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/gen-z-chaos-maximalism/gen-z-chaos-maximalism.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "gen-z-chaos-maximalism"
+      },
+      "nav": "centered",
+      "hero": "centered",
+      "motion": "lenis+motion"
+    },
+    {
+      "avoid": "No feature grids, logo strips, testimonials or footer; one filled pill per screen only; no second button, no accent colour.",
+      "fonts": {
+        "display": "Sora",
+        "display_note": "set 2026-11-30, §32 no-generic — replaces Inter display (the single sentence)",
+        "body": "Manrope",
+        "body_note": "set 2026-11-30, §32 no-generic — replaces Inter, the everywhere font"
+      },
+      "id": "waitlist-one-screen",
+      "industry": "pre-launch / waitlists / personal sites",
+      "keywords": [
+        "waitlist",
+        "pre-launch",
+        "one screen",
+        "one sentence",
+        "one button",
+        "landing",
+        "tiny utility",
+        "personal site"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#78716C",
+          "name": "warm grey (hairlines + secondary text)",
+          "share": 10,
+          "note": "no accent colour by design"
+        },
+        "dominant": {
+          "hex": "#FFFBEB",
+          "name": "warm white ground",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#18181B",
+          "name": "near-black (sentence + pill)",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/minimal-direct/minimal-direct.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "minimal-direct"
+      },
+      "nav": "minimal",
+      "hero": "centered",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No gold buttons, links or FAQ icons; no gradients, glows, emoji or rotated elements; no invented awards or regulator claims. Clinics that need an official look can use this; health and care routines stay with dose.",
+      "fonts": {
+        "display": "EB Garamond",
+        "display_note": "sober text serif; set 2026-11-27 via ui-ux-pro-max typography search",
+        "body": "Crimson Text",
+        "body_note": "sober text serif; set 2026-11-27"
+      },
+      "id": "institutional-trust",
+      "industry": "finance / legal / government / institutions",
+      "keywords": [
+        "bank",
+        "law",
+        "government",
+        "insurance",
+        "accredited",
+        "official",
+        "regulated",
+        "institution",
+        "audit",
+        "consulting"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#A16207",
+          "name": "muted gold (seals, rules, guarantees only)",
+          "share": 10,
+          "note": "never gold buttons, links or FAQ icons"
+        },
+        "dominant": {
+          "hex": "#FFFFFF",
+          "name": "white paper",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#1E3A5F",
+          "name": "deep navy (headlines, brand, body text)",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/trust-authority/trust-authority.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "trust-authority"
+      },
+      "nav": "edge",
+      "hero": "editorial",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No gradients, blur or realistic shadows; no body text over the squiggle pattern; no saturated neon; do not round card corners.",
+      "fonts": {
+        "display": "Nunito",
+        "display_note": "rounded geometric display face; set 2026-11-27 via ui-ux-pro-max typography search",
+        "body": "DM Sans",
+        "body_note": "set 2026-11-27"
+      },
+      "id": "memphis-retro",
+      "industry": "creative studios / events / fashion / toys",
+      "keywords": [
+        "memphis",
+        "80s",
+        "retro",
+        "confetti",
+        "terrazzo",
+        "design festival",
+        "creative studio",
+        "kids toys",
+        "fashion campaign"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#EC4899",
+          "name": "lead pastel: pink",
+          "share": 10,
+          "hex_rotation": [
+            "#EC4899",
+            "#F9A8D4",
+            "#8B5CF6"
+          ],
+          "note": "aqua and butter yellow are still TBD"
+        },
+        "dominant": {
+          "hex": "#FFFBEB",
+          "name": "cream ground",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#0F172A",
+          "name": "black (type and lines)",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/memphis-design/memphis-design.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "memphis-design"
+      },
+      "nav": "centered",
+      "hero": "centered",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No saturated UI colour competing with imagery; no flat pure black with no light; no big radii. 'Film' or 'video' alone still maps to midnight; 'streaming', 'cinema' or 'trailer' maps here.",
+      "fonts": {
+        "display": "Archivo Black",
+        "display_note": "set 2026-11-30, §32 no-generic — replaces Barlow Condensed, the display face of 3 entries",
+        "body": "Barlow",
+        "body_note": "set 2026-11-27"
+      },
+      "id": "streaming-cinema",
+      "industry": "streaming / film / video platforms",
+      "keywords": [
+        "streaming",
+        "cinema",
+        "movie",
+        "trailer",
+        "premiere",
+        "key art",
+        "OTT",
+        "video platform",
+        "film poster"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#EF4444",
+          "name": "one small red marker",
+          "share": 10,
+          "note": "image grading only: teal #0891B2, orange #EA580C; never saturated UI colour competing with the imagery"
+        },
+        "dominant": {
+          "hex": "#0F0F23",
+          "name": "near-black",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#F8FAFC",
+          "name": "near-white text on smoked glass",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/modern-dark-cinema/modern-dark-cinema.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "modern-dark-cinema"
+      },
+      "nav": "edge",
+      "hero": "standard",
+      "motion": "lenis+gsap"
+    },
+    {
+      "avoid": "No gradients, no rainbow charts; never mix currency formats; colour is never decoration; never colour alone for a figure's sign.",
+      "fonts": {
+        "display": "IBM Plex Serif",
+        "display_note": "set 2026-11-27 via ui-ux-pro-max typography search",
+        "body": "IBM Plex Sans",
+        "body_note": "set 2026-11-27",
+        "mono": "IBM Plex Mono",
+        "mono_note": "figures; set 2026-11-27"
+      },
+      "id": "finance-dashboard",
+      "industry": "finance / accounting / banking",
+      "keywords": [
+        "finance",
+        "accounting",
+        "bookkeeping",
+        "treasury",
+        "investor",
+        "FP&A",
+        "banking dashboard",
+        "P&L",
+        "ledger"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#A16207",
+          "name": "muted gold, the single highlight",
+          "share": 10,
+          "note": "semantics only: favourable green #16A34A, unfavourable red #DC2626; green figures read 3.15:1, so green is large and bold figures only"
+        },
+        "dominant": {
+          "hex": "#F8FAFC",
+          "name": "pale ledger canvas",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#020617",
+          "name": "near-black figures and text",
+          "share": 30,
+          "note": "deep navy sidebar #1E3A8A"
+        }
+      },
+      "source": {
+        "file": "themes/financial-dashboard/financial-dashboard.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "financial-dashboard"
+      },
+      "nav": "minimal",
+      "hero": "standard",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No second loud colour; never show losers in red; rank at most about 8 reps on one screen.",
+      "fonts": {
+        "display": "Barlow Condensed",
+        "display_note": "set 2026-11-27 via ui-ux-pro-max typography search",
+        "body": "Figtree",
+        "body_note": "set 2026-11-30, §32 no-generic — replaces Barlow, the body face of 3 entries",
+        "mono": "Fira Code",
+        "mono_note": "figures; set 2026-11-27"
+      },
+      "id": "sales-dashboard",
+      "industry": "sales / CRM / revenue teams",
+      "keywords": [
+        "sales",
+        "CRM",
+        "revenue",
+        "quota",
+        "pipeline",
+        "leaderboard",
+        "forecast",
+        "deals"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#EA580C",
+          "name": "signal orange, the only loud colour",
+          "share": 10,
+          "note": "attainment green #16A34A at or above 100% only; green reads 3.18:1, so green is large text only"
+        },
+        "dominant": {
+          "hex": "#FFFBEB",
+          "name": "warm paper",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#0F172A",
+          "name": "heavy ink",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/sales-intelligence-dashboard/sales-intelligence-dashboard.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "sales-intelligence-dashboard"
+      },
+      "nav": "minimal",
+      "hero": "standard",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No product screenshot, form or carousel in the hero; no white text on a bright image without a scrim; keep sections to 3-4 only.",
+      "fonts": {
+        "display": "Playfair Display",
+        "display_note": "set 2026-11-27 via ui-ux-pro-max typography search",
+        "body": "Karla",
+        "body_note": "set 2026-11-30, §32 no-generic — replaces Inter, the everywhere font"
+      },
+      "id": "travel-hero",
+      "industry": "travel / hospitality / real estate / events",
+      "keywords": [
+        "travel",
+        "hotel",
+        "destination",
+        "real estate",
+        "architecture showcase",
+        "event page",
+        "campaign",
+        "launch visual"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#FFFFFF",
+          "name": "white (single filled CTA + headline)",
+          "share": 10,
+          "note": "dark label on the pill"
+        },
+        "dominant": {
+          "hex": null,
+          "hex_note": "the photo carries the colour",
+          "name": "the photo",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#000000",
+          "name": "near-black scrim (35-70% dark)",
+          "share": 30
+        }
+      },
+      "source": {
+        "file": "themes/hero-centric-design/hero-centric-design.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "hero-centric-design"
+      },
+      "nav": "edge",
+      "hero": "split",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No pre-ticked boxes, no countdown timers, no confirm-shaming copy; never convey status by colour alone; no dark patterns.",
+      "fonts": {
+        "display": "Atkinson Hyperlegible",
+        "display_note": "set 2026-11-27 via ui-ux-pro-max typography search",
+        "body": "Atkinson Hyperlegible",
+        "body_note": "set 2026-11-27"
+      },
+      "id": "accessible-plain",
+      "industry": "government / public services / healthcare booking",
+      "keywords": [
+        "accessible",
+        "accessibility",
+        "government form",
+        "public service",
+        "older users",
+        "plain language",
+        "WCAG",
+        "AAA",
+        "healthcare booking"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#0369A1",
+          "name": "link blue (always underlined)",
+          "share": 10,
+          "note": "error red #EF4444 (bar + text, never colour alone); focus yellow #FFDD00 (3px focus bar, the only published value)"
+        },
+        "dominant": {
+          "hex": "#FFFFFF",
+          "name": "pure white",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#020617",
+          "name": "near-black ink",
+          "share": 30,
+          "note": "20.17:1 on white, past the 7:1 AAA bar"
+        }
+      },
+      "source": {
+        "file": "themes/accessible-ethical/accessible-ethical.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "accessible-ethical"
+      },
+      "nav": "minimal",
+      "hero": "centered",
+      "motion": "lenis"
+    },
+    {
+      "avoid": "No indigo or purple glow; no corner brackets, tick rulers or scan lines; no background grid; no large empty sections.",
+      "fonts": {
+        "display": "Oswald 600",
+        "display_note": "set 2026-11-30, §32 no-generic — replaces Inter display",
+        "body": "Karla",
+        "body_note": "set 2026-11-30, §32 no-generic — replaces Inter, the everywhere font",
+        "mono": "JetBrains Mono",
+        "mono_note": "shortcut badges (published)"
+      },
+      "id": "dark-launcher",
+      "industry": "developer tools / productivity",
+      "keywords": [
+        "launcher",
+        "command palette",
+        "keyboard-first",
+        "productivity",
+        "speed",
+        "shortcuts",
+        "dev tool",
+        "utility"
+      ],
+      "palette": {
+        "accent": {
+          "hex": "#DC2626",
+          "name": "red (bands, caret, primary button, chart line)",
+          "share": 10,
+          "note": "chosen over #EF4444 because white text on it reads 4.83:1"
+        },
+        "dominant": {
+          "hex": "#0A0B10",
+          "name": "near-black blue-tinted canvas",
+          "share": 60
+        },
+        "secondary": {
+          "hex": "#F8FAFC",
+          "name": "cool grey-white ink",
+          "share": 30,
+          "note": "panels one step up #0F172A, 1px hairlines at 8% white"
+        }
+      },
+      "source": {
+        "file": "themes/dark-launcher/dark-launcher.md",
+        "kind": "theme",
+        "license": "style catalog (inspired by)",
+        "slug": "dark-launcher"
+      },
+      "nav": "minimal",
+      "hero": "centered",
+      "motion": "lenis"
+    },
+    {
+      "id": "shopping",
+      "industry": "online store / eCommerce",
+      "keywords": [
+        "shopping",
+        "online store",
+        "ecommerce",
+        "e-commerce",
+        "retail",
+        "premium store",
+        "fashion store",
+        "shop"
+      ],
+      "palette": {
+        "dominant": {
+          "name": "white",
+          "hex": "#FFFFFF",
+          "share": 60
+        },
+        "secondary": {
+          "name": "black type",
+          "hex": "#111111",
+          "share": 30,
+          "note": "the text/ink colour in this template, not a background"
+        },
+        "accent": {
+          "name": "vibrant orange",
+          "hex": "#FF6B35",
+          "share": 10,
+          "note": "brief-exact (NovaTrend §28); V2-1064 — used verbatim, never re-decided"
+        }
+      },
+      "fonts": {
+        "display": "Archivo 800",
+        "body": "Work Sans",
+        "mono": null,
+        "body_note": "set 2026-11-30, §32 no-generic — replaces Inter, the everywhere font"
+      },
+      "source": {
+        "kind": "brief",
+        "file": "staging/PENDING-CHANGES.md §28 (NovaTrend one-shot test)",
+        "license": "V2 brief"
+      },
+      "avoid": "No third chromatic colour; no crimson/burgundy; no cream backgrounds. A store page renders real products with real prices — never placeholders (V2-1141, V2-1145).",
+      "nav": "edge",
+      "hero": "split",
+      "motion": "lenis"
+    }
+  ],
+  "not_mappable_yet": [],
+  "note": "Machine-readable twin of references/vibe-map.md. Same entries, same values. Update both together. Hex beside an OKLCH value is computed from it with the standard OKLCH to sRGB conversion; where the OKLCH sits outside the sRGB gamut the hex is the nearest sRGB colour and is marked so. A null hex means the value is TBD in the theme file and must be set at review. Never guess a value.",
+  "requested_vibes": [],
+  "updated": "2026-11-30",
+  "version": 2
+}

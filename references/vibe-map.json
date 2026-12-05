@@ -49,7 +49,7 @@
       "source": {
         "file": "themes/sport/sport.md",
         "kind": "theme",
-        "license": "hallmark (MIT)",
+        "license": "theme library (MIT)",
         "slug": "sport"
       },
       "nav": "edge",
@@ -100,7 +100,7 @@
       "source": {
         "file": "themes/kinetic-brutalism/kinetic-brutalism.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "kinetic-brutalism"
       },
       "nav": "edge",
@@ -150,7 +150,7 @@
       "source": {
         "file": "themes/brutal/brutal.md",
         "kind": "theme",
-        "license": "hallmark (MIT)",
+        "license": "theme library (MIT)",
         "slug": "brutal"
       },
       "nav": "edge",
@@ -209,7 +209,7 @@
       "source": {
         "file": "themes/dopamine-design/dopamine-design.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "dopamine-design"
       },
       "nav": "centered",
@@ -264,7 +264,7 @@
       "source": {
         "file": "themes/claymorphism/claymorphism.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "claymorphism"
       },
       "nav": "centered",
@@ -281,7 +281,7 @@
         "mono": "JetBrains Mono",
         "mono_note": "code card; set 2026-11-27"
       },
-      "id": "premium-minimal-saas",
+      "id": "dark-literary",
       "industry": "developer products / SaaS",
       "keywords": [
         "premium SaaS",
@@ -317,10 +317,10 @@
         }
       },
       "source": {
-        "file": "themes/resend-com-like/resend-com-like.md",
+        "file": "themes/dark-literary/dark-literary.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
-        "slug": "resend-com-like"
+        "license": "style catalog (inspired by)",
+        "slug": "dark-literary"
       },
       "nav": "minimal",
       "hero": "centered",
@@ -377,7 +377,7 @@
       "source": {
         "file": "themes/console/console.md",
         "kind": "theme",
-        "license": "hallmark (MIT)",
+        "license": "theme library (MIT)",
         "slug": "console"
       },
       "nav": "edge",
@@ -429,7 +429,7 @@
       "source": {
         "file": "themes/editorial/editorial.md",
         "kind": "theme",
-        "license": "hallmark (MIT)",
+        "license": "theme library (MIT)",
         "slug": "editorial"
       },
       "nav": "centered",
@@ -481,7 +481,7 @@
       "source": {
         "file": "themes/bauhaus/bauhaus.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "bauhaus"
       },
       "nav": "centered",
@@ -535,7 +535,7 @@
       "source": {
         "file": "themes/dose/dose.md",
         "kind": "theme",
-        "license": "hallmark (MIT)",
+        "license": "theme library (MIT)",
         "slug": "dose"
       },
       "nav": "minimal",
@@ -589,7 +589,7 @@
       "source": {
         "file": "themes/garden/garden.md",
         "kind": "theme",
-        "license": "hallmark (MIT)",
+        "license": "theme library (MIT)",
         "slug": "garden"
       },
       "nav": "centered",
@@ -651,7 +651,7 @@
       "source": {
         "file": "themes/midnight/midnight.md",
         "kind": "theme",
-        "license": "hallmark (MIT)",
+        "license": "theme library (MIT)",
         "slug": "midnight"
       },
       "nav": "minimal",
@@ -842,7 +842,7 @@
       "source": {
         "file": "themes/neubrutalism/neubrutalism.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "neubrutalism"
       },
       "nav": "centered",
@@ -896,7 +896,7 @@
       "source": {
         "file": "themes/gen-z-chaos-maximalism/gen-z-chaos-maximalism.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "gen-z-chaos-maximalism"
       },
       "nav": "centered",
@@ -944,7 +944,7 @@
       "source": {
         "file": "themes/minimal-direct/minimal-direct.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "minimal-direct"
       },
       "nav": "minimal",
@@ -994,7 +994,7 @@
       "source": {
         "file": "themes/trust-authority/trust-authority.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "trust-authority"
       },
       "nav": "edge",
@@ -1048,7 +1048,7 @@
       "source": {
         "file": "themes/memphis-design/memphis-design.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "memphis-design"
       },
       "nav": "centered",
@@ -1097,7 +1097,7 @@
       "source": {
         "file": "themes/modern-dark-cinema/modern-dark-cinema.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "modern-dark-cinema"
       },
       "nav": "edge",
@@ -1149,7 +1149,7 @@
       "source": {
         "file": "themes/financial-dashboard/financial-dashboard.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "financial-dashboard"
       },
       "nav": "minimal",
@@ -1199,7 +1199,7 @@
       "source": {
         "file": "themes/sales-intelligence-dashboard/sales-intelligence-dashboard.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "sales-intelligence-dashboard"
       },
       "nav": "minimal",
@@ -1248,7 +1248,7 @@
       "source": {
         "file": "themes/hero-centric-design/hero-centric-design.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "hero-centric-design"
       },
       "nav": "edge",
@@ -1298,7 +1298,7 @@
       "source": {
         "file": "themes/accessible-ethical/accessible-ethical.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
+        "license": "style catalog (inspired by)",
         "slug": "accessible-ethical"
       },
       "nav": "minimal",
@@ -1315,7 +1315,7 @@
         "mono": "JetBrains Mono",
         "mono_note": "shortcut badges (published)"
       },
-      "id": "launcher-productivity",
+      "id": "dark-launcher",
       "industry": "developer tools / productivity",
       "keywords": [
         "launcher",
@@ -1347,10 +1347,10 @@
         }
       },
       "source": {
-        "file": "themes/raycast-com-like/raycast-com-like.md",
+        "file": "themes/dark-launcher/dark-launcher.md",
         "kind": "theme",
-        "license": "UI Lingo (inspired by)",
-        "slug": "raycast-com-like"
+        "license": "style catalog (inspired by)",
+        "slug": "dark-launcher"
       },
       "nav": "minimal",
       "hero": "centered",

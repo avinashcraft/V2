@@ -1,8 +1,8 @@
 ---
 name: Grid
 slug: grid
-source: "Reference: hallmark (MIT), inspired by"
-photo: grid.jpg (hallmark, MIT)
+source: "Reference: theme library (MIT), inspired by"
+photo: grid.jpg (theme library, MIT)
 genre: editorial
 ---
 

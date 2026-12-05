@@ -1,0 +1,58 @@
+# V2 — llms.txt
+
+> V2 — AI design, Version 2. Better performance, better UI, no AI slop.
+> Status: v0.4.0 staging (DRAFT — not on GitHub yet). The repo is private for now and goes public later.
+
+## Purpose
+
+V2 checks a design, copy through layout, and turns it into its Version 2: faster, cleaner UI, AI slop gone. It's a design checker and a style library in one repo. It patches what's there; it doesn't rewrite the whole page.
+
+One honest limit: V2 spots slop signals and audits quality. It can't prove with 100% certainty that a design was made by AI. No tool can.
+
+## File map
+
+- `SKILL.md` — agent instructions for using V2. Read this first.
+- `README.md` — what V2 is, quickstart, scoring, the 89 themes, the DPDP check.
+- `references/detection-rules.md` — 907 detection rules (v0.4.0), each `V2-000 — Check. → Fix. [FAIL|WARN|JUDGE] (source)`.
+- `references/vibe-map.md` + `references/vibe-map.json` — vibe words to a theme and a palette (27 entries). `v2 vibe <words>` looks one up.
+- `references/fonts.md` — paid font to free font map, plus the tell-first font rule.
+- `references/motion.md` — GSAP and Lenis motion recipes.
+- `references/color-combos.md` + `references/color-combos.json` — colour combinations (61 screenshot combos + 3 locked 2-colour combos). `v2 color <name|#hex>` looks one up; `v2 generate <vibe> --combo <id>` / `--color <words>` builds a page with it.
+- `references/component-patterns.md` — component patterns.
+- `references/style-catalog.md` — where V2's styles come from, and what is still pending.
+- `references/dpdp-checklist.md` — DPDP checklist (DPDP Act 2023 + Rules 2025).
+- `themes/<slug>/<slug>.md` — one file per reference style (89 themes). Tokens, fonts, hero, sections, motion, and separable parts.
+- `themes/_template.md` — local authoring template only; not uploaded to the repo.
+- `scripts/check.mjs` — zero-dependency Node checker. Runs the mechanical rules on local files, a directory, or a URL. Exits 1 on any FAIL. Reports counts only.
+- `scripts/dpdp-check.mjs` — DPDP website check. Reports only what is missing; prints "Everything is OK — All safe." when nothing observable is missing.
+- `CONTRIBUTING.md` — how to add a theme or a rule.
+- `SECURITY.md` — how to report a vulnerability.
+
+## How an agent uses V2
+
+1. Read `SKILL.md`, then the task at hand.
+2. Scan first: run `node scripts/check.mjs <url-or-path>` on the target. Add `--score` for the score and grade, `--report <file.md>` to write a Markdown report.
+3. Read the findings, then read the matching rules in `references/detection-rules.md` for the judgment calls the script cannot make (identity, taste, "does it feel generic").
+4. When a style is named, load `themes/<slug>/<slug>.md` and use its tokens exactly — colours, fonts, hero, sections, buttons, motion. Never guess values the theme does not declare (V2-540).
+5. Apply partial pieces when asked: a theme is a kit of separable parts. One piece only (only the hover, only the scroll, only the motion) on one button or one section is allowed (V2-541). Never force the whole theme and never refuse.
+6. Patch, not rewrite: edit only the changed parts (tokens, hero, motion). Theme = look, not content: never change the content, count, or order.
+7. Scan first, then permission per change: report what is missing, broken, or slop, then ask permission before each change and apply changes one by one. No change without permission. If the user says "do them all", batch-apply.
+8. Fonts: if a theme's font is paid, tell the user first that it is not free, name the free alternative from `references/fonts.md`, and use the free alternative. Never swap silently.
+9. Motion: a theme's `motion:` field names its scroll library (GSAP ScrollTrigger and/or Lenis). State the source in the reply. Respect `prefers-reduced-motion`.
+10. DPDP: trigger words are `checklist`, `guidelines`, `security`, `safe`. Show the option areas first, let the user pick, then report only what is missing. Never claim full compliance from the website alone.
+11. Vibe: when the user gives a vibe, mood, industry or feeling for the look, look it up in `references/vibe-map.md` (or run `v2 vibe <words>`) and use the matched theme and palette exactly (V2-1027–V2-1029). Never invent a palette for a vibe the map already covers.
+12. Generate: when the user asks for a page from a vibe and a brief, run `v2 generate <words> --name "..." --headline "..."` (add `--booking` for a clinic or coach). It writes a complete page in the matched theme's tokens and then checks it. Copy is the user's words where given and clearly-marked placeholders where not — never invent metrics, testimonials or client names (V2-142).
+13. Colour: when the user names a colour (a main colour, a primary colour, or something related), run `v2 color <name|#hex>` and use the matched combo exactly (V2-1064). To build a page with it, run `v2 generate <vibe> --combo <id>` (or `--color <words>` to take the top match). A combo with a missing colour cannot be a page palette — the command says so; never fill the gap by guessing.
+
+## Scoring
+
+- 90–100: V2 Ready — ship it
+- 75–89: Good — fix the FAILs
+- 50–74: Needs work
+- 0–49: Slop — rebuild the identity first
+
+Per-rule severity is locked (FAIL / WARN / JUDGE). V2 judges strong visual identity first: typography, spacing, and colour theory carry the score.
+
+## License
+
+MIT. All files are in English. All themes and rules are written in fresh words with sources credited — never copy source text.

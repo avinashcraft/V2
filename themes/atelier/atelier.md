@@ -1,14 +1,14 @@
 ---
 name: Atelier
 slug: atelier
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: atelier.jpg
 genre: editorial
 ---
 
 # Atelier
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 A maker's catalogue held in still air. Limewash paper with a slow, luminous haze moving behind it, deep umber ink, Sentient light in heads and statements, Hanken Grotesk for reading, hairlines, and one slate signal nearly as dark as the ink. The things a house hands you, a sample strip, a card, a numbered print, sit on cotton stock, lit from the top left, with pressed type and fibre. It is not a cream page with a thin luxury serif, and it is not a product page with a blue button.
 

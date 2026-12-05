@@ -1,6 +1,6 @@
 # Examples
 
-Rules are locked (928 rules, v0.4.0). Example reports land here next.
+938 rules. Example reports land here next.
 
 Planned:
 

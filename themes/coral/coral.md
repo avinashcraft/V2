@@ -1,8 +1,8 @@
 ---
 name: Coral
 slug: coral
-source: "Reference: hallmark (MIT), inspired by"
-photo: coral.jpg (hallmark, MIT)
+source: "Reference: theme library (MIT), inspired by"
+photo: coral.jpg (theme library, MIT)
 genre: modern-minimal
 ---
 

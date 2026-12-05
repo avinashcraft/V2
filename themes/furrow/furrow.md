@@ -1,8 +1,8 @@
 ---
 name: Furrow
 slug: furrow
-source: "Reference: hallmark (MIT), inspired by"
-photo: furrow.jpg (hallmark, MIT)
+source: "Reference: theme library (MIT), inspired by"
+photo: furrow.jpg (theme library, MIT)
 genre: modern-minimal
 ---
 

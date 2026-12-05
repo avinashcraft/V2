@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* V2 command line entry point — v0.4.0.
+/* V2 command line entry point — v0.5.0.
  * Zero dependencies, Node 18+. This file only routes commands to the
  * real scripts and passes their exit code back, so `v2 check` behaves
  * exactly like `node scripts/check.mjs`.
@@ -9,8 +9,10 @@
  *   v2 deep <path|url|dir> [--score] [--report <file.md>]
  *   v2 vibe <words> [--json]
  *   v2 color <name words|#hex> [--json] [--all]
- *   v2 generate <words> [--name "..."] [--headline "..."] [--subhead "..."] [--cta "..."] [--out <file.html>] [--booking] [--combo <id>] [--color <words>] [--palette <hex,hex,hex>] [--ecommerce --products <products.json> --sale-ends <ISO> --announcement "..."]
+ *   v2 generate <words> [--name "..."] [--headline "..."] [--subhead "..."] [--cta "..."] [--out <file.html>] [--booking] [--copy <copy.json>] [--reference <id>] [--combo <id>] [--color <words>] [--palette <hex,hex,hex>] [--ecommerce --products <products.json> --sale-ends <ISO> --announcement "..."]
  *   v2 patterns [--industry <name>] [--json]
+ *   v2 install [--ide <name> | --all] [--list]
+ *   v2 doctor
  *   v2 --help
  *   v2 --version
  */
@@ -20,7 +22,7 @@ import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const HELP = `V2 — check a design or a website, then turn it into its Version 2.
@@ -30,8 +32,10 @@ Usage:
   v2 deep <path|url|dir> [--score] [--report <file.md>]
   v2 vibe <words> [--json]
   v2 color <name words|#hex> [--json] [--all]
-  v2 generate <words> [--name "..."] [--headline "..."] [--subhead "..."] [--cta "..."] [--out <file.html>] [--booking] [--combo <id>] [--color <words>] [--palette <hex,hex,hex>] [--ecommerce --products <products.json> --sale-ends <ISO> --announcement "..."]
+  v2 generate <words> [--name "..."] [--headline "..."] [--subhead "..."] [--cta "..."] [--out <file.html>] [--booking] [--copy <copy.json>] [--reference <id>] [--combo <id>] [--color <words>] [--palette <hex,hex,hex>] [--ecommerce --products <products.json> --sale-ends <ISO> --announcement "..."]
   v2 patterns [--industry <name>] [--json]
+  v2 install [--ide <name> | --all] [--list]
+  v2 doctor
   v2 --help
   v2 --version
 
@@ -70,7 +74,15 @@ Commands:
           coach vibe, or --booking, adds a booking section built to
           the Part S rules. Copy is your words where given (--name,
           --headline, --subhead, --cta) and clearly-marked
-          placeholders where not — nothing is invented. --combo <id>
+          placeholders where not — nothing is invented. --copy
+          <copy.json> supplies the page's real copy (value, features,
+          proof, hero proof, CTA heading, city, timezone) — a complete
+          copy file leaves no placeholder brackets. A named --reference
+          leads with palette, fonts and, where the registry records a
+          layout mapping, the layout. Without --reference the brief's
+          words pick the best-matching reference (the build names the
+          matched words), or a random one when nothing matches — the
+          build is never empty. --combo <id>
           uses that colour combo's palette instead of the vibe
           entry's (theme, structure, og tags and fonts stay from
           the vibe entry); --color <words> looks the colour up the
@@ -91,7 +103,7 @@ Commands:
           matches or the page fails its own check or gate.
 
   patterns
-          Look up the CollectUI industry patterns (staging/
+          Look up the pattern-library industry patterns (staging/
           references/industry-patterns.json, §33): one landing, hero,
           navigation, footer and CTA pattern per industry, or "none
           recorded" where the library has nothing for that
@@ -99,6 +111,22 @@ Commands:
           industry; --industry <name> resolves by id or alias and
           exits 2 on an unknown industry. Add --json to print the
           industry as JSON.
+
+  install Install the V2 skill into the IDEs on this machine
+          (Claude Code, Cursor, Codex, OpenCode, Gemini CLI,
+          Antigravity, VS Code Copilot): it copies SKILL.md, the
+          checker scripts, the references, the themes and the
+          examples into <ide-skills-dir>/v2/. Only IDEs that are
+          already installed are touched — an IDE that is not there
+          is skipped, never created. --list shows every supported
+          IDE, whether it was detected, and the installed version.
+          --ide <name> installs into one IDE; --all (the default)
+          installs into every detected IDE. Re-installing
+          overwrites the old skill copy and updates the
+          .v2-version marker. Needs no network.
+  doctor  Print the Node version, the CLI version and path, and one
+          line per IDE: whether it was detected and which skill
+          version it has, if any. Exit 0, report only.
 
 No server, no API key, nothing paid. The text scan runs on plain Node.
 `;
@@ -156,6 +184,14 @@ if (command === 'generate') {
 
 if (command === 'patterns') {
   run(join(repoRoot, 'scripts', 'patterns.mjs'), args.slice(1));
+}
+
+if (command === 'install') {
+  run(join(repoRoot, 'scripts', 'install.mjs'), args.slice(1));
+}
+
+if (command === 'doctor') {
+  run(join(repoRoot, 'scripts', 'install.mjs'), ['--doctor']);
 }
 
 console.log(HELP);

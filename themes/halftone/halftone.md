@@ -1,8 +1,8 @@
 ---
 name: Halftone
 slug: halftone
-source: "Reference: hallmark (MIT), inspired by"
-photo: halftone.jpg (hallmark, MIT)
+source: "Reference: theme library (MIT), inspired by"
+photo: halftone.jpg (theme library, MIT)
 genre: playful
 ---
 

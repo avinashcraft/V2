@@ -1,8 +1,8 @@
 ---
 name: Editorial
 slug: editorial
-source: "Reference: hallmark (MIT), inspired by"
-photo: editorial.jpg (hallmark, MIT)
+source: "Reference: theme library (MIT), inspired by"
+photo: editorial.jpg (theme library, MIT)
 genre: editorial
 ---
 

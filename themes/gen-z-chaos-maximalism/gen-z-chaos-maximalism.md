@@ -1,6 +1,6 @@
 # Gen Z Chaos / Maximalism — DRAFT
 
-Status: DRAFT. Written fresh in V2's own words from the UI Lingo style
+Status: DRAFT. Written fresh in V2's own words from a style catalog
 page — no text or code copied from the source. Values below come only
 from what the source page states, except the palette and fonts set on
 2026-11-27 at Avinash's order from the ui-ux-pro-max colour and
@@ -11,7 +11,7 @@ peach are still TBD. Photo `gen-z-chaos-maximalism.jpg` — supplied by Avinash.
 ---
 name: Gen Z Chaos / Maximalism
 slug: gen-z-chaos-maximalism
-source: "Reference: https://uilingo.dev/styles/gen-z-chaos-maximalism/ (UI Lingo), inspired by"
+source: "Reference: style catalog, inspired by"
 photo: gen-z-chaos-maximalism.jpg
 genre: maximalist-collage
 ---

@@ -2,7 +2,24 @@
 /* V2 generate — a vibe and a brief to a real page.
  * Zero dependencies, Node 18+.
  *
- * `v2 generate <vibe words> --name "Business" --headline "..." [--out file.html] [--booking] [--combo <id>] [--color <words>] [--palette <hex,hex,hex>] [--assets <assets.json>] [--reference <id>] [--industry <name>]`
+ * `v2 generate <vibe words> --name "Business" --headline "..." [--out file.html] [--booking] [--combo <id>] [--color <words>] [--palette <hex,hex,hex>] [--assets <assets.json>] [--copy <copy.json>] [--reference <id>] [--industry <name>] [--app] [--redesign <url-or-file>]`
+ * REDESIGN MODE (§40, V2-1193–V2-1194): --redesign names the old
+ * design — CHECK MODE runs on it first (score + FAILs are the
+ * baseline the redesign removes), the reference/vibe/colour match
+ * is printed before any HTML is written (layout, hero, sections
+ * and motion all follow that match), the 7-step workflow plan
+ * prints before the build, and after the build the slop re-check
+ * loop runs (v2 check + first-impressions gate inside generate,
+ * then `v2 deep`; fix any FAIL and re-run the loop until all pass).
+ * Every landing/store generate also writes a WIREFRAME file beside the
+ * HTML (<out-basename>-wireframe.md): sitemap → structure → colour →
+ * typography → animation → balance → final check, with one IMAGE SLOT
+ * per section (subject, size/aspect, alt, a full generation prompt for
+ * the collaborating agent/AI, and the --assets path it lands at), so the
+ * page ships as a complete design brief, not a placeholder scaffold.
+ * `--app` declares the business HAS an app — only then may a phone-hero
+ * landing pattern apply (V2-1189); without it a phone-hero pattern
+ * falls back to photo-hero and the gap is named in the output.
  * `v2 generate <vibe words> --ecommerce [--products <products.json>] [--sale-ends <ISO>] [--announcement "..."] [--palette <hex,hex,hex>] [--out file.html]`
  * `v2 generate <vibe words> --dashboard --data <data.json> --out <dir> [--consult-value 397] [--reference <id>]`
  *   Dashboard mode: a vibe and a JSON data file to a dashboard page
@@ -41,7 +58,10 @@
  * --reference <id> names a design reference from the registry
  * (staging/references/index.json — REFERENCES FIRST, V2-1158–
  * V2-1159): the reference's palette and fonts override the vibe
- * entry, its layout leads where the template already renders it,
+ * entry, its layout leads where the template already renders it —
+ * where the registry records a `layoutAppliesAs` mapping (landing,
+ * navigation or hero variant); where no mapping is recorded the
+ * layout stays a named gap, never a guessed variant —
  * and the vibe defaults fill only the gaps the reference does not
  * cover. The build prints which reference it followed and which
  * gaps fell back to vibe defaults, and the output carries the
@@ -53,7 +73,7 @@
  * the build output; the reference fonts do apply (merged into the
  * dashboard :root after the theme's own font tokens).
  *
- * --industry <name> names an industry from the CollectUI pattern
+ * --industry <name> names an industry from the pattern-library pattern
  * library (staging/references/industry-patterns.json — §33,
  * V2-1160–V2-1166): the generate follows that industry's recorded
  * landing, hero, navigation, footer and CTA patterns and prints +
@@ -85,8 +105,13 @@
  * The copy is the user's words where given (--name, --headline,
  * --subhead, --cta) and clearly-marked placeholders where not.
  * Nothing is invented: no fake metrics, no fake testimonials, no
- * fake client names (V2-142). The page is a scaffold the user fills
- * in, not a finished lie.
+ * fake client names (V2-142). --copy <copy.json> supplies the page's
+ * real copy instead of placeholders: value, features (1-3 items of
+ * title + text), proof, heroProof, ctaHeading, city, timezone. A
+ * complete copy file leaves no placeholder brackets; a partial one
+ * fills what it supplies and names the rest in the build output.
+ * --copy is landing-only (exits 2 with --dashboard or --ecommerce).
+ * The page is a scaffold the user fills in, not a finished lie.
  *
  * After writing, it runs `v2 check` on the page, then the
  * first-impressions gate (landing mode for landing/store pages,
@@ -100,6 +125,8 @@
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { firstImpressionsGate } from './first-impressions-gate.mjs';
+import { pickReference } from './reference-pick.mjs';
+import { getRecipe } from './recipes.mjs';
 import { loadIndustryPatterns, resolvePatterns } from './industry-patterns.mjs';
 import { spawnSync } from 'node:child_process';
 import { dirname, join, relative } from 'node:path';
@@ -383,6 +410,24 @@ function vendorMotion(entry, assetsDir, accentHex) {
   return { lenis, extra, notes };
 }
 
+/* ---------- §39: theme photo, local to the output dir (V2-1190) ----------
+ * The theme's reference photo used to be linked by a relative path
+ * back into the repo (../v2-repo/themes/<slug>/<slug>.jpg), which
+ * breaks the moment the page is deployed alone. Copy it into
+ * <out>/assets/<slug>.jpg and reference it as "assets/<slug>.jpg".
+ * Returns the local src, or null when the theme has no photo — the
+ * callers then omit the img rather than linking out of the dir. */
+function localThemePhoto(entry, outDir) {
+  const slug = entry.source.slug || null;
+  if (!slug) return null;
+  const photoAbs = join(repoRoot, 'themes', slug, `${slug}.jpg`);
+  if (!existsSync(photoAbs)) return null;
+  const assetsDir = join(outDir, 'assets');
+  mkdirSync(assetsDir, { recursive: true });
+  copyFileSync(photoAbs, join(assetsDir, `${slug}.jpg`));
+  return `assets/${slug}.jpg`;
+}
+
 /* ---------- shared landing head + CSS (landing + store) ----------
  * One source of truth for the <head>, the :root tokens and the base
  * CSS — the services landing and the store page share it, so a fix
@@ -423,9 +468,12 @@ function landingHead(entry, opts, outFile, palette, paletteLine, extraCss, ogOve
   const name = escapeHtml(opts.name);
   const headline = escapeHtml(opts.headline);
   const subhead = escapeHtml(opts.subhead);
-  const slug = entry.source.slug || null;
-  const photoAbs = slug ? join(repoRoot, 'themes', slug, `${slug}.jpg`) : null;
-  const photoRel = photoAbs && existsSync(photoAbs) ? relative(dirname(outFile), photoAbs) : null;
+  /* V2-1190 (§39): the share image must live inside the output dir.
+     buildPage / buildStore copy the theme photo into <out>/assets/
+     first and pass it as opts.localThemePhoto ("assets/<slug>.jpg");
+     only a store/product og override or that local copy is ever used
+     here — never a ../v2-repo/ path that breaks on deploy. */
+  const photoRel = opts.localThemePhoto || null;
   const ogImage = ogOverride || photoRel;
   const oklchNote = [p.dominant, p.secondary, p.accent]
     .map((s) => (s.oklch ? `${s.name}: ${s.oklch}` : null))
@@ -496,9 +544,26 @@ header { max-width: 1120px; margin: 0 auto; padding: 24px; display: flex; justif
 header .brand { font-family: var(--font-display); font-size: 1.4rem; }
 header nav { display: flex; align-items: center; }
 header nav a { margin-left: 28px; color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+/* V2-129 (§39): nav links carry a visible hover + focus state — an
+   accent underline and accent colour, so the deep-scan hover probe
+   sees a computed change. */
+header nav a:hover, header nav a:focus-visible { color: var(--color-accent); text-decoration: underline; text-underline-offset: 4px; }
+.nav-toggle:hover { border-color: var(--color-accent); color: var(--color-accent); }
 header nav a svg { flex: none; }
 .nav-toggle { display: none; background: transparent; border: 1px solid var(--color-secondary); border-radius: 8px; color: inherit; padding: 8px 12px; cursor: pointer; align-items: center; gap: 8px; font: inherit; }
-.btn { display: inline-block; background: var(--color-accent); color: var(--color-on-accent); padding: 16px 28px; border-radius: 8px; text-decoration: none; font-weight: 700; border: 0; cursor: pointer; transition: transform 120ms var(--ease-out); }
+.btn { display: inline-block; background: var(--color-accent); color: var(--color-on-accent); padding: 16px 28px; border-radius: 8px; text-decoration: none; font-weight: 700; border: 0; cursor: pointer; transition: transform 120ms var(--ease-out); min-height: 44px; line-height: 1.25; }
+/* V2-129 (§39 follow-on): the primary button needs a visible hover
+   state too, not just the nav links. Colour only — no transform
+   here, or V2-1130 fires (hover motion outside the hover media
+   gate); the lift already lives in the gated .btn:hover below. */
+.btn:hover, .btn:focus-visible { background: color-mix(in oklch, var(--color-accent) 85%, var(--color-secondary)); }
+/* V2-954 (§39): no tap target under 24x24. Every button gets a
+   24px floor; primary buttons are 44px. The booking submit button
+   previously had no styling at all and rendered 480x21px. */
+button { min-height: 24px; }
+button.btn, .booking button[type="submit"] { min-height: 44px; }
+.booking button[type="submit"] { background: var(--color-accent); color: var(--color-on-accent); border: 0; border-radius: 8px; padding: 12px 20px; font: inherit; font-weight: 700; cursor: pointer; }
+.booking button[type="submit"]:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { transform: translateY(-2px); }
 }
@@ -523,7 +588,13 @@ footer { max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; font-size: 
    runs (V2-166). 350ms on the ux-motion curve (gate motion plan). */
 html.js .reveal { opacity: 0; transform: translateY(16px); }
 .reveal { transition: opacity 350ms cubic-bezier(0.22, 1, 0.36, 1), transform 350ms cubic-bezier(0.22, 1, 0.36, 1); }
-.reveal.in { opacity: 1; transform: none; }
+/* V2-1192 (§39 follow-on): this MUST be "html.js .reveal.in", not
+   ".reveal.in" — the hiding rule above is (0,2,1) and a bare
+   ".reveal.in" is (0,2,0), so it loses and .in can never reveal
+   anything: every .reveal section stayed opacity 0 forever, hero
+   included, and the 3000ms failsafe was useless. The dashboard
+   branch already had it right (html.js .reveal.in). */
+html.js .reveal.in { opacity: 1; transform: none; }
 /* Reduced motion shows the content at rest (taste gate hidden-content):
    the reveal is never hidden when reduced motion is asked for. This
    rule must come AFTER the base .reveal rule above — same specificity,
@@ -589,9 +660,10 @@ ${extraCss}</style>
    every lib is guarded by a window check — a failed download leaves
    the content visible, never hidden. The store page appends its own
    interactions in a second script block. */
-function landingScript(motion, patternJs) {
+function landingScript(motion, patternJs, noHeroEntrance) {
   motion = motion || { lenis: false, extra: null };
   patternJs = patternJs || '';
+  noHeroEntrance = !!noHeroEntrance;
   const lenisTag = motion.lenis ? `<script src="assets/lenis.min.js"></script>\n` : '';
   const gsapTags = motion.extra && motion.extra.kind === 'gsap'
     ? `<script src="assets/gsap.min.js"></script>\n<script src="assets/ScrollTrigger.min.js"></script>\n` : '';
@@ -642,14 +714,14 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 </script>
 ` : '';
-  const gsapInit = motion.extra && motion.extra.kind === 'gsap' ? `
+  const gsapInit = motion.extra && motion.extra.kind === 'gsap' && !noHeroEntrance ? `
     var useGsap = !!(window.gsap && window.ScrollTrigger);
     if (useGsap && !reducedMotion) {
       gsap.registerPlugin(ScrollTrigger);
       if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(function (time) { lenis.raf(time * 1000); }); gsap.ticker.lagSmoothing(0); }
       gsap.from('.hero', { y: 16, opacity: 0, duration: 0.35, ease: 'power3.out' });
     }` : '';
-  const motionInit = motion.extra && motion.extra.kind === 'motion' ? `
+  const motionInit = motion.extra && motion.extra.kind === 'motion' && !noHeroEntrance ? `
     if (window.Motion && !reducedMotion) {
       Motion.animate('.hero', { opacity: [0, 1], transform: ['translateY(16px)', 'translateY(0px)'] }, { duration: 0.35, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
     }` : '';
@@ -674,6 +746,11 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     } else {
       document.querySelectorAll('.reveal').forEach(reveal);
     }
+    /* V2-1192 (§39): reveal failsafe, same as the dashboard branch —
+       after 3000ms every .reveal gets .in whether or not
+       IntersectionObserver ever fired, so the hero can never stay
+       blank in a screenshot or a slow browser. */
+    setTimeout(function () { document.querySelectorAll('.reveal:not(.in)').forEach(reveal); }, 3000);
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var lenis = null;
     if (window.Lenis && !reducedMotion) {
@@ -686,7 +763,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 </script>`;
 }
 
-/* ---------- CollectUI pattern variants (§34, V2-1167–V2-1174) ----------
+/* ---------- pattern variants (§34, V2-1167–V2-1174) ----------
  * The recorded designs are applied, not just named. Every variant is
  * built from the recorded design's own layout/distinct fields; the
  * structure comes from the design, the tokens (colours, fonts) come
@@ -720,9 +797,14 @@ const NAV_LINKS = [
   { href: '#book', label: 'Book', icon: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>', imgKey: 'cta' },
 ];
 
-function navInnerHtml(applied, assets) {
+function navInnerHtml(applied, assets, bookHref = '#book') {
+  /* V2-1188 follow-on: the CTA section is id="cta" and the booking
+     form (id="book") exists only with --booking — so the nav's Book
+     link lands on #book only when a booking form exists, else on
+     #cta, never on a dangling anchor (V2-1127). */
+  const links = NAV_LINKS.map((l) => (l.label === 'Book' ? { ...l, href: bookHref } : l));
   if (applied.navigation && applied.navigation.variant === 'media-dropdown') {
-    return NAV_LINKS.map((l) => {
+    return links.map((l) => {
       const img = assets && assets.sections ? assets.sections[l.imgKey] : null;
       return `<span class="nav-item"><a href="${l.href}">${l.icon}${l.label}</a><span class="nav-drop">${img ? `<figure><img src="${img.src}" alt="${escapeHtml(img.alt)}"${dimsAttrs(img)} loading="lazy"></figure>` : `<span class="drop-panel">${l.label}</span>`}<p>[One line about this section.]</p></span></span>`;
     }).join('\n    ');
@@ -732,23 +814,23 @@ function navInnerHtml(applied, assets) {
     // 2×2 grid of feature links, each with the gate's icon); the
     // other two links stay plain. The dropdown opens on hover and
     // on keyboard focus, like the media dropdown.
-    const item = (n) => `<a href="#features">${NAV_LINKS[0].icon}<span><strong>[Feature ${n}]</strong><small>[One line about this feature.]</small></span></a>`;
-    return NAV_LINKS.map((l, i) => {
+    const item = (n) => `<a href="#features">${links[0].icon}<span><strong>[Feature ${n}]</strong><small>[One line about this feature.]</small></span></a>`;
+    return links.map((l, i) => {
       if (i === 0) return `<span class="nav-item"><a href="${l.href}">${l.icon}${l.label}</a><span class="nav-drop"><span class="mega-grid">${item('one')}${item('two')}${item('three')}${item('four')}</span></span></span>`;
       return `<a href="${l.href}">${l.icon}${l.label}</a>`;
     }).join('\n    ');
   }
   if (applied.navigation && applied.navigation.variant === 'collapsible-sidebar') {
-    return NAV_LINKS.map((l) => `<a href="${l.href}">${l.icon}<span class="nav-label">${l.label}</span></a>`).join('\n    ');
+    return links.map((l) => `<a href="${l.href}">${l.icon}<span class="nav-label">${l.label}</span></a>`).join('\n    ');
   }
-  let inner = NAV_LINKS.map((l) => `<a href="${l.href}">${l.icon}${l.label}</a>`).join('\n    ');
+  let inner = links.map((l) => `<a href="${l.href}">${l.icon}${l.label}</a>`).join('\n    ');
   if (applied.navigation && applied.navigation.variant === 'command-palette') {
     inner += '\n    <button type="button" class="palette-trigger" data-palette-open>Search <kbd>⌘K</kbd></button>';
   }
   return inner;
 }
 
-function paletteHtml(applied) {
+function paletteHtml(applied, bookHref = '#book') {
   if (!applied.navigation || applied.navigation.variant !== 'command-palette') return '';
   return `
 <div class="palette" data-palette hidden>
@@ -757,7 +839,7 @@ function paletteHtml(applied) {
     <ul>
       <li><a href="#features">What you get</a></li>
       <li><a href="#proof">Results</a></li>
-      <li><a href="#book">Book</a></li>
+      <li><a href="${bookHref}">Book</a></li>
     </ul>
   </div>
 </div>`;
@@ -915,6 +997,12 @@ function patternCss(applied, palette) {
     blocks.push('header[data-nav="floating-pill"] .nav-toggle { border-color: var(--color-dominant); }');
     blocks.push('header[data-nav="floating-pill"] .nav-clock { font-size: 0.9rem; opacity: 0.85; }');
     blocks.push('@media (max-width: 720px) { header[data-nav="floating-pill"] .nav-clock { display: none; } }');
+    /* §41.10: the pill nav is fixed (top 16px, ~52px tall, bottom ~68px)
+       and the landing template has no scroll-margin, so an anchor jump
+       lands the section top under the nav — measured coveredPx 84.1 on
+       the proof page at 1280x700 (nav bottom 67.8 + ~16px jump overshoot).
+       96px clears the nav with room; only emitted with the pill nav. */
+    blocks.push('section[id] { scroll-margin-top: 96px; }');
   }
   if (applied.navigation && applied.navigation.variant === 'media-dropdown') {
     blocks.push('header[data-nav="media-dropdown"] { border-radius: 999px; border: 1px solid var(--color-secondary); padding: 8px 8px 8px 20px; width: max-content; max-width: calc(100% - 32px); margin: 0 auto; }');
@@ -1008,7 +1096,7 @@ function patternCss(applied, palette) {
   }
   if (applied.footer && applied.footer.variant === 'cta-sitemap') {
     blocks.push('footer[data-footer="cta-sitemap"] .footer-cta { text-align: center; margin-bottom: 32px; }');
-    blocks.push('footer[data-footer="cta-sitemap"] .footer-cta h2 { font-family: var(--font-display); font-size: 2rem; margin: 0 0 16px; text-wrap: balance; }');
+    blocks.push('footer[data-footer="cta-sitemap"] .footer-cta a { color: var(--color-secondary); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }');
     blocks.push('footer[data-footer="cta-sitemap"] .sitemap { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 32px 0; }');
     blocks.push('footer[data-footer="cta-sitemap"] .sitemap a { color: inherit; }');
   }
@@ -1227,6 +1315,9 @@ function patternScript(applied) {
 }
 
 function landingSignatureHtml(entry, opts, applied, assets, photo) {
+  /* The booking form exists only with --booking (or a booking
+     entry); without it the Book action lands on the CTA section. */
+  const bookHref = (opts.booking || BOOKING_ENTRIES.has(entry.id)) ? '#book' : '#cta';
   const name = escapeHtml(opts.name);
   if (!applied.landing) return '';
   const v = applied.landing.variant;
@@ -1310,7 +1401,7 @@ function landingSignatureHtml(entry, opts, applied, assets, photo) {
       <h2>[Product name]</h2>
       <p>[One line about the product.]</p>
       <p class="showcase-price">[Price]</p>
-      <p><a class="btn" href="#book">${cta}</a></p>
+      <p><a class="btn" href="${bookHref}">${cta}</a></p>
     </div>
   </div>
 </section>`;
@@ -1321,6 +1412,21 @@ function landingSignatureHtml(entry, opts, applied, assets, photo) {
     ${photo ? `<img src="${photo.src}" alt="${escapeHtml(photo.alt)}"${dimsAttrs(photo)} loading="lazy">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>'}
     <h2>[Your program headline]</h2>
     <p>[One line about the program.]</p>
+  </div>
+</section>`;
+  }
+  /* V2-1189 (§39): a phone-hero shows an APP on a phone. A business
+     with no app gets no phone-hero — the panel falls back to a
+     photo-hero with the page photo / image slot instead. The main
+     flow gates the pattern before it reaches here; this guard is
+     the second line, so a phone-hero can never render without
+     --app even if a pattern record names it. */
+  if (v === 'phone-hero' && !opts.app) {
+    return `<section class="landing-panel photo-hero reveal">
+  <div class="photo-hero-panel">
+    ${photo ? `<img src="${photo.src}" alt="${escapeHtml(photo.alt)}"${dimsAttrs(photo)} loading="lazy">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>'}
+    <h2>[Your headline]</h2>
+    <p>[One line to go with it.]</p>
   </div>
 </section>`;
   }
@@ -1351,7 +1457,8 @@ function landingSignatureHtml(entry, opts, applied, assets, photo) {
 function footerHtml(entry, opts, applied, actionHref, sitemapLinks, photo) {
   const name = escapeHtml(opts.name);
   const sitemap = `<nav class="sitemap" aria-label="Footer">${sitemapLinks.map((l) => `<a href="${l.href}">${l.label}</a>`).join('')}</nav>`;
-  const line = `<p>${name} | [Your city].</p>`;
+  // §41, --copy: the city is the business's own when supplied.
+  const line = `<p>${name} | ${opts.copy && opts.copy.city ? escapeHtml(opts.copy.city) : '[Your city]'}.</p>`;
   if (!applied.footer) return line;
   const v = applied.footer.variant;
   if (v === 'giant-wordmark' || v === 'giant-striped-wordmark') {
@@ -1376,8 +1483,11 @@ function footerHtml(entry, opts, applied, actionHref, sitemapLinks, photo) {
     return `<div class="footer-inner">${sitemap}<svg class="line-art" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L0 30 L60 30 L60 15 L120 15 L120 35 L200 35 L200 20 L280 20 L280 50 L360 50 L360 25 L440 25 L440 45 L520 45 L520 10 L600 10 L600 50 L680 50 L680 30 L760 30 L760 15 L840 15 L840 40 L920 40 L920 25 L1000 25 L1000 50 L1200 50" fill="none" style="stroke: var(--color-on-accent)" stroke-width="2" opacity="0.6"/></svg>${line}</div>`;
   }
   if (v === 'cta-sitemap') {
+    // §41 fix (live-browser verdict): the footer must not repeat the
+    // CTA section's heading + button identically — a compact link row
+    // keeps the footer conversion prompt without a second copy.
     const cta = escapeHtml(opts.cta);
-    return `<div class="footer-cta"><h2>[Your call to action: one line, one button.]</h2><p><a class="btn" href="${actionHref}">${cta}</a></p></div>${sitemap}${line}`;
+    return `<p class="footer-cta"><a href="${actionHref}">${cta}</a></p>${sitemap}${line}`;
   }
   /* §36 footer variants (V2-1176). The photo-sitemap footer tops
    * the sitemap columns with a photo band — the page photo, or a
@@ -1405,7 +1515,9 @@ function footerHtml(entry, opts, applied, actionHref, sitemapLinks, photo) {
 
 function ctaInnerHtml(entry, opts, applied, actionHref, secondHref, photo) {
   const cta = escapeHtml(opts.cta);
-  const head = '<h2>[Your call to action: one line, one button.]</h2>';
+  // §41, --copy: the CTA heading is the business's own line when
+  // supplied, else the labelled bracket as before.
+  const head = `<h2>${opts.copy && opts.copy.ctaHeading ? escapeHtml(opts.copy.ctaHeading) : '[Your call to action: one line, one button.]'}</h2>`;
   if (!applied.cta) return `${head}\n  <p><a class="btn" href="${actionHref}">${cta}</a></p>`;
   const v = applied.cta.variant;
   if (v === 'button-pair') {
@@ -1471,17 +1583,47 @@ function buildPage(entry, opts, outFile, palette, paletteLine) {
   // built, so landingHead knows whether to mark the page no-lenis.
   const outDir = dirname(outFile);
   const motion = vendorMotion(entry, join(outDir, 'assets'), palette.accent.hex);
+  /* V2-1190 (§39): copy the theme photo into <out>/assets/ before
+     the head is built, so the og:image and the hero img both point
+     at the local copy, never back into the repo. */
+  opts.localThemePhoto = localThemePhoto(entry, outDir);
   const assets = opts.assetsFile
     ? loadAssets(opts.assetsFile, outDir)
     : { hero: null, sections: { value: null, features: null, proof: null, cta: null } };
+  // §41, --copy: the page's own words. Loaded once here so the
+  // hero, value, features, proof, CTA heading, city and timezone
+  // all read the same copy (ctaInnerHtml / footerHtml read
+  // opts.copy too). A field not supplied stays a labelled bracket.
+  if (opts.copyFile) opts.copy = loadCopy(opts.copyFile);
+  const copy = opts.copy || null;
   const applied = appliedByPart(opts);
-  const head = landingHead(entry, opts, outFile, palette, paletteLine, patternCss(applied, palette), null, motion);
+  /* Motion recipes (§41, take item 4): the reference's signature +
+     supporters, resolved in the main flow after the patterns. The
+     recipe CSS joins the page style (extraCss lands last, so it
+     wins on equal specificity); the recipe JS joins the landing
+     script. An entrance recipe (word-blur-in, split-text) IS the
+     hero's single entrance — the default lib entrance and the
+     .reveal on the hero are both switched off for it, or the page
+     would enter twice (V2-161). */
+  const recipeList = (opts.recipes && opts.recipes.applied) || [];
+  const recipeIds = recipeList.map((a) => a.id);
+  const hasRecipe = (id) => recipeIds.includes(id);
+  const entranceRecipe = recipeIds.find((id) => id === 'word-blur-in' || id === 'split-text') || null;
+  const recipeCss = recipeList.map((a) => a.recipe.css).join('\n');
+  const recipeJs = recipeList.map((a) => a.recipe.js).filter(Boolean).join('\n');
+  const head = landingHead(entry, opts, outFile, palette, paletteLine, patternCss(applied, palette) + (recipeCss ? `\n/* Motion recipes (§41): ${recipeIds.join(', ')} */\n${recipeCss}` : ''), null, motion);
   const { fontsNote, buttonRatio } = head;
   const name = escapeHtml(opts.name);
   const headline = escapeHtml(opts.headline);
   const subhead = escapeHtml(opts.subhead);
   const cta = escapeHtml(opts.cta);
   const booking = opts.booking || BOOKING_ENTRIES.has(entry.id);
+  /* V2-1188 follow-on (V2-1127): the CTA section is id="cta" and
+     the booking form (id="book") exists only when booking is true —
+     every Book action on the page lands on #book only then, else on
+     #cta, so no nav item ever lands nowhere. */
+  const bookHref = booking ? '#book' : '#cta';
+  const navLinks = NAV_LINKS.map((l) => (l.label === 'Book' ? { ...l, href: bookHref } : l));
 
   // Split hero media (§32, V2-1149): the --assets hero first, then
   // the theme's reference photo. Neither → exit 2 instead of a
@@ -1489,12 +1631,12 @@ function buildPage(entry, opts, outFile, palette, paletteLine) {
   let heroMedia = null;
   if (entry.hero === 'split') {
     if (assets.hero) heroMedia = assets.hero;
-    else {
+    else if (opts.localThemePhoto) {
       const slug = entry.source.slug || null;
       const photoAbs = slug ? join(repoRoot, 'themes', slug, `${slug}.jpg`) : null;
       if (photoAbs && existsSync(photoAbs)) {
         const dims = imageDims(readFileSync(photoAbs));
-        heroMedia = { src: relative(outDir, photoAbs), width: dims ? dims.width : null, height: dims ? dims.height : null, alt: 'Hero image' };
+        heroMedia = { src: opts.localThemePhoto, width: dims ? dims.width : null, height: dims ? dims.height : null, alt: 'Hero image' };
       }
     }
     if (!heroMedia) {
@@ -1510,21 +1652,31 @@ function buildPage(entry, opts, outFile, palette, paletteLine) {
   const PHOTO_LANDINGS = ['waitlist-photo-hero', 'illustration-border', 'product-hero', 'photo-hero', 'framed-photo-hero'];
   let pagePhoto = assets.hero || null;
   if (!pagePhoto && (PHOTO_HEROES.includes(entry.hero) || PHOTO_LANDINGS.includes(entry.landing))) {
-    const slug = entry.source.slug || null;
-    const photoAbs = slug ? join(repoRoot, 'themes', slug, `${slug}.jpg`) : null;
-    if (photoAbs && existsSync(photoAbs)) {
-      const dims = imageDims(readFileSync(photoAbs));
-      pagePhoto = { src: relative(outDir, photoAbs), width: dims ? dims.width : null, height: dims ? dims.height : null, alt: 'Photo' };
+    if (opts.localThemePhoto) {
+      const slug = entry.source.slug || null;
+      const photoAbs = slug ? join(repoRoot, 'themes', slug, `${slug}.jpg`) : null;
+      if (photoAbs && existsSync(photoAbs)) {
+        const dims = imageDims(readFileSync(photoAbs));
+        pagePhoto = { src: opts.localThemePhoto, width: dims ? dims.width : null, height: dims ? dims.height : null, alt: 'Photo' };
+      }
     }
   }
   // The hero entrance: GSAP / Motion One drive it where the vibe
   // calls for them (the hero then carries no .reveal, so the
   // entrance is never doubled); every other vibe uses the shared
   // .reveal. A three.js vibe keeps .reveal — the particle field is
-  // ambient, not the entrance.
-  const heroEntrance = motion.extra && (motion.extra.kind === 'gsap' || motion.extra.kind === 'motion') ? '' : ' reveal';
+  // ambient, not the entrance. An entrance recipe (word-blur-in,
+  // split-text) IS the entrance: no .reveal on the hero and no lib
+  // entrance in the script, or the page would enter twice (V2-161).
+  const heroEntrance = entranceRecipe ? '' : (motion.extra && (motion.extra.kind === 'gsap' || motion.extra.kind === 'motion') ? '' : ' reveal');
+  // §41, --copy: the hero proof line is the business's own result
+  // when supplied, else the labelled bracket as before.
+  const heroProof = copy && copy.heroProof ? escapeHtml(copy.heroProof) : '[Add one real result here: a client name and a number.]';
+  /* §41, sloplint 28a: the hero image is the LCP element — it is
+     never lazy-loaded. fetchpriority="high" and no loading="lazy"
+     (below-fold section figures keep loading="lazy"). */
   const heroFigure = (media, split) => media
-    ? `<figure${split ? '' : ' class="hero-media"'}><img src="${media.src}" alt="${escapeHtml(media.alt)}"${dimsAttrs(media)} loading="lazy"></figure>`
+    ? `<figure${split ? '' : ' class="hero-media"'}><img src="${media.src}" alt="${escapeHtml(media.alt)}"${dimsAttrs(media)} fetchpriority="high"></figure>`
     : '';
   const sectionFigure = (img) => img
     ? `<figure class="section-media"><img src="${img.src}" alt="${escapeHtml(img.alt)}"${dimsAttrs(img)} loading="lazy"></figure>`
@@ -1534,25 +1686,25 @@ function buildPage(entry, opts, outFile, palette, paletteLine) {
     heroInner = `<div>
     <h1>${headline}</h1>
     <p class="lede">${subhead}</p>
-    <p><a class="btn" href="#book">${cta}</a></p>
-    <p class="proof">[Add one real result here: a client name and a number.]</p>
+    <p><a class="btn" href="${bookHref}">${cta}</a></p>
+    <p class="proof">${heroProof}</p>
   </div>
   ${heroFigure(heroMedia, true)}`;
   } else if (entry.hero === 'editorial') {
     heroInner = `<h1>${headline}</h1>
   <p class="lede">${subhead}</p>
-  <p class="proof">[Add one real result here: a client name and a number.]</p>
+  <p class="proof">${heroProof}</p>
   <hr>
-  <p><a class="btn" href="#book">${cta}</a></p>${assets.hero ? `\n  ${heroFigure(assets.hero, false)}` : ''}`;
+  <p><a class="btn" href="${bookHref}">${cta}</a></p>${assets.hero ? `\n  ${heroFigure(assets.hero, false)}` : ''}`;
   } else if (entry.hero === 'photo-phones') {
     // §36 (V2-1177): the lake-and-phones hero — the page photo as
     // the backdrop, two phone mockups overlapping it.
     heroInner = `<h1>${headline}</h1>
   <p class="lede">${subhead}</p>
-  <p><a class="btn" href="#book">${cta}</a></p>
-  <p class="proof">[Add one real result here: a client name and a number.]</p>
+  <p><a class="btn" href="${bookHref}">${cta}</a></p>
+  <p class="proof">${heroProof}</p>
   <div class="hero-photo">
-    ${pagePhoto ? `<img src="${pagePhoto.src}" alt="${escapeHtml(pagePhoto.alt)}"${dimsAttrs(pagePhoto)} loading="lazy">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>'}
+    ${pagePhoto ? `<img src="${pagePhoto.src}" alt="${escapeHtml(pagePhoto.alt)}"${dimsAttrs(pagePhoto)} fetchpriority="high">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>'}
   </div>
   <div class="hero-phones">
     <div class="phone"><div class="phone-screen"><p><strong>[Screen one]</strong></p><p>[Your first screen.]</p></div></div>
@@ -1562,43 +1714,47 @@ function buildPage(entry, opts, outFile, palette, paletteLine) {
     // §36 (V2-1177): three photos in a row. The page photo fills
     // the first panel; the other two are labelled placeholders —
     // one photo cannot honestly fill three distinct panels.
-    const panel = (n) => pagePhoto && n === 1 ? `<img src="${pagePhoto.src}" alt="${escapeHtml(pagePhoto.alt)}"${dimsAttrs(pagePhoto)} loading="lazy">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>';
+    const panel = (n) => pagePhoto && n === 1 ? `<img src="${pagePhoto.src}" alt="${escapeHtml(pagePhoto.alt)}"${dimsAttrs(pagePhoto)} fetchpriority="high">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>';
     heroInner = `<h1>${headline}</h1>
   <p class="lede">${subhead}</p>
-  <p><a class="btn" href="#book">${cta}</a></p>
-  <p class="proof">[Add one real result here: a client name and a number.]</p>
+  <p><a class="btn" href="${bookHref}">${cta}</a></p>
+  <p class="proof">${heroProof}</p>
   <div class="hero-trio">${panel(1)}${panel(2)}${panel(3)}</div>`;
   } else if (entry.hero === 'wireframe') {
     // §36 (V2-1177): the headline over a wireframe grid backdrop.
     heroInner = `<svg class="wireframe-bg" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="wf-grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" style="stroke: var(--color-secondary)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="url(#wf-grid)"/><circle cx="900" cy="200" r="120" fill="none" style="stroke: var(--color-secondary)" stroke-width="1"/><rect x="120" y="120" width="320" height="200" fill="none" style="stroke: var(--color-secondary)" stroke-width="1"/><circle cx="280" cy="220" r="48" fill="none" style="stroke: var(--color-secondary)" stroke-width="1"/></svg>
   <h1>${headline}</h1>
   <p class="lede">${subhead}</p>
-  <p><a class="btn" href="#book">${cta}</a></p>
-  <p class="proof">[Add one real result here: a client name and a number.]</p>`;
+  <p><a class="btn" href="${bookHref}">${cta}</a></p>
+  <p class="proof">${heroProof}</p>`;
   } else if (entry.hero === 'photo') {
     // §36 (V2-1177): the full-bleed photo hero — the headline
     // over the photo, on a scrim of the page's secondary token
     // (see patternCss).
     heroInner = `<div class="hero-photo-full">
-    ${pagePhoto ? `<img src="${pagePhoto.src}" alt="${escapeHtml(pagePhoto.alt)}"${dimsAttrs(pagePhoto)} loading="lazy">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>'}
+    ${pagePhoto ? `<img src="${pagePhoto.src}" alt="${escapeHtml(pagePhoto.alt)}"${dimsAttrs(pagePhoto)} fetchpriority="high">` : '<div class="photo-placeholder">[Add your photo with --assets]</div>'}
   </div>
   <div class="hero-overlay">
     <h1>${headline}</h1>
     <p class="lede">${subhead}</p>
-    <p><a class="btn" href="#book">${cta}</a></p>
-    <p class="proof">[Add one real result here: a client name and a number.]</p>
+    <p><a class="btn" href="${bookHref}">${cta}</a></p>
+    <p class="proof">${heroProof}</p>
   </div>`;
   } else {
     heroInner = `<h1>${headline}</h1>
   <p class="lede">${subhead}</p>
-  <p><a class="btn" href="#book">${cta}</a></p>
-  <p class="proof">[Add one real result here: a client name and a number.]</p>${assets.hero ? `\n  ${heroFigure(assets.hero, false)}` : ''}`;
+  <p><a class="btn" href="${bookHref}">${cta}</a></p>
+  <p class="proof">${heroProof}</p>${assets.hero ? `\n  ${heroFigure(assets.hero, false)}` : ''}`;
   }
+  // §41, motion recipes: an entrance recipe splits the hero headline
+  // itself — the class goes on the first <h1>, which is always the
+  // hero headline (every hero branch writes it bare).
+  if (entranceRecipe) heroInner = heroInner.replace('<h1>', `<h1 class="recipe-${entranceRecipe}">`);
   // Nav is a vibe-driven variant (§32, V2-1148): edge (the default),
   // centered, or minimal (wordmark + one action, links behind the
   // menu toggle).
   const navVariant = entry.nav || 'edge';
-  const minimalAction = navVariant === 'minimal' ? `<a class="btn btn-nav" href="#book">${cta}</a>` : '';
+  const minimalAction = navVariant === 'minimal' ? `<a class="btn btn-nav" href="${bookHref}">${cta}</a>` : '';
 
   const bookingSection = booking ? `
   <section class="booking reveal" id="book">
@@ -1624,7 +1780,7 @@ function buildPage(entry, opts, outFile, palette, paletteLine) {
     <div id="booking-done" hidden>
       <p><strong>Booked.</strong> <span id="booking-summary"></span> A confirmation and a reminder are on their way. Need to change it? Cancel or reschedule from the confirmation — no phone call needed.</p>
     </div>
-    <p class="fine">Times shown in your timezone. [Your business timezone here.]</p>
+    <p class="fine">Times shown in your timezone. ${copy && copy.timezone ? escapeHtml(copy.timezone) : '[Your business timezone here.]'}</p>
   </section>
   <script>
     document.getElementById('booking-form').addEventListener('submit', function (e) {
@@ -1639,8 +1795,9 @@ function buildPage(entry, opts, outFile, palette, paletteLine) {
 
   // §34, V2-1170: the floating-pill nav carries a live local-time
   // clock (the recorded design shows one); the text is replaced by
-  // the visitor's own time as soon as the script runs.
-  const clockHtml = applied.navigation && applied.navigation.variant === 'floating-pill' ? '<span class="nav-clock" data-clock>[Local time]</span>' : '';
+  // the visitor's own time as soon as the script runs. The initial
+  // text is a neutral "--:--", never a bracketed placeholder (§41).
+  const clockHtml = applied.navigation && applied.navigation.variant === 'floating-pill' ? '<span class="nav-clock" data-clock>--:--</span>' : '';
 
   // §36 (V2-1177): the new hero variants also carry a class hook
   // (hero-<variant>) for their CSS — the data-hero attribute
@@ -1660,49 +1817,72 @@ function buildPage(entry, opts, outFile, palette, paletteLine) {
   <p>On this page</p>
   <a href="#features">What you get</a>
   <a href="#proof">Results</a>
-  <a href="#book">Book</a>
+  <a href="${bookHref}">Book</a>
 </aside>` : '';
   const dualRail = applied.navigation && applied.navigation.variant === 'dual-sidebar' ? `
 <div class="dual-rail" aria-label="Sections">
-  ${NAV_LINKS.map((l) => `<a href="${l.href}" aria-label="${l.label}">${l.icon}</a>`).join('\n  ')}
+  ${navLinks.map((l) => `<a href="${l.href}" aria-label="${l.label}">${l.icon}</a>`).join('\n  ')}
 </div>` : '';
   const collapseToggle = applied.navigation && applied.navigation.variant === 'collapsible-sidebar' ? '<button type="button" class="sidebar-toggle" data-collapse-sidebar aria-expanded="true" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>' : '';
 
+  // §41, --copy: the three features are the business's own words
+  // where supplied, brackets where not — one plain sentence each.
+  const featureDefaults = [
+    ['[Your first feature]', '[One plain sentence about what it does.]'],
+    ['[Your second feature]', '[One plain sentence about what it does, in different words.]'],
+    ['[Your third feature]', '[What changes for the client once this is in place?]'],
+  ];
+  const featuresHtml = featureDefaults.map(([t, x], i) => {
+    const f = copy && copy.features[i];
+    const cardClass = hasRecipe('stacking-cards') ? ' class="recipe-stack-card"' : hasRecipe('depth-carousel') ? ' class="recipe-depth-card"' : '';
+    return `<article${cardClass}><h2>${f ? escapeHtml(f.title) : t}</h2><p>${f ? escapeHtml(f.text) : x}</p></article>`;
+  }).join('\n  ');
+  // §41, motion recipes: the loop recipes wrap the landing signature
+  // in a track and duplicate it once (the -50% loop needs two
+  // copies). Only when a signature section exists — the resolution
+  // already dropped the loop when there is none.
+  const sigHtml = landingSignatureHtml(entry, opts, applied, assets, pagePhoto);
+  const loopRecipe = hasRecipe('marquee') ? 'marquee' : hasRecipe('endless-loop') ? 'endless-loop' : null;
+  const sigWrapped = loopRecipe && sigHtml
+    ? `<div class="recipe-${loopRecipe}"><div class="recipe-${loopRecipe}-track">${sigHtml}${sigHtml}</div></div>`
+    : sigHtml;
+  const ctaHtml = ctaInnerHtml(entry, opts, applied, bookHref, '#features', pagePhoto);
+  const ctaMag = hasRecipe('magnetic-hover') ? ctaHtml.replace('class="btn"', 'class="btn recipe-magnetic-hover"') : ctaHtml;
+
   return {
-    html: `${head.html}${dualRail}<header data-nav="${navVariant}"${patternMarker(applied, 'navigation')}>
+    html: `${head.html}${dualRail}<header${hasRecipe('floating-pill-nav') ? ' class="recipe-floating-pill-nav"' : ''} data-nav="${navVariant}"${patternMarker(applied, 'navigation')}>
   <span class="brand">${name}</span>
   ${minimalAction}${clockHtml}<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
   <nav id="site-nav">
-    ${navInnerHtml(applied, assets)}
+    ${navInnerHtml(applied, assets, bookHref)}
   </nav>${collapseToggle}
-</header>${tocAside}${paletteHtml(applied)}
+</header>${tocAside}${paletteHtml(applied, bookHref)}
 ${heroSectionTag}
   ${heroInner}
-</section>${landingSignatureHtml(entry, opts, applied, assets, pagePhoto)}
+</section>${sigWrapped}
 <section class="value reveal">
-  ${sectionFigure(assets.sections.value)}<p>[Say in one plain sentence what you do, and who it is for.]</p>
+  ${sectionFigure(assets.sections.value)}<p>${copy && copy.value ? escapeHtml(copy.value) : '[Say in one plain sentence what you do, and who it is for.]'}</p>
 </section>
-<section class="features reveal" id="features">
-  ${sectionFigure(assets.sections.features)}<article><h2>[Your first feature]</h2><p>[One plain sentence about what it does.]</p></article>
-  <article><h2>[Your second feature]</h2><p>[One plain sentence about what it does, in different words.]</p></article>
-  <article><h2>[Your third feature]</h2><p>[What changes for the client once this is in place?]</p></article>
+<section class="features${hasRecipe('stacking-cards') ? ' recipe-stacking-cards' : hasRecipe('depth-carousel') ? ' recipe-depth-carousel' : ''} reveal" id="features">
+  ${sectionFigure(assets.sections.features)}${featuresHtml}
 </section>
 <section class="proof reveal" id="proof">
-  ${sectionFigure(assets.sections.proof)}<blockquote>[A named result from a real client: replace this with one.]</blockquote>
+  ${sectionFigure(assets.sections.proof)}<blockquote>${copy && copy.proof ? escapeHtml(copy.proof) : '[A named result from a real client: replace this with one.]'}</blockquote>
 </section>${bookingSection}
-<section class="cta reveal" id="book"${applied.cta ? ` data-cta="${applied.cta.variant}"${patternMarker(applied, 'cta')}` : ''}>
-  ${sectionFigure(assets.sections.cta)}${ctaInnerHtml(entry, opts, applied, '#book', '#features', pagePhoto)}
+<section class="cta reveal" id="cta"${applied.cta ? ` data-cta="${applied.cta.variant}"${patternMarker(applied, 'cta')}` : ''}>
+  ${sectionFigure(assets.sections.cta)}${ctaMag}
 </section>
 <footer${applied.footer ? ` data-footer="${applied.footer.variant}"${patternMarker(applied, 'footer')}` : ''}>
-  ${footerHtml(entry, opts, applied, '#book', [{ href: '#features', label: 'What you get' }, { href: '#proof', label: 'Results' }, { href: '#book', label: 'Book' }], pagePhoto)}
+  ${footerHtml(entry, opts, applied, bookHref, [{ href: '#features', label: 'What you get' }, { href: '#proof', label: 'Results' }, { href: bookHref, label: 'Book' }], pagePhoto)}
 </footer>
-${landingScript(motion, patternScript(applied))}
+${landingScript(motion, patternScript(applied) + (recipeJs ? `\n${recipeJs}` : ''), !!entranceRecipe)}
 </body>
 </html>
 `,
     fontsNote,
     buttonRatio,
     motionNotes: motion.notes,
+    copyLine: copy ? copy.line : null,
   };
 }
 
@@ -1927,6 +2107,91 @@ function loadAssets(file, outDir) {
   return { hero, sections };
 }
 
+/* ---------- --copy: copy.json ----------
+ * Schema (§41): the landing page's own words, so a complete brief
+ * builds a real page instead of a bracketed scaffold. Every field
+ * is optional on its own; a field not supplied stays a labelled
+ * bracket, same as before — nothing is invented (V2-142).
+ * {
+ *   "value": "One plain sentence: what you do, and who it is for.",
+ *   "features": [ { "title": "...", "text": "One plain sentence." } ], // 1–3
+ *   "proof": "A named result from a real client.",
+ *   "heroProof": "One real result: a client name and a number.",
+ *   "ctaHeading": "One line, one button.",
+ *   "city": "City, State",
+ *   "timezone": "America/New_York"
+ * }
+ * Returns the copy plus a one-line summary (filled vs missing) for
+ * the build output. A bad file, unknown key, wrong type, empty
+ * string, or a features list over 3 stops the build naming the
+ * field — copy is never guessed. */
+function loadCopy(file) {
+  let raw;
+  try {
+    raw = JSON.parse(readFileSync(file, 'utf8'));
+  } catch (e) {
+    console.error(`Error: cannot read --copy file "${file}" (${e.message}).`);
+    process.exit(2);
+  }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    console.error(`Error: --copy file "${file}" must hold a JSON object with "value", "features", "proof", "heroProof", "ctaHeading", "city" and/or "timezone".`);
+    process.exit(2);
+  }
+  const allowed = ['value', 'features', 'proof', 'heroProof', 'ctaHeading', 'city', 'timezone'];
+  for (const k of Object.keys(raw)) {
+    if (!allowed.includes(k)) {
+      console.error(`Error: --copy key "${k}" in "${file}" is not known — use one of: ${allowed.join(', ')}.`);
+      process.exit(2);
+    }
+  }
+  const textField = (k) => {
+    if (raw[k] === undefined) return null;
+    if (typeof raw[k] !== 'string' || !raw[k].trim()) {
+      console.error(`Error: --copy "${k}" in "${file}" must be a non-empty string.`);
+      process.exit(2);
+    }
+    return raw[k];
+  };
+  let features = [];
+  if (raw.features !== undefined) {
+    if (!Array.isArray(raw.features) || raw.features.length === 0 || raw.features.length > 3) {
+      console.error(`Error: --copy "features" in "${file}" must be a list of 1–3 features (the template renders three).`);
+      process.exit(2);
+    }
+    for (const f of raw.features) {
+      if (!f || typeof f !== 'object' || Array.isArray(f)) {
+        console.error(`Error: --copy "features" in "${file}" must hold objects with "title" and "text".`);
+        process.exit(2);
+      }
+      for (const k of Object.keys(f)) {
+        if (!['title', 'text'].includes(k)) {
+          console.error(`Error: --copy feature key "${k}" in "${file}" is not known — use "title" and "text".`);
+          process.exit(2);
+        }
+      }
+      if (typeof f.title !== 'string' || !f.title.trim() || typeof f.text !== 'string' || !f.text.trim()) {
+        console.error(`Error: --copy "features" in "${file}" need a non-empty "title" and "text" each.`);
+        process.exit(2);
+      }
+      features.push({ title: f.title, text: f.text });
+    }
+  }
+  const copy = { value: textField('value'), features, proof: textField('proof'), heroProof: textField('heroProof'), ctaHeading: textField('ctaHeading'), city: textField('city'), timezone: textField('timezone') };
+  const filled = [];
+  if (copy.value) filled.push('value');
+  if (copy.features.length) filled.push(`features (${copy.features.length})`);
+  if (copy.proof) filled.push('proof');
+  if (copy.heroProof) filled.push('hero proof');
+  if (copy.ctaHeading) filled.push('CTA heading');
+  if (copy.city) filled.push('city');
+  if (copy.timezone) filled.push('timezone');
+  const label = { value: 'value', features: 'features', proof: 'proof', heroProof: 'hero proof', ctaHeading: 'CTA heading', city: 'city', timezone: 'timezone' };
+  const missing = allowed.filter((k) => k !== 'features' && !copy[k]).map((k) => label[k]);
+  if (copy.features.length === 0) missing.push('features');
+  copy.line = `Copy: ${file} — ${filled.length ? `${filled.join(', ')} filled` : 'nothing filled'}${missing.length ? `; ${missing.join(', ')} not supplied (brackets kept)` : '; nothing left bracketed'}.`;
+  return copy;
+}
+
 /* Store-only CSS, appended to the shared landing CSS. All spacing
  * on the 4px scale (V2-070); no transition: all (gate motion plan);
  * the cart drawer uses the pinned --ease-drawer token (V2-1137). */
@@ -2016,6 +2281,9 @@ function buildStore(entry, opts, outFile, palette, paletteLine, store) {
   // vibe's lib where it calls for one — the shopping vibe is
   // lenis-only, so a store gets Lenis and nothing else to claim.
   const motion = vendorMotion(entry, join(dirname(outFile), 'assets'), palette.accent.hex);
+  /* V2-1190 (§39): same local theme photo as the landing page, so a
+     store with no product photo still gets a local og:image. */
+  opts.localThemePhoto = localThemePhoto(entry, dirname(outFile));
   const applied = appliedByPart(opts);
   const head = landingHead(entry, opts, outFile, palette, paletteLine, STORE_CSS + patternCss(applied, palette), ogOverride, motion);
   const { fontsNote, buttonRatio } = head;
@@ -2631,6 +2899,187 @@ function designWorkflowPlan(entry, palette) {
   return { lines, note };
 }
 
+/* The landing version of the design workflow plan (Avinash,
+ * 2026-11-29, locked standing workflow — the same 7 steps, in the
+ * same order, as the wireframe and the dashboard plan). Printed by
+ * the main flow before the landing/store build, so no step is
+ * skipped silently: a step the code cannot do is named here as an
+ * agent step, never dropped. */
+function landingWorkflowPlan(entry, palette, applied) {
+  const display = (parseFont(entry.fonts.display) || {}).family || 'display';
+  const body = (parseFont(entry.fonts.body) || {}).family || 'body';
+  const mono = (parseFont(entry.fonts.mono) || {}).family || 'mono';
+  const landing = applied.landing ? `${applied.landing.variant} (${applied.landing.id})` : 'vibe default';
+  return { lines: [
+    'Design workflow (Avinash, 2026-11-29 — sitemap → structure → colour → typography → animation → balance → final check):',
+    '  1. Sitemap — pages/sections + what each does: header/nav, hero, landing signature, value, features, proof, booking, CTA, footer.',
+    `  2. Structure — layout, grid, hierarchy: one 1120px container; ${entry.hero} hero; features 3-column grid; landing signature ${landing}.`,
+    `  3. Colour — palette from the theme/combo, exact values: ${palette.dominant.name} ${palette.dominant.hex} / ${palette.secondary.name} ${palette.secondary.hex} / ${palette.accent.name} ${palette.accent.hex}.`,
+    `  4. Typography — fonts, scale, hierarchy: ${display} display / ${body} body / ${mono} data.`,
+    '  5. Animation — entrance, scroll, state changes per ux-motion: one 350ms load entrance, Lenis smooth scroll, 3000ms reveal failsafe.',
+    '  6. Balance pass — spacing, rhythm, contrast: 4px scale, tap targets 24px/44px, contrast 4.5:1 — judged by eye in a real browser (agent step).',
+    '  7. Final check — every item verified: first-impressions gate + v2 check + deep-scan + real-browser scroll-through.',
+  ] };
+}
+
+/* ---------- §39: wireframe — the design brief for the collaborating agent (V2-1191) ----------
+ * `v2 generate` writes this file beside the HTML (<out>-wireframe.md).
+ * It is the complete design, in the workflow order Avinash locked
+ * (sitemap → structure → colour → typography → animation → balance →
+ * final check): what goes where, and one IMAGE SLOT per section with
+ * the exact subject, size/aspect, alt text and generation prompt the
+ * collaborating agent or AI uses to make the image and feed it back
+ * via --assets. The HTML is a scaffold; this file is what turns it
+ * into a finished page. Nothing here invents a metric, a testimonial
+ * or a client name (V2-142): the content map lists the business's
+ * real facts as fill-in instructions, and every other slot says
+ * plainly what must be supplied. */
+function buildWireframe(entry, opts, palette, applied, gaps) {
+  const name = opts.name;
+  const isDental = /RM Dental/i.test(name);
+  const display = (parseFont(entry.fonts.display) || {}).family || 'display';
+  const body = (parseFont(entry.fonts.body) || {}).family || 'body';
+  const mono = (parseFont(entry.fonts.mono) || {}).family || 'mono';
+  const landing = applied.landing ? `${applied.landing.variant} (${applied.landing.id})` : 'vibe default (no recorded landing pattern)';
+  const hero = applied.hero ? `${applied.hero.variant} (${applied.hero.id})` : entry.hero;
+  const nav = applied.navigation ? `${applied.navigation.variant} (${applied.navigation.id})` : entry.nav;
+  const footer = applied.footer ? `${applied.footer.variant} (${applied.footer.id})` : 'vibe default';
+  const cta = applied.cta ? `${applied.cta.variant} (${applied.cta.id})` : 'vibe default';
+  const gapLines = gaps && gaps.length ? gaps.map((g) => `- ${g}`).join('\n') : '- None. Every part followed a recorded pattern or a vibe default.';
+  const redesignSection = opts.redesignSummary
+    ? `## Redesign mode — what this redesign replaced\n\n${opts.redesignSummary}\n\n- Reference match first (V2-1193): the design was matched before it was built — see "Patterns applied and gaps" below. Layout, hero, sections and motion all follow that match, not the old page's layout.\n- Content replacement: the old design's real content fills the placeholders — see the Content map below. Nothing was invented; anything the old design or brief did not supply stays a labelled placeholder for the owner.\n- Collaborating agent: fill the placeholders from the Content map, generate the images from the Image slots below, feed them back with --assets, then re-run generate and the Final check loop in step 7.\n`
+    : `## Redesign mode — what this redesign replaced\n\n- This build was NOT run with --redesign, so no old design was checked first. To run redesign mode, re-run with \`--redesign <old-design-url-or-file>\`: V2 checks the old design first, prints its score and FAILs, matches a reference, then builds. The old design's content still fills the placeholders — see the Content map below.\n- Reference match first (V2-1193): the design was matched before it was built — see "Patterns applied and gaps" below. Layout, hero, sections and motion all follow that match, not a generic look.\n- Content replacement: fill the placeholders from the Content map below, generate the images from the Image slots, feed them back with --assets, then re-run generate and the Final check loop in step 7.\n`;
+  const slot = (key, section, subject, size, alt, prompt) => `### Image slot: ${key} — ${section}\n- Subject: ${subject}\n- Size / aspect: ${size}\n- Alt text: ${alt}\n- --assets path: ${key === 'hero' ? 'assets/hero.jpg (key "hero")' : `assets/${key}.jpg (key "sections.${key}")`}\n- Generation prompt for the collaborating agent/AI: "${prompt}"\n- Feed back with: --assets <assets.json> (see the example at the end of this file). Do not paste a stock-site URL and do not invent a person, a result or a price in the image.\n`;
+  const dentalSlots = [
+    slot('hero', 'Hero (split, copy left, photo right)', 'Bright, modern dental clinic reception in Richmond, VA: a calm waiting area with light wood, green plants and a friendly front desk, morning daylight, no people facing the camera, no text in the image', '1200x800, 3:2 landscape', 'Bright modern dental clinic reception', 'Photorealistic bright modern dental clinic reception, light wood and warm white walls, green plants, a clean front desk, soft morning daylight through large windows, calm premium healthcare feel, no people facing the camera, no text, no logos, 1200x800'),
+    slot('value', 'Value section', 'A board-certified prosthodontist in a white coat talking with a patient in a modern treatment room, both relaxed, dental chair and equipment softly out of focus behind them', '1200x800, 3:2 landscape', 'Prosthodontist talking with a patient in a treatment room', 'Photorealistic board-certified prosthodontist in a white coat talking with a relaxed patient in a bright modern dental treatment room, dental chair softly out of focus, warm daylight, calm premium healthcare feel, no text, no logos, 1200x800'),
+    slot('features', 'Features / Services section', 'Close-up of modern dental implant tools and a digital 3D jaw scan on a screen in a bright lab, shallow depth of field, clean and clinical without feeling cold', '1200x800, 3:2 landscape', 'Dental implant tools and a digital jaw scan in a bright lab', 'Photorealistic close-up of modern dental implant instruments beside a monitor showing a digital 3D jaw scan, bright clean lab, shallow depth of field, premium clinical feel, no text, no logos, 1200x800'),
+    slot('proof', 'Proof section', 'A smiling patient shaking hands with the dentist after a consultation, bright clinic, natural light, genuine and relaxed, no before/after teeth close-up', '1200x800, 3:2 landscape', 'Smiling patient shaking hands with the dentist after a consultation', 'Photorealistic smiling patient shaking hands with a dentist after a consultation in a bright modern clinic, natural light, genuine relaxed moment, no before/after teeth close-up, no text, no logos, 1200x800'),
+    slot('cta', 'CTA / Footer photo band', 'Exterior of a small family-owned dental practice in the daytime, welcoming entrance, soft daylight, clean signage-free facade', '1200x675, 16:9 landscape', 'Family-owned dental practice exterior in daylight', 'Photorealistic exterior of a small welcoming family-owned dental practice in daytime, soft daylight, clean facade, no readable signage, no text, no logos, 1200x675'),
+  ].join('\n');
+  const genericSlots = [
+    slot('hero', 'Hero', `The ${name} workspace or product in use, bright daylight, clean and premium, no text in the image`, '1200x800, 3:2 landscape', `${name} in use`, `Photorealistic ${name} workspace in bright daylight, clean premium feel, no text, no logos, 1200x800`),
+    slot('value', 'Value section', `One person using the ${name} service, relaxed and natural, bright setting`, '1200x800, 3:2 landscape', `A person using the ${name} service`, `Photorealistic person using the ${name} service in a bright natural setting, relaxed and genuine, no text, no logos, 1200x800`),
+    slot('features', 'Features section', `Close-up detail of the ${name} work or tools, shallow depth of field, clean and premium`, '1200x800, 3:2 landscape', `Close-up detail of the ${name} work`, `Photorealistic close-up detail of ${name} work, shallow depth of field, clean premium feel, no text, no logos, 1200x800`),
+    slot('proof', 'Proof section', `A happy customer talking with the ${name} team after the work is done, bright and natural`, '1200x800, 3:2 landscape', `Happy customer with the ${name} team`, `Photorealistic happy customer talking with the ${name} team after the work is done, bright natural light, genuine moment, no text, no logos, 1200x800`),
+    slot('cta', 'CTA / Footer photo band', `The ${name} premises or team at work in daylight, welcoming and clean`, '1200x675, 16:9 landscape', `${name} premises in daylight`, `Photorealistic ${name} premises in daylight, welcoming and clean, no readable signage, no text, no logos, 1200x675`),
+  ].join('\n');
+  const contentMap = isDental ? `## Content map — fill the placeholders from these real facts (RM Dental Studio)
+
+These are the only facts the page may state. They come from the live demo site (rm-dental-demo-site.pages.dev). Fill each placeholder with the matching fact below; do not invent a number, a testimonial or a client name (V2-142), and do not use the $25,000 All-on-4 estimate — the clinic lists no All-on-4 price, only the free consultation below.
+
+- Business: RM Dental Studio, Richmond, VA. Phone (804) 555-0147. Book Online is the one action.
+- Headline (given): "We Create Beautiful Natural Long Lasting Smiles". Subhead (given): "Transform your smile in just one day. Board-certified prosthodontist in Richmond, VA."
+- Doctor: Dr. Ryan Mitchell, DDS, MS, CDT, FACP — Board-Certified Prosthodontist, full-arch and implant specialist.
+- Services (5, in this order): 1. All on 4 Treatment — full-arch implants, new teeth the same day. 2. Snap-in Dentures — removable dentures secured on 2 to 4 implants. 3. Full Mouth Rehabilitation — restores all upper and lower teeth. 4. Single Implants — one titanium post and a custom crown. 5. Implant Bridges — a bridge anchored to implants for several missing teeth in a row.
+- Proof / value: family-owned practice, personalised care, all under one roof (in-house digital lab), flexible financing through trusted lenders.
+- Free offer: complimentary dental implant consultation, a $397 value, for qualified implant candidates.
+- FAQs (fill from the live site, in its own words): insurance (out-of-network, documentation for claims), free consultation eligibility, financing (no in-house financing, trusted lenders, quick pre-approval), conscious IV sedation, why choose the practice, same-day smile, candidacy, emergencies, first visit (forms, CBCT scan, coordinator, treatment plan).
+- Lenders: Proceed Finance, Care Credit, Happen Bank, Cherry Technologies.
+- Testimonials: the live site names no patient quote — leave the proof slot as an image + a real result only when the owner supplies one. Never invent a quote.
+` : `## Content map — fill the placeholders from the business's real facts
+
+- Fill every [bracketed] placeholder with the business's own words, taken from its live site or brief. Do not invent a number, a testimonial or a client name (V2-142).
+- Features: three real things the business does, one plain sentence each.
+- Proof: one named result from a real client, supplied by the owner. No result supplied means no result on the page.
+- Booking: the business's real timezone, real services and real phone number.
+`;
+  // §41, --copy: when the brief supplied its own words, the
+  // wireframe says so — the collaborating agent fills only the
+  // brackets that remain (pattern sections the copy file does not
+  // cover), never re-invents the supplied copy.
+  const copyNote = opts.copyFile ? `## Copy supplied — --copy ${opts.copyFile}\n\nThe value, features, proof, hero proof, CTA heading, city and timezone already carry the supplied words in the HTML. Fill only the brackets that remain, from the business's own words — never re-invent the supplied copy.\n` : '';
+  return `# Wireframe — ${name} (v2 generate, §39)
+
+Generated by V2 from the "${entry.id}" vibe-map entry (theme: ${entry.source.slug || entry.source.kind}). This file is the design. The HTML beside it is the build of this design — read this file first, then fill it, then re-run \`v2 generate\` with --assets.
+
+${redesignSection}
+## 1. Sitemap — pages/sections + what each does
+
+| # | Section | id | What goes there |
+|---|---------|----|-----------------|
+| 1 | Header / nav | #site-nav | Brand "${name}", nav links What you get / Results / Book (each with an inline SVG icon), Book Online action |
+| 2 | Hero | hero | Headline, one subhead sentence, one Book Online action, one real result line (supplied, never invented) |
+| 3 | Landing signature | — | ${landing} — the recorded landing pattern, applied in the theme's tokens |
+| 4 | Value | — | One plain sentence: what the business does, and who it is for |
+| 5 | Features | #features | Three features, one plain sentence each |
+| 6 | Proof | #proof | One named result from a real client (owner-supplied only) |
+| 7 | Booking | #book | Name, phone, service, date, time; confirmation + cancel/reschedule note; timezone line |
+| 8 | CTA | #cta | One line, one Book Online button |
+| 9 | Footer | — | ${footer} footer, sitemap links, business name and city |
+
+## 2. Structure — layout, grid, hierarchy
+
+- One container, max 1120px, centred; sections padded 80px vertical (56px on mobile).
+- Split hero: copy left, photo right, 2 columns with a 48px gap (1 column under 720px). Features: 3-column grid, 24px gap (1 column on mobile).
+- One column gap below the hero; one radius per nesting level; nav is the "${nav}" variant, hero is the "${hero}" variant.
+- No section is a phone mockup unless the business has an app (--app, V2-1189).
+
+## 3. Colour — palette from the theme/combo, exact values
+
+- Dominant 60%: ${palette.dominant.name} ${palette.dominant.hex}
+- Secondary 30%: ${palette.secondary.name} ${palette.secondary.hex}
+- Accent 10%: ${palette.accent.name} ${palette.accent.hex}
+- Accent is used only for the call-to-action fill and key numbers, never for body text. No red or amber for a missed or late state (grey instead, V2-1124).
+
+## 4. Typography — fonts, scale, hierarchy
+
+- Display: ${display}. Body: ${body}. Data / labels: ${mono}.
+- Hero headline: display 700, clamp(2.6rem, 6vw, 4.5rem), line-height 1.05, sentence case.
+- Body 16px or more, line-height 1.6. No eyebrow label, no tracked capitals, no single italic word inside a heading.
+
+## 5. Animation — entrance, scroll, state changes per ux-motion
+
+- One load entrance: hero reveals once, 350ms on cubic-bezier(0.22, 1, 0.36, 1). Below-fold sections reveal once on scroll. A 3000ms failsafe reveals everything even if IntersectionObserver never fires (V2-1192).
+- Lenis smooth scroll. Buttons press to scale(0.97) over 120ms. Nav links underline in accent on hover (V2-129). Reduced motion turns all of it off and shows the content at rest.
+- Agent step (not code): judge the motion by eye against the ux-motion plan — one entrance per container, no settle below the fold, state changes answer an action. If a move feels like motion for its own sake, remove it and re-run the final check.
+
+## 6. Balance pass — spacing, rhythm, contrast
+
+- 4px spacing scale throughout. CTA button text contrast is checked at build time (needs 4.5:1). Every tap target is at least 24px, primary buttons 44px (V2-954). Content is visible with JS off.
+- Agent step (not code): do the balance pass by eye in a real browser at 1280px and 375px — check the rhythm between sections, that no section is heavier than its content earns, and that contrast holds on the real photo, not just on the tokens. Fix spacing in the tokens, never with a one-off literal.
+
+## 7. Final check — every item verified (first-impressions gate + v2 check + deep-scan + real-browser scroll-through)
+
+- \`v2 check\` on the HTML (must pass), first-impressions gate 6/6, \`v2 deep\` in real Chromium (hover probe, 375px mobile, tap targets), real-browser scroll-through. No duplicate id (V2-1188). Hero image local to the output dir (V2-1190). This wireframe file exists beside the HTML (V2-1191).
+- Slop re-check loop (V2-1194): after this build, \`v2 check\` and the first-impressions gate already ran inside generate and must pass. Then run \`v2 deep\` in real Chromium. Any FAIL is fixed in the generator or the content — never waived silently — and the whole loop runs again (generate, check, gate, deep) until it passes. Anything that still looks like AI slop to a human eye is removed even if no rule fires, and the removal is recorded here.
+- Agent step (not code): the real-browser scroll-through — scroll every section top to bottom, check each landing lands on the right section, and confirm the hero headline is visible at first paint, not blank.
+
+## Patterns applied and gaps
+
+- Landing: ${landing}
+- Hero: ${hero}
+- Navigation: ${nav}
+- Footer: ${footer}
+- CTA: ${cta}
+
+Gaps (filled by vibe defaults):
+${gapLines}
+
+## Image slots — what image goes where
+
+${isDental ? dentalSlots : genericSlots}
+
+## --assets example — feed the generated images back in
+
+\`\`\`json
+{
+  "hero": "path/to/hero.jpg",
+  "sections": {
+    "value": "path/to/value.jpg",
+    "features": "path/to/features.jpg",
+    "proof": "path/to/proof.jpg",
+    "cta": "path/to/cta.jpg"
+  }
+}
+\`\`\`
+
+Paths are relative to the assets file. Run: \`node scripts/v2.mjs generate <vibe> --name "${name}" --headline "..." --subhead "..." --cta "Book Online" --booking --assets <assets.json> --out <file.html>\`. A missing file stops the build naming it — never a silent empty slot.
+
+${contentMap}
+${copyNote}`;
+}
+
 function buildDashboard(entry, opts, data, theme, assets) {
   const leads = data.leads;
   const m = data.metrics;
@@ -3154,7 +3603,7 @@ ${leadRows}
 <footer class="site">
   <div class="wrap">
     <p>Demo data from ${fmtShortDate(data.generatedAt)}. Data re-read every 30 seconds.</p>
-    <p>Theme: Dose (hallmark, MIT). Fonts: Schibsted Grotesk, Instrument Sans, DM Mono (OFL). Built with V2.</p>
+    <p>Theme: Dose (theme library, MIT). Fonts: Schibsted Grotesk, Instrument Sans, DM Mono (OFL). Built with V2.</p>
   </div>
 </footer>
 ${lenisScript}
@@ -3529,6 +3978,8 @@ function parseArgs(argv) {
     siteUrl: null,
     consultValue: 397,
     industryName: null,
+    app: false,
+    redesignTarget: null,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -3538,6 +3989,8 @@ function parseArgs(argv) {
     else if (a === '--cta' && argv[i + 1]) opts.cta = argv[++i];
     else if (a === '--out' && argv[i + 1]) opts.out = argv[++i];
     else if (a === '--booking') opts.booking = true;
+    else if (a === '--app') opts.app = true;
+    else if (a === '--redesign' && argv[i + 1]) opts.redesignTarget = argv[++i];
     else if (a === '--dashboard') opts.dashboard = true;
     else if (a === '--data' && argv[i + 1]) opts.dataFile = argv[++i];
     else if (a === '--consult-value' && argv[i + 1]) opts.consultValue = Number(argv[++i]);
@@ -3547,6 +4000,7 @@ function parseArgs(argv) {
     else if (a === '--ecommerce') opts.ecommerce = true;
     else if (a === '--products' && argv[i + 1]) opts.productsFile = argv[++i];
     else if (a === '--assets' && argv[i + 1]) opts.assetsFile = argv[++i];
+    else if (a === '--copy' && argv[i + 1]) opts.copyFile = argv[++i];
     else if (a === '--reference' && argv[i + 1]) opts.referenceId = argv[++i];
     else if (a === '--industry' && argv[i + 1]) opts.industryName = argv[++i];
     else if (a === '--sale-ends' && argv[i + 1]) opts.saleEnds = argv[++i];
@@ -3570,7 +4024,7 @@ function parseArgs(argv) {
 
 const { words, opts } = parseArgs(process.argv.slice(2));
 if (words.length === 0) {
-  console.error('Usage: v2 generate <vibe words> --name "Business" [--headline "..."] [--subhead "..."] [--cta "..."] [--out file.html] [--booking] [--combo <id>] [--color <words>] [--palette <hex,hex,hex>] [--assets <assets.json>] [--reference <id>] [--industry <name>] [--ecommerce --products <products.json> --sale-ends <ISO> --announcement "..."]');
+  console.error('Usage: v2 generate <vibe words> --name "Business" [--headline "..."] [--subhead "..."] [--cta "..."] [--out file.html] [--booking] [--app] [--redesign <url-or-file>] [--combo <id>] [--color <words>] [--palette <hex,hex,hex>] [--assets <assets.json>] [--copy <copy.json>] [--reference <id>] [--industry <name>] [--ecommerce --products <products.json> --sale-ends <ISO> --announcement "..."]');
   console.error('Example: v2 generate hardcore gym --name "Iron Works" --headline "Train hard. Leave stronger."');
   process.exit(2);
 }
@@ -3603,6 +4057,41 @@ const entry = best.entry;
  * resolution below (landing/store only — on a dashboard the theme
  * tokens are verbatim). An unknown id stops the build naming the
  * known ids. */
+/* REFERENCES FIRST, auto-pick (§41): no --reference passed and no colour
+ * pinned — score the brief words against each registry reference's
+ * `matches` keywords, and take the best when it clearly matches.
+ * When nothing matches, a random reference is picked — never an
+ * empty build. An explicit --reference always wins, and an explicit
+ * --combo/--color/--palette disables the pick (a page takes one
+ * colour source — the guard below would exit 2 otherwise). The
+ * auto-picked reference flows through the block below, so
+ * palette/fonts/layout apply exactly as if it had been named. */
+if (!opts.referenceId && !opts.combo && opts.colorWords.length === 0 && !opts.palette) {
+  const registry = loadReferences();
+  const refs = registry.references || [];
+  const randomPick = () => {
+    const pinned = process.env.V2_REFERENCE_FALLBACK;
+    if (pinned) {
+      const found = refs.find((r) => r.id === pinned);
+      if (found) return found;
+    }
+    return refs[Math.floor(Math.random() * refs.length)];
+  };
+  let picked;
+  try {
+    picked = pickReference(refs, queryTokens, randomPick);
+  } catch (e) {
+    console.error(`Error: ${e.message}`);
+    process.exit(2);
+  }
+  opts.referenceId = picked.ref.id;
+  if (picked.random) {
+    console.log(`Reference auto-picked: ${picked.ref.id} (${picked.ref.name}) — random fallback (no brief word matched a reference).`);
+  } else {
+    console.log(`Reference auto-picked: ${picked.ref.id} (${picked.ref.name}) — matched: ${picked.words.join(', ')}.`);
+  }
+}
+
 if (opts.referenceId) {
   const registry = loadReferences();
   const refs = registry.references || [];
@@ -3740,10 +4229,18 @@ if (opts.reference) {
   } else gaps.push('palette (the reference records no hex values)');
   if (ref.fonts) led.push('fonts');
   else gaps.push('fonts (the reference names no font)');
-  if (ref.layout === 'top-nav' && opts.dashboard) led.push('layout');
+  if (ref.layoutAppliesAs && !opts.dashboard && !opts.ecommerce) led.push(`layout (${ref.layout} applied as ${ref.layoutAppliesAs.part} ${ref.layoutAppliesAs.variant})`);
+  else if (ref.layout === 'top-nav' && opts.dashboard) led.push('layout');
   else if (ref.layout === 'top-nav') gaps.push('layout (a top-nav dashboard layout — this is a landing page)');
+  else if (ref.layoutAppliesAs) gaps.push(`layout (${ref.layout} — applies as ${ref.layoutAppliesAs.part} ${ref.layoutAppliesAs.variant} on a landing page, not a ${opts.dashboard ? 'dashboard' : 'store page'})`);
   else gaps.push(`layout (${ref.layout} — no template variant yet)`);
-  if (ref.motion === 'observed-live') gaps.push('motion (observed live on the site — no template recipe yet)');
+  // §41, take item 4: the reference's signature recipe IS its motion
+  // on landing pages — it leads, and the old "no template recipe
+  // yet" gap is gone. A dashboard or store page has no hosts for
+  // these recipes, so the gap stands there. The recipe resolution
+  // below names any recipe that drops for lack of a host.
+  if (ref.signature && !opts.dashboard && !opts.ecommerce) led.push(`motion (signature recipe ${ref.signature})`);
+  else if (ref.motion === 'observed-live') gaps.push('motion (observed live on the site — no template recipe yet)');
   else if (ref.motion && ref.motion !== 'implied-only' && ref.motion !== 'none-shown') led.push('motion');
   else gaps.push('motion (the reference shows no live motion)');
   if (ref.semantic) gaps.push('semantic colours (recorded in the reference file, no palette slot yet)');
@@ -3769,11 +4266,56 @@ if (opts.dashboard && opts.industryName) {
   console.error('Error: --industry is for landing/store pages — a dashboard uses --reference and the theme tokens (V2-1160). Drop --industry or drop --dashboard.');
   process.exit(2);
 }
+if (opts.dashboard && opts.copyFile) {
+  console.error('Error: --copy is for landing pages — a dashboard takes its data from --data.');
+  process.exit(2);
+}
 if (!opts.dashboard) {
   const resolved = resolvePatterns(loadIndustryPatterns(), { industryName: opts.industryName, vibeIndustry: entry.industry, store: !!opts.ecommerce });
   if (resolved.error) {
     console.error(`Error: ${resolved.error}`);
     process.exit(2);
+  }
+  /* V2-1189 (§39): phone-hero fit check. A recorded landing pattern
+     of variant phone-hero shows an app on a phone — it only applies
+     when the business has an app (--app). Without --app the variant
+     falls back to photo-hero (the page photo / image slot) and the
+     gap is named in the build output, never silently applied. */
+  for (const a of resolved.applied) {
+    if (a.part === 'landing' && a.variant === 'phone-hero' && !opts.app) {
+      console.log(`Gap: landing pattern ${a.id} is a phone-hero (it shows an app on a phone) — no --app passed, so it fell back to photo-hero (V2-1189). Pass --app if the business has an app.`);
+      a.variant = 'photo-hero';
+      /* The Patterns line was built before the gate — reword it here
+         too, or the HTML head comment keeps claiming phone-hero and
+         V2-1170 fails the page's own check against its own markers. */
+      resolved.line = resolved.line.replace('→ phone-hero', '→ photo-hero (phone-hero gated, V2-1189)');
+    }
+  }
+  /* Reference layout (§41): a reference whose registry entry
+     records a layout mapping applies it here — references first,
+     so it replaces any industry pattern on the same part, and the
+     Patterns line is reworded to claim the reference, not the
+     replaced pattern (V2-1170 checks the line against the page
+     markers). A part with no recorded pattern gains the reference
+     application instead, and leaves the gaps list. Store pages keep
+     their fixed chrome, so the mapping stays a named gap there. */
+  if (opts.reference && opts.reference.ref.layoutAppliesAs && !opts.ecommerce) {
+    const m = opts.reference.ref.layoutAppliesAs;
+    const prev = resolved.applied.find((a) => a.part === m.part);
+    if (prev) {
+      const oldSeg = `${m.part} ${prev.id} → ${prev.variant}`;
+      console.log(`Reference layout: ${m.part} pattern ${prev.id} → ${prev.variant} replaced by reference ${opts.reference.id} → ${m.variant} (references first).`);
+      prev.id = opts.reference.id;
+      prev.variant = m.variant;
+      resolved.line = resolved.line.replace(oldSeg, `${m.part} ${prev.id} → ${prev.variant}`);
+    } else {
+      resolved.applied.push({ part: m.part, id: opts.reference.id, variant: m.variant });
+      resolved.line = resolved.line.replace(`${m.part} none recorded`, `${m.part} ${opts.reference.id} → ${m.variant}`);
+      resolved.line = resolved.line.replace(/Gaps filled by vibe defaults: ([^.]*)\./, (full, list) => {
+        const rest = list.split('; ').filter((g) => g !== m.part);
+        return rest.length ? `Gaps filled by vibe defaults: ${rest.join('; ')}.` : 'Gaps filled by vibe defaults: none.';
+      });
+    }
   }
   opts.patterns = resolved;
   for (const a of resolved.applied) {
@@ -3783,7 +4325,78 @@ if (!opts.dashboard) {
     if (a.part === 'footer') entry.footer = a.variant;
     if (a.part === 'cta') entry.cta = a.variant;
   }
+  /* The Patterns line was reworded inside the gate above when it
+     fired, so print it as-is — rewording here again would claim a
+     gate that never happened when --app was passed. */
   console.log(resolved.line);
+}
+
+/* Motion recipes (§41, take item 4): the reference's signature
+ * recipe + supporters, from scripts/recipes.mjs. A recipe applies
+ * only where its host exists on this page: the loop recipes
+ * (marquee, endless-loop) need a landing signature section — and
+ * one without ids, because the loop duplicates its content and a
+ * duplicated id fails V2-1188 (the waitlist signature carries ids;
+ * black-type-hero renders no signature section at all). The
+ * entrance recipes replace the hero's default entrance; the rest
+ * have hosts on every landing page. Landing only — a dashboard or
+ * store page has no hosts for these. An unknown recipe id stops
+ * the build: the registry is ours, a bad id is a repo bug, not a
+ * gap. */
+if (!opts.dashboard && !opts.ecommerce && opts.reference && opts.reference.ref.signature) {
+  const ref = opts.reference.ref;
+  const landing = (opts.patterns && opts.patterns.applied || []).find((a) => a.part === 'landing');
+  const loopHost = !!(landing && landing.variant !== 'waitlist-photo-hero' && landing.variant !== 'black-type-hero');
+  const wanted = [{ id: ref.signature, role: 'signature' }].concat((ref.supporters || []).map((id) => ({ id, role: 'supporter' })));
+  const applied = [];
+  const dropped = [];
+  for (const w of wanted) {
+    const recipe = getRecipe(w.id);
+    if (!recipe) {
+      console.error(`Error: unknown motion recipe "${w.id}" in the reference registry (see scripts/recipes.mjs).`);
+      process.exit(2);
+    }
+    const needsLoop = w.id === 'marquee' || w.id === 'endless-loop';
+    if (needsLoop && !loopHost) {
+      dropped.push(`${w.id} (${w.role} — no landing signature to loop on this page)`);
+      continue;
+    }
+    applied.push({ ...w, recipe });
+  }
+  opts.recipes = { applied, dropped, signature: ref.signature };
+  const appliedNames = applied.map((a) => `${a.id} (${a.role})`).join(' + ');
+  const droppedNames = dropped.length ? `; not applied: ${dropped.join('; ')}` : '';
+  console.log(`Motion recipes: ${appliedNames || 'none'}${droppedNames}.`);
+}
+
+/* REDESIGN MODE (§40, V2-1193–V2-1194): reference-match first,
+ * then build, then the slop re-check. When --redesign names the old
+ * design, CHECK MODE runs on it first and its score + FAILs are the
+ * baseline this redesign removes. The match line names what the new
+ * design follows (reference, or vibe + theme + palette) before any
+ * HTML is written, and the 7-step plan prints before the build, so
+ * no workflow step is skipped silently. */
+if (!opts.dashboard) {
+  if (opts.redesignTarget) {
+    const oldCheck = spawnSync(process.execPath, [join(repoRoot, 'scripts', 'check.mjs'), opts.redesignTarget, '--score'], { cwd: repoRoot, encoding: 'utf8' });
+    const oldScore = (oldCheck.stdout || '').split('\n').find((l) => l.startsWith('Score:'));
+    const oldFails = (oldCheck.stdout || '').split('\n').filter((l) => l.includes('FAIL')).slice(0, 5);
+    if (oldCheck.status === 2 || !oldScore) {
+      opts.redesignSummary = `Old design (${opts.redesignTarget}) could not be checked — redesign proceeds without a baseline score.`;
+      console.log(`Redesign: old design ${opts.redesignTarget} could not be checked — no baseline score.`);
+    } else {
+      opts.redesignSummary = `Old design checked first (${opts.redesignTarget}): ${oldScore} — the FAILs below are what this redesign removes:\n${oldFails.map((f) => `- ${f.trim()}`).join('\n') || '- (no FAIL lines printed)'}`;
+      console.log(`Redesign: old design ${opts.redesignTarget} — ${oldScore}`);
+      for (const f of oldFails) console.log(`  Old FAIL: ${f.trim()}`);
+    }
+  }
+  const matchBits = [];
+  if (opts.reference) matchBits.push(`reference ${opts.reference.id} (${opts.reference.ref.name})`);
+  matchBits.push(`vibe ${entry.id} (theme ${entry.source.slug || entry.source.kind})`);
+  matchBits.push(paletteLine || `palette ${palette.dominant.hex} / ${palette.secondary.hex} / ${palette.accent.hex}`);
+  if (opts.app) matchBits.push('app declared (--app)');
+  console.log(`Redesign match: ${matchBits.join(' + ')} — layout, hero, sections and motion all follow this match (V2-1193).`);
+  for (const line of landingWorkflowPlan(entry, palette, appliedByPart(opts)).lines) console.log(line);
 }
 
 /* Dashboard mode: the landing-page builder above cannot build a
@@ -3926,10 +4539,15 @@ if (opts.assetsFile && opts.ecommerce) {
   console.error('Error: --assets is for landing pages — a store takes its images from --products.');
   process.exit(2);
 }
+if (opts.copyFile && opts.ecommerce) {
+  console.error('Error: --copy is for landing pages — a store takes its copy from --products.');
+  process.exit(2);
+}
 
 const outFile = opts.out || join(repoRoot, 'generated', `${entry.id}.html`);
 let storeNotes = [];
 let motionNotes = [];
+let copyLine = null;
 let html;
 let fontsNote;
 let buttonRatio;
@@ -3955,10 +4573,22 @@ if (opts.ecommerce) {
   storeNotes = built.notes;
   motionNotes = built.motionNotes;
 } else {
-  ({ html, fontsNote, buttonRatio, motionNotes } = buildPage(entry, opts, outFile, palette, paletteLine));
+  ({ html, fontsNote, buttonRatio, motionNotes, copyLine } = buildPage(entry, opts, outFile, palette, paletteLine));
 }
 mkdirSync(dirname(outFile), { recursive: true });
 writeFileSync(outFile, html, 'utf8');
+
+/* §39 (V2-1191): the wireframe ships with the page — the complete
+   design brief for the collaborating agent, written beside the HTML
+   in the workflow order, with one image slot per section. */
+const wireframeGaps = [];
+if (opts.patterns) {
+  for (const g of opts.patterns.gaps || []) wireframeGaps.push(`${g}: no recorded pattern — vibe default.`);
+  for (const t of opts.patterns.typeGaps || []) wireframeGaps.push(`${t.part} (${t.id}): recorded pattern has no template variant yet — vibe default.`);
+}
+const wireframeFile = /\.html$/i.test(outFile) ? outFile.replace(/\.html$/i, '-wireframe.md') : `${outFile}-wireframe.md`;
+writeFileSync(wireframeFile, buildWireframe(entry, opts, palette, appliedByPart(opts), wireframeGaps), 'utf8');
+console.log(`Wrote wireframe: ${wireframeFile}`);
 
 console.log(`Vibe: ${entry.id} (${entry.industry})`);
 console.log(`Theme: ${entry.source.slug ?? entry.source.kind} — ${entry.source.file}`);
@@ -3977,6 +4607,7 @@ if (!/og:image/.test(html)) {
   console.log('Note: no og:image — the theme has no reference photo and no product photo was supplied; add one for social shares (V2-196).');
 }
 console.log(`Wrote: ${outFile}`);
+if (copyLine) console.log(copyLine);
 
 const check = spawnSync(process.execPath, [join(repoRoot, 'scripts', 'check.mjs'), outFile, '--score'], {
   cwd: repoRoot,
@@ -4003,3 +4634,9 @@ if (!gate.pass) {
   console.log('The generated page fails the first-impressions gate — see the FAIL items above.');
   process.exit(1);
 }
+/* Slop re-check loop (§40, V2-1194): check + gate are the first two
+ * passes of the loop, and they passed. The loop is not done until
+ * `v2 deep` runs too — fix any FAIL it finds (in the generator or
+ * the content, never a silent waiver) and re-run generate, check,
+ * gate, deep until all pass. */
+console.log(`Slop re-check (V2-1194): v2 check passed and the first-impressions gate passed — next run \`v2 deep ${outFile}\`, fix any FAIL it finds, and re-run generate, check, gate, deep until all pass.`);

@@ -1,14 +1,14 @@
 ---
 name: Cobalt
 slug: cobalt
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: cobalt.jpg
 genre: modern-minimal
 ---
 
 # Cobalt
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 An exact, technical register. Cool near-white paper ruled with hairlines, Familjen Grotesk heads over IBM Plex Sans, and a ground made of characters, a generated ASCII field snapped to an 8 by 16 cell that shows the product's own traffic in cobalt tints. Panels are cut on two opposite corners, buttons are keycaps with a real bottom edge, code runs on graphite. It is precise because every edge is a hairline or a cut and every glyph means something. It is not a dark developer page, and it is not a terminal costume.
 

@@ -1,6 +1,6 @@
 # Dopamine Design — DRAFT
 
-Status: DRAFT. Written fresh in V2's own words from the UI Lingo style
+Status: DRAFT. Written fresh in V2's own words from a style catalog
 page — no text or code copied from the source. Values below come only
 from what the source page states, except the display and body fonts
 set on 2026-11-27 at Avinash's order from the ui-ux-pro-max
@@ -11,7 +11,7 @@ Photo `dopamine-design.jpg` — supplied by Avinash.
 ---
 name: Dopamine Design
 slug: dopamine-design
-source: "Reference: https://uilingo.dev/styles/dopamine-design/ (UI Lingo), inspired by"
+source: "Reference: style catalog, inspired by"
 photo: dopamine-design.jpg
 genre: playful-saturated
 ---

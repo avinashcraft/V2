@@ -8,7 +8,7 @@ until Avinash locks it.
 
 Why a new part: the deep scan renders the page in real Chromium and
 runs axe-core against it. Some rendered failures have no matching V2
-rule. Rule IDs start at V2-953 because Part M hallmark rules end at
+rule. Rule IDs start at V2-953 because Part M imported-theme rules end at
 V2-952. V2-550–V2-749 must never be used. Max 10 new rules for this
 part; only 2 are proposed here. Each rule follows the file format:
 `V2-NNN — Check. → Fix. [FAIL|WARN|JUDGE] (source)`.

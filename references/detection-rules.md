@@ -1,4 +1,4 @@
-# V2 detection rules v1 — 928 rules
+# V2 detection rules v1 — 938 rules
 
 Status: v0.4.0 — published 2026-11-30. Built 2026-11-26 from
 `staging/detection-inventory.md` (all 12 skills) + Avinash's own list of
@@ -7,10 +7,10 @@ V2's own words. Learning from the source skills is allowed; their text
 was NOT copied. Sources per rule are tagged for our own tracking only.
 
 License notes (for the record, not for users): unslop CC-BY-4.0,
-impeccable Apache 2.0, hallmark MIT, stop-slop MIT, frontend-design
+impeccable Apache 2.0, theme library MIT, stop-slop MIT, frontend-design
 Apache 2.0, bang-motion MIT, ui-taste Apache 2.0. ui-ux-pro-max has NO
 stated license — its rules are rewritten here, never copied verbatim.
-lemo-opuscar, web-design-guidelines (vercel), motionsites-web-builder,
+lemo-opuscar, web-design-guidelines, motionsites-web-builder,
 ponytail-review have no license in frontmatter — ideas only, fresh words.
 V2 itself ships under MIT.
 
@@ -23,7 +23,7 @@ V2 itself ships under MIT.
   reason is written down.
 - **JUDGE** — needs a human eye or the brief; V2 flags it with the question
   to ask, never auto-fails it.
-- Severity comes from the source skills (hallmark Floor = FAIL, Reflex =
+- Severity comes from the source skills (theme Floor = FAIL, Reflex =
   WARN unless waived; impeccable P0 = FAIL, P1 = WARN).
 - "Brief pins it" means the user explicitly asked for that look. A pinned
   look is never slop — but V2 still notes when the pinned look IS one of
@@ -53,7 +53,7 @@ color or font.
   (Inter, Roboto, Open Sans, Poppins, Lato, system sans) with no reason
   written down. → Name the display face and the reason no other face
   could satisfy; a subject association is never that reason. [WARN]
-  (hallmark 1; impeccable new-work default faces)**
+  (theme 1; impeccable new-work default faces)**
 - **V2-003 — Spacing has no system: values are one-offs, equal things are
   unequal sizes. → One spacing scale (4px base), equal things equal sizes,
   inside gaps smaller than between-group gaps. [FAIL] (unslop pass 1)**
@@ -91,29 +91,29 @@ color or font.
 
 - **V2-010 — Purple-to-blue, purple-to-pink, or cyan-on-dark gradient
   anywhere, including gradient text. → One anchor hue, solid ink. [FAIL]
-  (unslop 1–2; hallmark 2a)**
+  (unslop 1–2; theme 2a)**
 - **V2-011 — Gradient text in any other hue. → Solid ink; weight or a
-  display face for emphasis. [WARN] (hallmark 2b)**
+  display face for emphasis. [WARN] (theme 2b)**
 - **V2-012 — Colored glow, halo, aurora/mesh blob, blurred orb, or
   zero-offset colored glow shadow, especially behind the hero or behind
   text. → Solid/grained surface; depth from lightness steps and shadows
-  with offset and blur. [FAIL] (unslop 3–4; hallmark 29)**
+  with offset and blur. [FAIL] (unslop 3–4; theme 29)**
 - **V2-013 — Pure `#000`/`#fff` (or OKLCH 0%/100%) used as a color outside
   the token block. → Tint toward the anchor hue, chroma ≥0.005. [FAIL]
-  (hallmark 7a)**
+  (theme 7a)**
 - **V2-014 — Zero-chroma (pure grey) neutrals on a page that has an anchor
   hue. → Tint neutrals toward the hue, chroma ≥0.005. [WARN]
-  (hallmark 22)**
+  (theme 22)**
 - **V2-015 — Accent covers more than ~5% of any viewport with no declared
   posture (render: past 8%). → Retreat the accent, or declare the posture
-  in the stamp. [WARN] (hallmark 23)**
+  in the stamp. [WARN] (theme 23)**
 - **V2-016 — A framework's default palette (Tailwind indigo-500,
   violet-600, slate-900 and kin) used as a token or utility. → Mix a color
-  for this page in OKLCH. [WARN] (hallmark 74)**
+  for this page in OKLCH. [WARN] (theme 74)**
 - **V2-017 — The "named look" on a custom build: cream paper (L≥90, hue
   55–105) + high-contrast serif display + terracotta/clay accent (hue
   15–55). → Move one axis: accent first, paper second, display last.
-  [WARN] (hallmark 65)**
+  [WARN] (theme 65)**
 - **V2-018 — Many near-identical tints of one hue for text, or every
   element highlighted so nothing stands out. → Three text roles from one
   neutral ramp; one accent, once or twice per screen. [WARN] (unslop 6–7)**
@@ -136,13 +136,13 @@ color or font.
 - **V2-025 — Text, icon, focus ring or field edge under contrast threshold
   against its computed background (body 4.5:1, large text/icons/rings/edges
   3:1). → Fix the pair; field edges take the muted token. [FAIL]
-  (hallmark 40; ui-ux-pro-max accessibility)**
+  (theme 40; ui-ux-pro-max accessibility)**
 - **V2-026 — Button text within 5% lightness and 0.05 chroma of its fill;
   accent carries text but its ink token is missing; grey text on a colored
-  surface. → Paired ink token for every accent. [FAIL] (hallmark 41)**
+  surface. → Paired ink token for every accent. [FAIL] (theme 41)**
 - **V2-027 — A color or `font-family` literal outside the token block
   (including inline styles and Tailwind arbitrary values). → Lift it into
-  the tokens. [FAIL] (hallmark 48; floor rule 1)**
+  the tokens. [FAIL] (theme 48; floor rule 1)**
 - **V2-028 — Dark mode made by mechanically inverting the light theme. →
   Design elevation and contrast for dark explicitly. [FAIL] (impeccable
   colorize)**
@@ -226,30 +226,30 @@ design-extract V2-1100)
 
 - **V2-040 — Display face is Inter, Roboto, Open Sans, Poppins, Lato or a
   system face. → A display face chosen for this product's character.
-  [WARN] (hallmark 1)**
+  [WARN] (theme 1)**
 - **V2-041 — A system display face (Impact, Arial Black, platform sans)
   as the display voice of an own-world page. → Source and self-host a
   matching face; the closest installed font is a failure, not a fallback.
   [FAIL] (impeccable craft-floor 21)**
 - **V2-042 — Headings at weight 800/900, or more than 3 font weights in
   running use. → Weights 400–500 (600 at most for rare emphasis); ≤3
-  weights total. [WARN] (unslop 9; hallmark F19)**
+  weights total. [WARN] (unslop 9; theme F19)**
 - **V2-043 — More than three font families (display + body + one outlier
-  is the max). → Display, body, one outlier role. [WARN] (hallmark 37)**
+  is the max). → Display, body, one outlier role. [WARN] (theme 37)**
 - **V2-044 — One italic word inside an otherwise roman heading. → A line
-  break, or the whole head set one way. [FAIL] (hallmark 38i; floor
+  break, or the whole head set one way. [FAIL] (theme 38i; floor
   rule 3)**
 - **V2-045 — An italic display system, or one word/phrase in a heading set
   apart by color, weight, highlight or underline (the accented word). →
   Whole head one way; line break; second line at second size. [WARN]
-  (hallmark 38ii–iii)**
+  (theme 38ii–iii)**
 - **V2-046 — Uppercase display head that can wrap with `line-height`
   under 1.0 (1.02–1.08 recommended). → Fix the leading. [FAIL]
-  (hallmark 55a)**
+  (theme 55a)**
 - **V2-047 — Uppercase labels with wide tracking; any label/caption/table
   head/nav link/tag ≤15px set uppercase or small caps, or letter-spaced
   past 0.03em. → Body face, a step smaller, sentence case, untracked.
-  [FAIL] (unslop 10; hallmark 67)**
+  [FAIL] (unslop 10; theme 67)**
 - **V2-048 — Squeezed letters: tracking tighter than the floor for the
   size (floor −0.04em; display ≥40px −0.02em; ≥56px −0.03em), or negative
   tracking on small text. → Respect the floor per size. [WARN] (Avinash,
@@ -261,35 +261,35 @@ design-extract V2-1100)
   motionsites craft; impeccable craft floor)**
 - **V2-050 — Numbers in mixed formats on one screen; display-size figures
   without tabular numerals. → One format, `tabular-nums`. [WARN]
-  (unslop 12; hallmark F6)**
+  (unslop 12; theme F6)**
 - **V2-051 — Italic used for emphasis; emphasis by injecting a serif word
   into a sans headline (or vice versa). → Color or weight of the same
   typeface. [WARN] (unslop 14; ui-taste law 7)**
 - **V2-052 — Monospace as costume: mono on labels, captions, meta rows,
   table heads or small type when the content is not code, a figure or a
   measurement. → Labels in the body face, a step smaller, normal case.
-  [WARN] (hallmark 64; impeccable craft-floor 20; frontend-design
+  [WARN] (theme 64; impeccable craft-floor 20; frontend-design
   template chrome)**
 - **V2-053 — Running prose `max-width` outside 45–75ch (target 65ch), or
   rendered lines of ~88 chars or more over three lines. → `max-width:
-  65ch`. [WARN] (hallmark 25)**
+  65ch`. [WARN] (theme 25)**
 - **V2-054 — Body text under 16px; running text under 12px, functional
   text under 11px, multi-line prose leaded under 1.3. → Body 16px at
-  1.5–1.65. [FAIL] (hallmark 75; floor build rules)**
+  1.5–1.65. [FAIL] (theme 75; floor build rules)**
 - **V2-055 — Display text with no `text-wrap: balance`; body copy with no
   `text-wrap: pretty`; a paragraph leaving one word on its last line, or a
   2–3 line head ending on a stub. → Balance heads, pretty body. [WARN]
-  (hallmark F3, F26; web-design-guidelines typography)**
+  (theme F3, F26; web-design-guidelines typography)**
 - **V2-056 — Straight quotes in prose, `...` for an ellipsis, justified
   text without `hyphens: auto`. → Curly quotes, `…`, `hyphens: auto`
-  with justification. [WARN] (hallmark F1, F2, F22;
+  with justification. [WARN] (theme F1, F2, F22;
   web-design-guidelines)**
 - **V2-057 — A heading level skipped; no `lang`, `<title>` or meta
   description. → Hierarchical heads; document metadata present. [WARN]
-  (hallmark F21, F23)**
+  (theme F21, F23)**
 - **V2-058 — Text in a sliver at 1440 (under ~16 chars wide over ≥4
   lines); a text block squeezed at any width. → Widen the measure.
-  [WARN] (hallmark F17)**
+  [WARN] (theme F17)**
 - **V2-059 — Instrument Serif (or any one serif) used as the default AI
   serif with no reason. → Flag as a default-face signal; a reason no other
   face could satisfy is required to keep it. [WARN] (Avinash, 2026-11-26 —
@@ -319,63 +319,63 @@ V2-1067–V2-1068; design-extract V2-1101)
 
 - **V2-070 — Spacing values off the 4px scale (`mt-[13px]`, `py-[11px]`);
   raw `padding`/`margin`/`gap` lengths where a `--space-*` token exists.
-  → The scale; the token. [FAIL] (unslop pass 1; hallmark 24a)**
+  → The scale; the token. [FAIL] (unslop pass 1; theme 24a)**
 - **V2-071 — Rows in one list with different heights/gaps; sibling cards
   with uneven padding; groups closer to neighbors than to their own items.
   → One height, one gap, one padding; inside < between. [WARN]
   (unslop 21–24)**
 - **V2-072 — Horizontal scroll at any width 320–1920; `overflow-x` missing
   on `html`/`body`; `100vw` widths. → `overflow-x: clip` on both,
-  `width: 100%`. [FAIL] (hallmark 34; floor rule 4)**
+  `width: 100%`. [FAIL] (theme 34; floor rule 4)**
 - **V2-073 — Image-bearing grid track on bare `1fr`; display head without
   `overflow-wrap: break-word; min-width: 0`. → `minmax(0, 1fr)`;
-  `break-word`, never `anywhere`. [FAIL] (hallmark 50; floor rule 5)**
+  `break-word`, never `anywhere`. [FAIL] (theme 50; floor rule 5)**
 - **V2-074 — Hero sized in `vh`; hero ≥92dvh with no stamped posture; hero
   content not all visible at 1280×800 without scrolling (headline, lede,
   primary action, visual focal point). → `dvh`/`svh`; pull the display
-  clamp down, tighten leading, two-line lede. [FAIL] (hallmark 6a, 44b)**
+  clamp down, tighten leading, two-line lede. [FAIL] (theme 6a, 44b)**
 - **V2-075 — At 1920×1080 the container has no `max-width`, gutters under
   120px, a grid gains columns, or the hero no longer fits. → Cap 1360–1520
-  and center; hold column counts. [FAIL] (hallmark 44d; floor rule 14)**
+  and center; hold column counts. [FAIL] (theme 44d; floor rule 14)**
 - **V2-076 — A gap under 120px between sections at 1440 (64px where the
   paper changes), or every gap the same. → 120px at least, varied.
-  [WARN] (hallmark 59)**
+  [WARN] (theme 59)**
 - **V2-077 — The crowded head: ≥2 h2–h4 nearer what precedes them than
   what they head. → At least twice the space above a head as below it.
-  [WARN] (hallmark 71)**
+  [WARN] (theme 71)**
 - **V2-078 — The cramped box: text in a filled/side-bordered box closer
   than max(8px, 0.5em) to its sides or max(4px, 0.3em) to top/bottom, or
   running text within 8px of a phone's edge. → Pad the box; a 16px gutter.
-  [WARN] (hallmark 72)**
+  [WARN] (theme 72)**
 - **V2-079 — The thin section: below the hero, a body spanning under ¾ of
   the container at 1440 that is not a statement, or a section with no mass
   (no visual 300px tall, no set of three across, no list/table of three
   rows, no statement at section size). → Widen, add a visual, set a
-  statement, or merge. [WARN] (hallmark 77)**
+  statement, or merge. [WARN] (theme 77)**
 - **V2-080 — Section heads too small: median `h2` below the hero renders
   under 40px at 1440. → `h2` at the section size token. [WARN]
-  (hallmark 78)**
+  (theme 78)**
 - **V2-081 — The dead band: at 1440×900, >160px of nothing between the
   hero's lowest content and the fold or the hero's foot. → Center content
-  and grow visual/head; never fill with copy. [WARN] (hallmark 79)**
+  and grow visual/head; never fill with copy. [WARN] (theme 79)**
 - **V2-082 — Two `position: sticky; top: 0` elements. → Second gets
-  `top: var(--banner-height)`. [FAIL] (hallmark 56)**
+  `top: var(--banner-height)`. [FAIL] (theme 56)**
 - **V2-083 — CSS-only radio tabs at `position: absolute; top: 0` with no JS
   guard (page jumps on every click). → Radios in flow at zero size, or a
-  handler with `preventScroll`. [FAIL] (hallmark 53)**
+  handler with `preventScroll`. [FAIL] (theme 53)**
 - **V2-084 — A border on every box: every container carries a visible
   border, grouping done by borders instead of space. → Group with spacing
   and alignment first; borders only where they clarify. [WARN] (Avinash,
-  2026-11-26 — V2-original; hallmark 3; ui-taste operate)**
+  2026-11-26 — V2-original; theme 3; ui-taste operate)**
 - **V2-085 — Dividers on everything: a divider between every item/section
   with no other separation logic. → Vary separation (space, rules, color);
   a divider must earn its place. [WARN] (Avinash, 2026-11-26 —
-  V2-original; hallmark 9)**
+  V2-original; theme 9)**
 - **V2-086 — Same repetitive layout: every product the same layout/type/
   palette; the AI template (hero, three features, call to action, footer);
   same section compositions in the same order as a logged build. → Build
   differently; change a composition or the order. [FAIL] (unslop 78;
-  hallmark 8, 32)**
+  theme 8, 32)**
 - **V2-087 — One idea per first screen violated: cards, stat grids or icon
   stacks in the first viewport when they are not the concept. → Mark +
   nav + one headline + one sub + 1–2 CTAs + one media plane. [WARN]
@@ -383,12 +383,12 @@ V2-1067–V2-1068; design-extract V2-1101)
 - **V2-088 — Text and subject collide: headline sits on the busy part of
   the image/video. → Move the media (object-position, oversize 110–120%,
   translate) before shrinking the text. [FAIL] (motionsites craft;
-  hallmark 73)**
+  theme 73)**
 - **V2-089 — A grid/wrapping row leaves one item alone on its last row
-  under a fuller row. → Rebalance the row. [WARN] (hallmark F20)**
+  under a fuller row. → Rebalance the row. [WARN] (theme F20)**
 - **V2-090 — Content a phone never gets: ~40 words or more shown at 1440
   and hidden at 375, or a table opening with ≥2 columns off-screen. →
-  Same content at every width, reflowed. [WARN] (hallmark F25)**
+  Same content at every width, reflowed. [WARN] (theme F25)**
 
 
 ### Screens, edges, headings, splits & stacking (taste-skill
@@ -430,18 +430,18 @@ V2-1069–V2-1072; design-extract V2-1102–V2-1103)
 ## Part E — Components & chrome (cards, buttons, nav, footer)
 
 - **V2-100 — A card inside a card. → One containment layer. [FAIL]
-  (hallmark 4; floor rule 11; impeccable craft-floor 10)**
+  (theme 4; floor rule 11; impeccable craft-floor 10)**
 - **V2-101 — Three equal columns of icon-above-heading tiles; an icon in a
   rounded tile above a heading; a thick colored side stripe on a card. →
   Vary widths/heights, inline icons, hairline or no border. [WARN]
-  (hallmark 3)**
+  (theme 3)**
 - **V2-102 — Same-size icon + heading + text cards as the page structure;
   equal-width same-content cards. → One main element biggest, rest smaller
   and different in kind. [FAIL] (impeccable craft-floor 10; unslop 38)**
 - **V2-103 — Three icon cards in a row as the feature section (the template
   frame). → Replace the point list with a visual: one feature demoed,
   words changing, object transforming. [FAIL] (Avinash, 2026-11-26;
-  hallmark 3; bang-motion template frame)**
+  theme 3; bang-motion template frame)**
 - **V2-104 — Squircle buttons: the iOS-style superellipse shape used as the
   default button everywhere. → A radius from the page's own shape scale,
   stated as a rule; squircle only when the brand owns it. [WARN]
@@ -456,20 +456,20 @@ V2-1069–V2-1072; design-extract V2-1102–V2-1103)
 - **V2-107 — Buttons: more than one filled-primary button recipe on a page,
   or two filled buttons side by side; a button label or primary nav link
   wrapping at any width 320–1920. → One primary style; shorten labels;
-  `white-space: nowrap`. [FAIL] (hallmark F4, 49a)**
+  `white-space: nowrap`. [FAIL] (theme F4, 49a)**
 - **V2-108 — Arrows on every button: an arrow glued to link/button text
   (`Learn more →`) repeated across the page. → A verb as the label; one
   arrow as a designed detail at most. [WARN] (Avinash, 2026-11-26;
-  hallmark 63)**
+  theme 63)**
 - **V2-109 — Pills above the headline: a pill badge (`✨ Introducing X
   2.0`), a BETA pill, or a version badge in the hero. → Remove, or one
-  quiet text link if it is real news. [FAIL] (unslop 41; hallmark 66)**
+  quiet text link if it is real news. [FAIL] (unslop 41; theme 66)**
 - **V2-110 — `PRO`, `New ✨`, `Beta 🚀` badges everywhere; glowing pills
   for counts, plans, shortcuts, status. → Quiet mono text, or one quiet
   text badge. [WARN] (unslop 32–33)**
 - **V2-111 — Emoji standing in for an icon; emoji in UI chrome (0
   allowed); two icon libraries on one page. → One icon library, custom
-  SVG, or typography. [FAIL] (hallmark 30a–b; unslop 15–16; ui-taste
+  SVG, or typography. [FAIL] (theme 30a–b; unslop 15–16; ui-taste
   law 5)**
 - **V2-112 — Sparkle ✨ for anything AI; logo as gradient tile + sparkle +
   gradient wordmark; glossy orb / gradient ball as logo mark. → Plain
@@ -481,7 +481,7 @@ V2-1069–V2-1072; design-extract V2-1102–V2-1103)
 - **V2-114 — The AI nav (wordmark left, inline links, button right,
   hairline under) or the AI footer (four link columns, social row,
   copyright) with no decision behind it. → Decide it and name it, or build
-  another shape. [WARN] (hallmark 42)**
+  another shape. [WARN] (theme 42)**
 - **V2-115 — Code breadcrumbs: breadcrumb trails rendered like code paths
   (`home / products / item` in mono font with slashes). → Breadcrumbs in
   the body face, sentence case, as navigation — never as a code artifact.
@@ -496,33 +496,33 @@ V2-1069–V2-1072; design-extract V2-1102–V2-1103)
 - **V2-118 — The fake product: a built mock of a product that exists and
   could be reached, or a drawn interface where a screenshot belonged. →
   Run it, put it in a telling state, capture the real thing. [WARN]
-  (hallmark 84)**
+  (theme 84)**
 - **V2-119 — A hand-drawn browser bar (traffic lights, URL pill) or OS
   window title bar; a phone, laptop, terminal or editor frame as
   decoration. → A real screenshot in a `<figure>`, or no chrome; one frame
-  or none, real content inside. [FAIL] (hallmark 47a–b)**
+  or none, real content inside. [FAIL] (theme 47a–b)**
 - **V2-120 — Imitation material: hero "product UI" of styled divs, a
   many-vertex `clip-path` standing in for a photo's edge, CSS bevels
   faking a physical object, a decorative grid/stripe background with
   nothing under it. → Product built inside a slot, a real asset, or
-  nothing. [WARN] (hallmark 47c)**
+  nothing. [WARN] (theme 47c)**
 - **V2-121 — The wireframe page: >5 empty `data-slot`s on one page, or ≥4
   in one row; a slot rendering under 40px; a gradient block ≥300×200px
   showing nothing but its wash. → Set the set in type; a slot that stays
-  holds a library photo or the product. [WARN] (hallmark 68, 81, F18)**
+  holds a library photo or the product. [WARN] (theme 68, 81, F18)**
 - **V2-122 — The counting device: ≥24 identical marks (ticks, dots, bars,
   squares) standing for a quantity. → Set the number in type. [WARN]
-  (hallmark 82)**
+  (theme 82)**
 - **V2-123 — The photo wall: below the hero, photographs cover more than
   ~a third of the page. → Keep the strongest pictures, set big. [WARN]
-  (hallmark 83)**
+  (theme 83)**
 - **V2-124 — The stock close: last section before footer, or footer, is an
   email sign-up on a page whose job is not a mailing list. → End on what
-  the visitor came to do. [WARN] (hallmark 85)**
+  the visitor came to do. [WARN] (theme 85)**
 - **V2-125 — The fake send: a form that prints success ("Sent", "Reserved",
   "You're on the list") with no request behind it. → No success state
   until the form is wired; the handoff names the endpoint. [FAIL]
-  (hallmark 70)**
+  (theme 70)**
 - **V2-126 — Charts with rainbow bars, glowing bars, pill bars, uppercase
   day labels; every chart in several shades of the accent; sparklines or
   mini bars on every stat card. → One or two series, muted grid, mono
@@ -538,10 +538,10 @@ V2-1069–V2-1072; design-extract V2-1102–V2-1103)
 - **V2-129 — States missing: a control without hover, disabled, loading,
   error, empty, success behavior; a form that validates nowhere near the
   field. → All eight states; errors inline, first error focused. [FAIL]
-  (ui-taste law 8; hallmark 26b, 39a; impeccable polish)**
+  (ui-taste law 8; theme 26b, 39a; impeccable polish)**
 - **V2-130 — Focus: no `:focus-visible`, a ring under 3:1, a ring that
   fades in, an outline removed with nothing in its place. → Instant ring
-  at 3:1 or better. [FAIL] (hallmark 15, 26a; floor rule 6)**
+  at 3:1 or better. [FAIL] (theme 15, 26a; floor rule 6)**
 
 
 ### Actions, icons, headers & recipes (taste-skill V2-1073–V2-1075;
@@ -621,16 +621,16 @@ V2-1076–V2-1081)
 
 - **V2-140 — Headline that fits any product ("Supercharge your workflow
   with AI"); copy that says nothing specific. → Say what the product does
-  for whom, in its own nouns. [FAIL] (unslop 42; hallmark 19)**
+  for whom, in its own nouns. [FAIL] (unslop 42; theme 19)**
 - **V2-141 — Hype words: supercharge, seamless, unlock, magic,
   revolutionize, empower, elevate, effortless, unleash, next-generation,
   world-class, best-in-class, industry-leading, mission-critical,
   future-proof. → What the thing actually does. [FAIL] (unslop 29;
-  hallmark 19; stop-slop jargon)**
+  theme 19; stop-slop jargon)**
 - **V2-142 — Made-up stats: invented metrics, testimonials, logo walls,
   case-study counts, fake-looking data (`$123,456`, `[X]`, `Trusted by
   10,000+ teams`, `99.9%`, `N× faster`). → The user's real number, a text
-  slot, or nothing. [FAIL] (hallmark 46a; unslop 31, 47)**
+  slot, or nothing. [FAIL] (theme 46a; unslop 31, 47)**
 - **V2-143 — Greeting headlines ("Welcome back, Damir! 👋"); exclamation
   marks and `!!`; changes without a reference (`+12%!!`). → Page/period as
   title; `+12% vs last month`. [FAIL] (unslop 25–27)**
@@ -661,13 +661,13 @@ V2-1076–V2-1081)
   platform."); placeholder names (Jane Doe), startup clichés (Acme,
   Nexus), stock second actions (Learn more, Get started, Book a demo),
   stock footer lines. → Commas/periods; say what the product does.
-  [WARN] (stop-slop; hallmark 19)**
+  [WARN] (stop-slop; theme 19)**
 - **V2-151 — The word "quiet" as a trust claim ("quietly trusted by"). →
-  Say who trusts it, with a source, or remove it. [WARN] (hallmark 19;
+  Say who trusts it, with a source, or remove it. [WARN] (theme 19;
   Avinash, 2026-11-26)**
 - **V2-152 — One fact (price, time, date, count) printed in ≥4 sections,
   or a section's last line restating its heading. → Say each fact once,
-  where it does work. [WARN] (hallmark 69)**
+  where it does work. [WARN] (theme 69)**
 - **V2-153 — Wordy placeholders ("Search anything..."); vague declaratives
   ("The reasons are structural", "The implications are significant"). →
   "Search"; name the specific thing. [WARN] (unslop 28; stop-slop)**
@@ -677,7 +677,7 @@ V2-1076–V2-1081)
 - **V2-155 — Headline 3–9 words over 2–3 lines violated by a wall of
   headline text; sub longer than 1–2 sentences / 15–30 words; CTA not
   verb-first in 2–3 words. → Short, specific, believable. [WARN]
-  (motionsites copy; hallmark build rules)**
+  (motionsites copy; theme build rules)**
 - **V2-156 — Invisible characters in page text: zero-width spaces, word
   joiners, soft hyphens, BOM, any other Unicode format character. →
   Delete them; a keyboard never types one. [FAIL] (ig-human humanize.py
@@ -694,7 +694,7 @@ V2-1076–V2-1081)
 - **V2-991 — Template block shipped with its demo copy or placeholder
   text still in place. → Replace every line of demo copy with the
   product's own words before shipping; placeholder text is not content.
-  [WARN] (watermelon-ui; checked against Part F — no existing rule
+  [WARN] (component-lib; checked against Part F — no existing rule
   covers shipped demo copy; V2-153/V2-683/V2-743 cover placeholders as
   labels only)**
 
@@ -723,7 +723,7 @@ V2-1076–V2-1081)
 
 
 ### Hero, hover, loops, beats, carousels & counts (taste-skill
-V2-1082–V2-1087; react-bits V2-1121)
+V2-1082–V2-1087; animated-backgrounds V2-1121)
 
 - **V2-1082 — The hero enters more than once, or never settles, or
   a loader or gate hides words before they can be read. → The hero
@@ -760,7 +760,7 @@ V2-1082–V2-1087; react-bits V2-1121)
   glow, trail, fluid, spark burst — sitting on top of the page and
   intercepting clicks meant for what is underneath. → The overlay
   is `pointer-events: none`; decoration never takes a click.
-  [WARN] (react-bits)**
+  [WARN] (animated-backgrounds)**
 
 ---
 
@@ -768,7 +768,7 @@ V2-1082–V2-1087; react-bits V2-1121)
 
 - **V2-160 — `transition: all`; animating `width`, `height`, `top`,
   `left`, margins or padding. → List the properties; `transform` and
-  `opacity` only. [FAIL] (hallmark 10a–b; unslop 60; floor rule 2)**
+  `opacity` only. [FAIL] (theme 10a–b; unslop 60; floor rule 2)**
 - **V2-161 — Section fading on scroll: the same fade-and-rise / scroll
   reveal applied to more than one section, or to a section's heading and
   body as a unit. → ONE load entrance on the page (the hero, at load,
@@ -788,12 +788,12 @@ V2-1082–V2-1087; react-bits V2-1121)
   headlines). → Static. [FAIL] (unslop 55, 59)**
 - **V2-163 — Bounce or overshoot easing on UI state; bouncy springs on
   simple UI. → Exponential ease-out (one curve,
-  `cubic-bezier(0.22, 1, 0.36, 1)`). [WARN] (hallmark 12; unslop 57)**
+  `cubic-bezier(0.22, 1, 0.36, 1)`). [WARN] (theme 12; unslop 57)**
 - **V2-164 — Hover effects: same lift/scale on every card, >1 effect on
   one element, image scaling/rotating on hover, hover on a non-interactive
   element, hover motion that moves a neighbor or takes its pointer target.
   → One signal per element, on the container; hovered element stays put,
-  a child carries the motion. [WARN] (hallmark 11; impeccable animate)**
+  a child carries the motion. [WARN] (theme 11; impeccable animate)**
 - **V2-165 — Durations off the tokens: hover/press 120–180ms, menus
   160–220ms, entrances 300–500ms, routine state change 150–300ms; exit
   slower than entrance. → Token durations; exit faster than entrance.
@@ -801,13 +801,13 @@ V2-1082–V2-1087; react-bits V2-1121)
 - **V2-166 — No `prefers-reduced-motion: reduce` fallback on any keyframe
   or transform transition; content hidden at rest depending on JS to show
   it. → Visible by default; reduced-motion path with an intentional
-  alternative. [FAIL] (hallmark 27, 62; floor rule 7)**
+  alternative. [FAIL] (theme 27, 62; floor rule 7)**
 - **V2-167 — Auto-rotating content with no pause on hover and focus; video
   autoplaying without `muted`; autoplay motion past 5 seconds with no
   pause control. → Pause on hover/focus + visible pause control;
-  `autoplay muted loop playsinline`. [FAIL] (hallmark 18, 28a)**
+  `autoplay muted loop playsinline`. [FAIL] (theme 18, 28a)**
 - **V2-168 — Tooltip focus delay equal to hover delay. → Hover 800–1000ms,
-  focus 0. [FAIL] (hallmark 17)**
+  focus 0. [FAIL] (theme 17)**
 - **V2-169 — Ken Burns (scale 1.0→1.05 on a photo) as the only motion; a
   still background with only text fading/sliding over it. → Background
   motion language from the style brief; scenes change because the world or
@@ -831,7 +831,7 @@ V2-1082–V2-1087; react-bits V2-1121)
   (bang-motion workflow)**
 - **V2-174 — A celebratory toast for an effect the user already sees;
   waiting faked with a flourish; sound without consent. → Silent success;
-  truthful progress; no sound without opt-in. [WARN] (hallmark 16;
+  truthful progress; no sound without opt-in. [WARN] (theme 16;
   impeccable delight)**
 - **V2-175 — Motion that is not the product's: parallax layers, scroll
   reveals, hover lifts used as the focal moment. → The focal moment must
@@ -872,12 +872,12 @@ agent checks, listed in the deep-scan report and in
   parent by 20–60ms, or use a spring with a small overshoot (damping
   ratio about 0.7–0.85). [JUDGE] (ux-motion 4)**
 - **V2-959 — Slow in, slow out: linear easing on a move that is not a
-  spinner, progress bar or marquee; or the wrong easing direction
+  spinner, progress bar, marquee or continuous loop; or the wrong easing direction
   (ease-in on entry, ease-out on exit). → Ease-out for entering
   (`cubic-bezier(0.16, 1, 0.3, 1)`), ease-in for leaving
   (`cubic-bezier(0.7, 0, 0.84, 0)`), ease-in-out for moving across the
   screen (`cubic-bezier(0.65, 0, 0.35, 1)`). Linear only for spinners,
-  progress bars and marquees. [WARN] (ux-motion 5; V2-163 sets the
+  progress bars, marquees and continuous loops. [WARN] (ux-motion 5; V2-163 sets the
   default curve)**
 - **V2-960 — Moving in arcs: a diagonal move that travels in a straight
   line. → Animate x and y with different easings (ease-out on one axis,
@@ -966,13 +966,15 @@ agent checks, listed in the deep-scan report and in
   motion stays V2-166: swap movement for a quick fade or no animation
   when `prefers-reduced-motion` is set. [WARN] (ux-motion 20)**
 
-## Part G3 — Motion libraries (motion-primitives, animejs, react-bits)
+## Part G3 — Motion libraries (motion-primitives, animejs, animated-components, animated-backgrounds)
 
-Motion rules from two free libraries Avinash supplied 2026-11-26
-(Motion Primitives MIT, Anime.js MIT). Written fresh in V2's own words;
-the libraries' code is never copied into the repo — a project installs
-the library it needs. These extend Part G2; the other 18 G2 principles
-stay agent checks, and so do these 11.
+Motion rules from the free libraries Avinash supplied 2026-11-26
+(Motion Primitives MIT, Anime.js MIT), plus the animated-component
+rules (V2-1001–V2-1007) and the animated-background rule (V2-1122),
+recorded from the component libraries. Written fresh in V2's own
+words; the libraries' code is never copied into the repo — a project
+installs the library it needs. These extend Part G2; the other 18 G2
+principles stay agent checks, and so do these.
 
 - **V2-975 — Dialog or popover that opens with a plain fade and no
   morph from its trigger; the panel appears without any shared size or
@@ -1031,46 +1033,46 @@ stay agent checks, and so do these 11.
 - **V2-1001 — Two or more ambient glow backgrounds stacked on one
   surface (aurora + beams + grid + noise on the same hero). → One
   ambient background per surface; pick the one that serves the
-  content and drop the rest. [WARN] (aceternity; V2-012 already fails
+  content and drop the rest. [WARN] (animated-components; V2-012 already fails
   each glow on its own — this is the stack)**
 - **V2-1002 — Headline words that start invisible (opacity-0 or
   blurred) and only appear when a JS animation runs. → The real copy
   must be readable without the animation; animate from visible, never
-  from nothing. [WARN] (aceternity; V2-999 typing on every visit and
+  from nothing. [WARN] (animated-components; V2-999 typing on every visit and
   V2-161 generic entrances — this is the first-load version)**
 - **V2-1003 — 3D tilt card whose depth and elevation only appear on
   pointer hover, with no focus state. → The tilt must also answer to
-  keyboard focus, or the card stays static. [WARN] (aceternity;
+  keyboard focus, or the card stays static. [WARN] (animated-components;
   V2-964 tilt/depth, V2-980 keyboard paths)**
 - **V2-1004 — Infinite loop of content cards (testimonials, logos)
   with no pause control. → Pause on hover and focus, plus a visible
-  pause button. [WARN] (aceternity; V2-624 auto carousels, V2-977
+  pause button. [WARN] (animated-components; V2-624 auto carousels, V2-977
   marquee duplication — the missing piece is the pause)**
 - **V2-1005 — Animated or moving gradient border on a button or card.
   → A static border in one colour; the gradient may not travel.
-  [WARN] (aceternity; V2-010 gradient, V2-162 looping motion — the
+  [WARN] (animated-components; V2-010 gradient, V2-162 looping motion — the
   moving border itself is new)**
 - **V2-1006 — Scroll-linked hero that keeps its content hidden until
   the user scrolls through the whole animation. → The content is
   readable without scrolling the animation; the scroll may enhance
-  it, never gate it. [WARN] (aceternity; V2-984 scroll traps — this is
+  it, never gate it. [WARN] (animated-components; V2-984 scroll traps — this is
   the hold, not the trap)**
 - **V2-1007 — Card content (text, price, CTA) that only reveals on
   hover, with no focus or tap equivalent. → Real content is visible
   by default or on focus too; hover may only reveal decoration.
-  [WARN] (aceternity; V2-164 hover abuse, V2-980 keyboard paths —
+  [WARN] (animated-components; V2-164 hover abuse, V2-980 keyboard paths —
   this is content, not decoration, hidden from keyboard and touch
   users)**
 
 
-### Cycling text (react-bits, V2-1122)
+### Cycling text (animated-backgrounds, V2-1122)
 
 - **V2-1122 — Rotating or cycling text (phrases swapping in one
   slot) that exposes every phrase to assistive tech, or none of
   them, so a screen reader hears the text two or three times or
   never. → The animated copies are `aria-hidden` and one
   plain-text copy of the current phrase sits beside them for
-  assistive tech, so it is heard once. [WARN] (react-bits)**
+  assistive tech, so it is heard once. [WARN] (animated-backgrounds)**
 
 ---
 
@@ -1084,10 +1086,10 @@ stay agent checks, and so do these 11.
   object/plant/animal/person/product/building/landscape/scene past icon
   size. → A photograph, the product built, or type at scale. (Legal: a
   chart, map or diagram of real data/system, named as one.) [WARN]
-  (hallmark 80)**
+  (theme 80)**
 - **V2-182 — A diagram nobody asked for: a decorative diagram with no real
   data behind it. → If the data is real, name it and show the source; if
-  not, remove the diagram. [WARN] (Avinash, 2026-11-26; hallmark 80)**
+  not, remove the diagram. [WARN] (Avinash, 2026-11-26; theme 80)**
 - **V2-183 — Text, fake buttons or a fake logo baked into an image; an
   image that does not blend (hard edge, different black). → Real text in
   the page; background matched to the page, soft mask at edges. [WARN]
@@ -1095,15 +1097,15 @@ stay agent checks, and so do these 11.
 - **V2-184 — A visual on every section; stock robots, glowing brains,
   circuit lines for AI; a stock-site URL as an image source. → One visual
   where it helps, usually hero only; real photo or product. [WARN]
-  (unslop 51, 54; hallmark 76)**
+  (unslop 51, 54; theme 76)**
 - **V2-185 — Broken image (`<img>` with no/empty/`#` src, or one that does
   not load); a library photo with no credit; a paid stock photo; a
   fake-human avatar hotlink (i.pravatar.cc, dicebear, randomuser.me,
   thispersondoesnotexist, ui-avatars). → The real file, credited; real
-  people, real photos. [FAIL] (hallmark 76, F9)**
+  people, real photos. [FAIL] (theme 76, F9)**
 - **V2-186 — Decorative `<svg>`, `<canvas>` or CSS-art with neither
   `aria-hidden="true"` nor a label. → Hide it or name it. [FAIL]
-  (hallmark 33)**
+  (theme 33)**
 - **V2-187 — `<img>` with no explicit `width` and `height` (layout shift);
   below-fold images not lazy-loaded; LCP image without priority. → Sizes
   set; lazy below fold; priority above. [WARN] (web-design-guidelines)**
@@ -1155,23 +1157,23 @@ stay agent checks, and so do these 11.
 
 - **V2-200 — An eyebrow/kicker above a heading, in any geometry (stacked,
   beside, pill, ordinal, category tag over a card, `TRUSTED BY` over
-  logos). → Open the section another way. [FAIL] (hallmark 54; impeccable
+  logos). → Open the section another way. [FAIL] (theme 54; impeccable
   craft-floor 12 — no brief earns it back; unslop)**
 - **V2-201 — Middle-dot-joined meta strings (`A · B · C`); an arrow glued
   to link/button text; decorative status dots before labels; `WORD -
   fragment` labels. → Line breaks, columns, hairlines; a verb as the
-  label. [FAIL] (hallmark 63; frontend-design template chrome)**
+  label. [FAIL] (theme 63; frontend-design template chrome)**
 - **V2-202 — Decoration text: rotated vertical text with nothing to say,
   scroll cues, a version badge or `BETA` pill in the hero, a weather/locale
   strip, a mono-caps strip under the hero, a `01 / 4` count on tiles. →
   Delete it; a lost fact becomes a caption or footer line. [WARN]
-  (hallmark 66)**
+  (theme 66)**
 - **V2-203 — Template punctuation in meta: two or more middle dots per
   text element; `^[A-Z]{3,} - \S` labels under 60 chars. → See V2-201.
-  [WARN] (hallmark 63)**
+  [WARN] (theme 63)**
 - **V2-204 — Eyebrow led by a 32px hairline or 6px dot as a section opener
   (the "editorial eyebrow" dressed up). → Same as V2-200: no eyebrow in
-  any geometry. [FAIL] (motionsites micro-labels vs hallmark 54 — V2
+  any geometry. [FAIL] (motionsites micro-labels vs theme 54 — V2
   sides with the ban)**
 - **V2-205 — Section numbers (01/02/03) where the sequence carries no
   information the reader needs. → Remove; numbers only when the order
@@ -1232,7 +1234,7 @@ checked — agent checks (identity, taste, live-link hover, mobile
 375px) can lower it further. Decided 2026-12-01: V2-300 −15 total;
 Part A FAIL → score 0; grade bands 90 / 75 / 50.
 
-What the sources offer, for the discussion: hallmark (FAIL/REFLEX/WAIVED/
+What the sources offer, for the discussion: theme library (FAIL/REFLEX/WAIVED/
 WARN/ANSWERED/NOTE; nothing ships with an open FAIL or REFLEX); impeccable
 (Nielsen 0–4 × 10 = /40; audit 0–4 × 5 = /20; P0–P3); stop-slop (five
 dimensions 1–10, revise below 35/50); motionsites (ten 1–10 scores, target
@@ -1240,32 +1242,32 @@ average ≥8 with no score under 7); ui-taste (P0–P3 + 0–4 per dimension).
 
 ## Source map (which skill each part came from)
 
-- Part A: V2-original (Avinash) + impeccable + frontend-design + hallmark.
-- Part B: unslop, hallmark, ui-taste, impeccable, motionsites.
+- Part A: V2-original (Avinash) + impeccable + frontend-design + theme library.
+- Part B: unslop, theme library, ui-taste, impeccable, motionsites.
 - Part B (V2-1014–V2-1019): nngroup (article — teachings paraphrased,
   no text copied).
 - Part B (V2-1064): Avinash-original (exact colour — code, photo, or
   name — reproduced exactly, 2026-11-27).
-- Part C: hallmark, unslop, impeccable, Avinash-originals (V2-048, 049, 059).
-- Part D: hallmark, unslop, motionsites, Avinash-originals (V2-084, 085).
-- Part E: hallmark, unslop, impeccable, ui-taste, bang-motion, Avinash
+- Part C: theme library, unslop, impeccable, Avinash-originals (V2-048, 049, 059).
+- Part D: theme library, unslop, motionsites, Avinash-originals (V2-084, 085).
+- Part E: theme library, unslop, impeccable, ui-taste, bang-motion, Avinash
   (V2-103, 104, 108, 115, 300).
-- Part F: unslop, hallmark, stop-slop, motionsites, Avinash (V2-145, 151).
-- Part G: hallmark, unslop, impeccable, bang-motion, Avinash (V2-161).
+- Part F: unslop, theme library, stop-slop, motionsites, Avinash (V2-145, 151).
+- Part G: theme library, unslop, impeccable, bang-motion, Avinash (V2-161).
   Part G2 (V2-955–V2-974): ux-motion (user-supplied 2026-11-26, no
   license stated — principles paraphrased, source text not copied).
-- Part H: unslop, hallmark, web-design-guidelines, motionsites, Avinash
+- Part H: unslop, theme library, web-design-guidelines, motionsites, Avinash
   (V2-182).
-- Part I: hallmark, impeccable, frontend-design, motionsites.
+- Part I: theme library, impeccable, frontend-design, motionsites.
 - Part J: Avinash only.
 - Part G3 (V2-975–V2-985): motion-primitives (MIT), animejs (MIT).
-- Part G3 (V2-1001–V2-1007): aceternity (Aceternity License,
+- Part G3 (V2-1001–V2-1007): animated-components (proprietary license,
   proprietary — rules only, never code). Part M charts (V2-1008):
-  aceternity. Part N (V2-1009): aceternity.
+  animated-components. Part N (V2-1009): animated-components.
 - Part M charts (V2-986–V2-990): echarts (Apache-2.0).
-- Part M landing flow (V2-1010–V2-1013): land-book (gallery — patterns
+- Part M landing flow (V2-1010–V2-1013): landing-gallery (gallery — patterns
   only, no code taken).
-- Part F (V2-991) and Part O (V2-992): watermelon-ui (MIT).
+- Part F (V2-991) and Part O (V2-992): component-lib (MIT).
 - Part O 3D embeds (V2-1020–V2-1026): spline (runtime/viewer
   proprietary — install via npm/CDN, never repackage; scenes under
   Spline's Standard Commercial License / CC BY 4.0 — always credit).
@@ -1291,7 +1293,7 @@ average ≥8 with no score under 7); ui-taste (P0–P3 + 0–4 per dimension).
   V2 theme specs are written, not a detection rule).
 
 
-### 2026-11-27 round (taste-skill, design-extract, react-bits)
+### 2026-11-27 round (taste-skill, design-extract, animated-backgrounds)
 
 - Part A (V2-1099): design-extract (DNA outlier — needs a corpus).
 - Part B (V2-1065–V2-1066, V2-1100): taste-skill (violet ban,
@@ -1305,11 +1307,11 @@ average ≥8 with no score under 7); ui-taste (P0–P3 + 0–4 per dimension).
 - Part F (V2-1076–V2-1081): taste-skill (h1 + fact, word budgets,
   copy devices, heading nouns, contact honesty, assumed facts).
 - Part G (V2-1082–V2-1087, V2-1121): taste-skill (hero, hover,
-  loops, beats, carousels, counts) + react-bits (pointer-events).
-- Part G3 (V2-1122): react-bits (cycling text).
+  loops, beats, carousels, counts) + animated-backgrounds (pointer-events).
+- Part G3 (V2-1122): animated-backgrounds (cycling text).
 - Part H (V2-1088–V2-1093): taste-skill (captions, stock pass-off,
   product whole, repeated views, swatches, app-frame).
-- Part N (V2-1111–V2-1120): react-bits (OTP, destructive gesture,
+- Part N (V2-1111–V2-1120): animated-backgrounds (OTP, destructive gesture,
   timed windows, multi-step, nav current, recording, camera,
   functional text, staged frame, warm tooltips).
 - Part O (V2-1094–V2-1096, V2-1106): taste-skill (WebGL contexts,
@@ -1324,7 +1326,7 @@ average ≥8 with no score under 7); ui-taste (P0–P3 + 0–4 per dimension).
   teardown + template). Their per-style bans are not here.
 - Bang-motion technique menus (§7c/§7d/§7e) and the 19-concept menu not
   read in full.
-- Web-design-guidelines rules live upstream (vercel-labs); V2 links or
+- Web-design-guidelines rules live upstream; V2 links or
   fetches them, does not hard-copy them.
 - Impeccable's detector engine rule inventory is inside a shipped binary,
   not extractable — prose rules only.
@@ -1337,12 +1339,12 @@ average ≥8 with no score under 7); ui-taste (P0–P3 + 0–4 per dimension).
 
 ---
 
-## Part K — Flux Academy gates (process checks, from "The Web Designer's Guide to AI")
+## Part K — the design guide gates (process checks, from "The Web Designer's Guide to AI")
 
-Source: Flux Academy, "The Web Designer's Guide to AI" (15 pages),
+Source: the design guide, "The Web Designer's Guide to AI" (15 pages),
 given by Avinash 2026-11-23. Distilled notes:
-`~/workspace/design-reference/flux-academy-ai-guide.md` +
-`~/workspace/design-reference/flux-topics/`.
+`~/workspace/design-reference/design-guide-ai.md` +
+`~/workspace/design-reference/guide-topics/`.
 
 What transferred here: the 4-stage gates, the art-direction vocabulary,
 and the report discipline. What did NOT transfer: the tool routes
@@ -1354,51 +1356,51 @@ rules judge the result, not the tool.
 - **V2-310 — PLANNING GATE: the purpose of every page cannot be explained
   in one sentence (what it is for, what the visitor should know, what they
   do next). → Write the one sentence per page before any visual work; a
-  page with no job gets cut or merged. [JUDGE] (Flux Stage 1 gate)**
+  page with no job gets cut or merged. [JUDGE] (Guide Stage 1 gate)**
 - **V2-311 — SCAN REPORT mixes confirmed findings with assumptions. → The
   report separates them: "Confirmed" (seen in the code/live page) vs
   "Assumed" (inferred, needs the user to confirm). Never present an
-  assumption as a fact. [WARN] (Flux Stage 1 — confirmed vs assumptions)**
+  assumption as a fact. [WARN] (Guide Stage 1 — confirmed vs assumptions)**
 - **V2-312 — VISUALS GATE: the visuals do not fit the brief, do not cohere
   with each other, or leave no room for the real content (text colliding
   with the image, crops cutting the subject on mobile). → Re-pick the
   visuals from the brief; check the mobile crop of the main image.
-  [JUDGE] (Flux Stage 2 gate)**
+  [JUDGE] (Guide Stage 2 gate)**
 - **V2-313 — THEME SPEC has no art direction in words. → Every theme spec
   states its direction as subject + composition + light + feeling, so the
-  agent applies a direction instead of guessing a look. [WARN] (Flux
+  agent applies a direction instead of guessing a look. [WARN] (Guide
   Stage 2 — direction in words)**
 - **V2-314 — DESIGNING GATE: style options are shown on different content,
   so the user cannot tell whether they liked the design or the image. →
   When V2 offers style options, show every option on the SAME content.
-  [WARN] (Flux Stage 3 — compare on the same content)**
+  [WARN] (Guide Stage 3 — compare on the same content)**
 - **V2-315 — An image mockup is shipped as if it were the site. → A mockup
   is direction only: it gives no editable elements and no working site.
-  Ship the built page, never the mockup. [FAIL] (Flux Stage 3 — mockup is
+  Ship the built page, never the mockup. [FAIL] (Guide Stage 3 — mockup is
   direction only)**
 - **V2-316 — PUBLISH GATE: the site ships without testing navigation,
   links, forms, mobile layouts, readable contrast and loading speed. →
   Test all six before publish; an untested ship is a fail. (Contrast,
   mobile and forms also have their own rules: V2-025, V2-072, V2-125,
-  V2-129.) [FAIL] (Flux Stage 4 publish gate)**
+  V2-129.) [FAIL] (Guide Stage 4 publish gate)**
 - **V2-317 — HANDOVER: the client cannot update the content they need to
   manage themselves. → The handover names what the client can edit and
-  how; a site the owner cannot maintain is unfinished. [WARN] (Flux
+  how; a site the owner cannot maintain is unfinished. [WARN] (Guide
   Stage 4 — client maintains the site)**
 - **V2-318 — V2's audit report is not structured by stage. → Structure the
   report as Planning / Visuals / Design / Development, so the user sees
-  where each problem lives. [WARN] (Flux 4-stage structure, applied to
+  where each problem lives. [WARN] (Guide 4-stage structure, applied to
   V2 reports)**
 - **V2-319 — The agent takes AI output as the next step without a decision.
   → Review what the AI gave, take ONE decision, and let that decision
-  drive the next step. [WARN] (Flux closing advice — AI explores, the
+  drive the next step. [WARN] (Guide closing advice — AI explores, the
   designer decides)**
 
 ---
 
-## Part L — Liquid glass checks (from UI Lingo, liquid-glass style)
+## Part L — Liquid glass checks (from style catalog, liquid-glass style)
 
-Source: https://uilingo.dev/styles/liquid-glass/ (UI Lingo). Written fresh
+Source: style catalog (liquid-glass style). Written fresh
 in V2's own words. These are the concrete checks behind V2-006 (real
 liquid glass, never CSS blur) — they apply whenever a page uses, or
 claims, a glass style.
@@ -1407,22 +1409,22 @@ claims, a glass style.
   opaque grey wash with no specular rim, no inner edge glow, no top
   sheen. → Clear, lit glass: 1px bright rim (brighter top-left), soft
   inner edge glow, glossy top sheen, glass white 35–55%. A blur alone is
-  not glass. [FAIL] (uilingo.dev/liquid-glass)**
+  not glass. [FAIL] (style-catalog/liquid-glass)**
 - **V2-323 — Glass stacked on glass more than two levels deep. → Two
   levels at most; deeper stacks flatten into the grey blur V2-322 bans.
-  [WARN] (uilingo.dev/liquid-glass)**
+  [WARN] (style-catalog/liquid-glass)**
 - **V2-324 — Body text sits directly on busy imagery with no glass slab
   behind it. → Every text block over imagery gets a glass slab; lists
   use near-opaque glass (white 70%) for readability. [FAIL]
-  (uilingo.dev/liquid-glass)**
+  (style-catalog/liquid-glass)**
 - **V2-325 — Tinted glass used for repeated actions (every card button,
   every plan action). → Tint (blue-to-teal) is reserved for the main CTA
   only; repeated actions use clear glass. [WARN]
-  (uilingo.dev/liquid-glass)**
+  (style-catalog/liquid-glass)**
 - **V2-326 — Glass panel with hard square corners or a heavy dark drop
   shadow. → Continuous corners (14/20/28/38px scale); depth from the
   rim and the inner glow, not from a dark shadow. [WARN]
-  (uilingo.dev/liquid-glass)**
+  (style-catalog/liquid-glass)**
 
 ---
 
@@ -1432,7 +1434,7 @@ These apply ONLY when the page claims a named style (or the user asked
 for it by name). A style's own checks sit on top of the general rules —
 a claymorphism page that uses a grey drop shadow fails V2-401 even
 though grey shadows are fine elsewhere. Sources: the theme files in
-`themes/<slug>/<slug>.md` (UI Lingo + The Design Cards, fresh V2 words).
+`themes/<slug>/<slug>.md` (style catalogs, fresh V2 words).
 
 ### Claymorphism (V2-400–V2-403)
 
@@ -1624,18 +1626,18 @@ though grey shadows are fine elsewhere. Sources: the theme files in
 - **V2-463 — Smoked-glass panel opaque or heavily bordered. → Near-black
   glass, .055 fill, .11 edge. [WARN] (modern-dark-cinema)**
 
-### Spatial UI / visionOS (V2-464–V2-467)
+### Spatial UI (V2-464–V2-467)
 
 - **V2-464 — Colourful gradient blobs as the backdrop. → Backdrop must
   be a real scene; that is Glassmorphism, not Spatial. [FAIL]
-  (spatial-ui-visionos)**
+  (spatial-ui)**
 - **V2-465 — Hard 1px outline around a window. → Top specular rim
-  instead. [FAIL] (spatial-ui-visionos)**
+  instead. [FAIL] (spatial-ui)**
 - **V2-466 — More than two stacked glass layers, or glass tinted with
   brand colour. → Two layers max, untinted glass. [FAIL]
-  (spatial-ui-visionos)**
+  (spatial-ui)**
 - **V2-467 — Hover that changes colour instead of a gentle gaze glow. →
-  Gaze glow, no colour change. [WARN] (spatial-ui-visionos)**
+  Gaze glow, no colour change. [WARN] (spatial-ui)**
 
 ### Bold Typography Poster (V2-468–V2-471)
 
@@ -1733,9 +1735,9 @@ though grey shadows are fine elsewhere. Sources: the theme files in
 - **V2-499 — Product screenshot competing with the proof in the hero. →
   Proof leads the hero. [WARN] (social-proof-focused)**
 
-### Landing Page Flow (Land-book, V2-1010–V2-1013)
+### Landing Page Flow (landing gallery, V2-1010–V2-1013)
 
-Page-flow rules from Land-book (land-book.com), Avinash supplied
+Page-flow rules from landing gallery (landing-gallery.com), Avinash supplied
 2026-11-27 — a curated gallery of landing-page designs, studied
 through the landing-page-conversion-audit lens. Structural patterns
 only: a gallery has no traffic data, so nothing here claims a measured
@@ -1746,7 +1748,7 @@ lift. All agent checks.
   The visitor learns what the product is, not what changes for them.
   → Put the outcome, the problem, or the named audience in the
   headline; the category description belongs in the subhead. [JUDGE]
-  (land-book; adjacent to V2-855 coloured noun and V2-944 founding
+  (landing-gallery; adjacent to V2-855 coloured noun and V2-944 founding
   year as hero head — those fence other headline failures, this one
   is the description-instead-of-outcome case)**
 - **V2-1011 — No plain-language value proposition between the hero and
@@ -1754,20 +1756,20 @@ lift. All agent checks.
   features, so the visitor must infer what the product does and for
   whom from feature names. → One section, in plain words, saying what
   it does and who it is for, before any feature grid. [JUDGE]
-  (land-book; adjacent to V2-488 page-opens-with-feature-grid and
+  (landing-gallery; adjacent to V2-488 page-opens-with-feature-grid and
   V2-484 feature grid below the hero — those cover the grid itself,
   this covers the missing offer sentence before it)**
 - **V2-1012 — No dedicated call-to-action section between the last
   content section and the footer; the only CTA lives in the nav. →
   End the page on an ask: a full CTA section before the footer, with
-  the nav button as the repeat, not the only CTA. [WARN] (land-book;
+  the nav button as the repeat, not the only CTA. [WARN] (landing-gallery;
   adjacent to V2-480 more than one filled CTA in the hero and V2-491
   CTA copy mismatch — those cover the hero and the wording, this
   covers the missing final ask)**
 - **V2-1013 — Final CTA with no case study or named result anywhere
   above it; the page asks before it proves. → Put one named result,
   case study, or specific testimonial above the final CTA. [JUDGE]
-  (land-book; overlaps V2-497 testimonials-below-pricing — same
+  (landing-gallery; overlaps V2-497 testimonials-below-pricing — same
   proof-before-ask family, different pair: this is proof before the
   final ask, V2-497 is proof before the price)**
 
@@ -1787,14 +1789,14 @@ lift. All agent checks.
 ### Financial Dashboard (V2-504–V2-507)
 
 - **V2-504 — Colour used for decoration (gradient, rainbow chart). →
-  Colour is semantic only. [FAIL] (financial-dashboard)**
+  Colour is semantic only. [FAIL] (finance-dashboard-mono)**
 - **V2-505 — Number not in tabular figures, not right-aligned, or
   negative not in parentheses. → Tabular figures, right-aligned,
-  negatives in parentheses. [FAIL] (financial-dashboard)**
+  negatives in parentheses. [FAIL] (finance-dashboard-mono)**
 - **V2-506 — Currency formats mixed, or sign dropped on a delta. → One
-  format; keep the sign. [FAIL] (financial-dashboard)**
+  format; keep the sign. [FAIL] (finance-dashboard-mono)**
 - **V2-507 — Corners rounded beyond 6px or cards floating on heavy
-  shadows. → ≤6px radius, quiet cards. [WARN] (financial-dashboard)**
+  shadows. → ≤6px radius, quiet cards. [WARN] (finance-dashboard-mono)**
 
 ### Sales Intelligence Dashboard (V2-508–V2-511)
 
@@ -1877,16 +1879,16 @@ lift. All agent checks.
 - **V2-535 — More than one type family. → One type family. [FAIL]
   (grain-paper)**
 
-### Vercel Style (V2-536–V2-539)
+### Minimal Mono (V2-536–V2-539)
 
 - **V2-536 — Colour used anywhere except for state. → Colour is state
-  only. [FAIL] (vercel-style)**
+  only. [FAIL] (minimal-mono)**
 - **V2-537 — Decorative gradient, glow or second accent. → Monochrome.
-  [FAIL] (vercel-style)**
+  [FAIL] (minimal-mono)**
 - **V2-538 — Border heavier than 1px white at 12–15% or radius outside
-  6–8px. → 1px white 12–15%, radius 6–8px. [WARN] (vercel-style)**
+  6–8px. → 1px white 12–15%, radius 6–8px. [WARN] (minimal-mono)**
 - **V2-539 — Code not set in mono. → Mono for code. [WARN]
-  (vercel-style)**
+  (minimal-mono)**
 
 - **V2-540 — A named style is requested and the result uses a generic
   look instead of that style's spec. → Load `themes/<slug>/<slug>.md`
@@ -1902,34 +1904,34 @@ lift. All agent checks.
   unless the user asks. [FAIL] (Avinash, 2026-11-26 — V2 blocks nothing
   the user asked for)**
 
-### Raycast-like (V2-542–V2-545)
+### Dark Launcher (V2-542–V2-545)
 
-- **V2-542 — Indigo or purple glow on a Raycast-like page. → The accent
+- **V2-542 — Indigo or purple glow on a Dark Launcher page. → The accent
   is red; glow red only, on keycaps and the diagonal bands. [FAIL]
-  (raycast-com-like)**
+  (dark-launcher)**
 - **V2-543 — Corner brackets, tick rulers, scan lines or uppercase
-  wide-tracked labels. → That is HUD, not Raycast-like; remove them.
-  [FAIL] (raycast-com-like)**
+  wide-tracked labels. → That is HUD, not Dark Launcher; remove them.
+  [FAIL] (dark-launcher)**
 - **V2-544 — Background grid or tilted 3D screenshot. → That is
   Linear-style dark SaaS; the hero is the palette window, flat. [FAIL]
-  (raycast-com-like)**
+  (dark-launcher)**
 - **V2-545 — Large empty sections or loose, sparse grids. → Section
-  padding stays tight and grids stay dense. [FAIL] (raycast-com-like)**
+  padding stays tight and grids stay dense. [FAIL] (dark-launcher)**
 
-### Resend-like (V2-546–V2-549)
+### Dark Literary (V2-546–V2-549)
 
 - **V2-546 — Serif headlines set bold or semibold, or italic serif as
   the main headline voice. → Serif weight 400, never bold. [FAIL]
-  (resend-com-like)**
+  (dark-literary)**
 - **V2-547 — Bright accent colours, coloured gradients, background
   blobs or spotlights. → Pure black canvas, near-identical dark greys,
-  hairlines only. [FAIL] (resend-com-like)**
+  hairlines only. [FAIL] (dark-literary)**
 - **V2-548 — Large buttons, thick borders or drop shadows. → Tiny 32px
   pill; 1px hairlines at 8–16% white; no shadows. [FAIL]
-  (resend-com-like)**
+  (dark-literary)**
 - **V2-549 — Dense multi-column grids or logo walls. → One idea per
   section, essay rhythm, 96–176px vertical padding. [FAIL]
-  (resend-com-like)**
+  (dark-literary)**
 
 
 ### Almanac (V2-753–V2-756)
@@ -2470,7 +2472,7 @@ so.
   labels its axes. [WARN] (echarts)**
 - **V2-1008 — Map or globe whose dots and pins encode no real data. →
   Bind the marks to real data or remove the map; decoration that
-  pretends to be data is invented data. [WARN] (aceternity; V2-142
+  pretends to be data is invented data. [WARN] (animated-components; V2-142
   invented metrics, V2-516 decorative funnel — the map form is new)**
 
 ---
@@ -2845,7 +2847,7 @@ definition or a boundary the page itself states.
   [JUDGE] (component-gallery navigation)**
 - **V2-1009 — Floating navbar that hides on scroll-down and only
   returns on scroll-up, with no persistent trigger. → Keep a
-  persistent way back to the nav on long pages. [JUDGE] (aceternity;
+  persistent way back to the nav on long pages. [JUDGE] (animated-components;
   common pattern, so judge by page length — short pages may keep it)**
 
 ### Pagination (V2-696–V2-698)
@@ -3193,58 +3195,58 @@ definition or a boundary the page itself states.
   aria-label. [FAIL] (V2-original; component-gallery link)**
 
 
-### Inputs, gestures, media & tooltips (react-bits, V2-1111–V2-1120)
+### Inputs, gestures, media & tooltips (animated-backgrounds, V2-1111–V2-1120)
 
 - **V2-1111 — One-time code input that takes one digit at a time
   with no way to paste the full code, no SMS autofill, and no
   auto-advance to the next slot. → Pasting a full code fills every
   slot at once, `autocomplete="one-time-code"` offers the SMS
   code, typing a digit moves to the next slot, and Backspace moves
-  to the previous one. [FAIL] (react-bits)**
+  to the previous one. [FAIL] (animated-backgrounds)**
 - **V2-1112 — A destructive action that runs on a single gesture —
   a full swipe deleting a row, a drag into a shredder — with no
   undo and no confirm. → A one-gesture delete always offers undo
   afterwards, or asks first; a swipe must never silently destroy
-  data. [WARN] (react-bits)**
+  data. [WARN] (animated-backgrounds)**
 - **V2-1113 — A timed window — an undo window, an auto-dismissing
   toast — that counts down invisibly, so the user cannot tell how
   long they have left. → Show the remaining time visibly (a
   burning fuse, a shrinking bar, a countdown) for the whole
-  window. [WARN] (react-bits)**
+  window. [WARN] (animated-backgrounds)**
 - **V2-1114 — A multi-step flow that hides which step the user is
   on, gives no way back, or drops what was entered when the user
   goes back. → Show the current step and the total (step 2 of 4),
   let the user go back a step, and keep everything already
-  entered. [WARN] (react-bits)**
+  entered. [WARN] (animated-backgrounds)**
 - **V2-1115 — Navigation with no visible mark on the current page
   or section, so the user cannot tell where they are. → The
   current item carries a visible active state and `aria-current`.
-  [WARN] (react-bits)**
+  [WARN] (animated-backgrounds)**
 - **V2-1116 — A recording control (mic button, dictation) with no
   visible sign it is live, no elapsed time, no obvious stop — or
   one that keeps recording after the page is hidden or loses
   focus. → Show a live indicator plus elapsed time, offer an
-  obvious stop, and stop on page hide or blur. [WARN] (react-bits)**
+  obvious stop, and stop on page hide or blur. [WARN] (animated-backgrounds)**
 - **V2-1117 — A component that turns on the camera without asking,
   breaks when access is denied, or holds the stream after it is
   done. → The camera runs only on an explicit opt-in, the
   component still works without it (fallback content), and the
   stream is released when the component unmounts or the feature is
-  left. [WARN] (react-bits)**
+  left. [WARN] (animated-backgrounds)**
 - **V2-1118 — Text the user reads or types — an input value, a
   label, a button — bent, warped or distorted along a curve or
   under a pointer effect. → Functional text stays straight and
   readable; bending and warping belong to display text only.
-  [WARN] (react-bits)**
+  [WARN] (animated-backgrounds)**
 - **V2-1119 — A media frame that swaps its content through loading
   or generation stages and changes size between stages, shifting
   the page. → Fix the frame's size up front (aspect ratio + width)
-  and keep it through every stage. [WARN] (react-bits)**
+  and keep it through every stage. [WARN] (animated-backgrounds)**
 - **V2-1120 — Tooltips in a group that each charge the full hover
   delay, so moving across a row of labelled controls stutters on
   every item. → Once one tooltip in a group has shown, its
   siblings open at once until the group goes cold again. [WARN]
-  (react-bits)**
+  (animated-backgrounds)**
 
 ---
 
@@ -3305,7 +3307,7 @@ in `~/workspace/libs/spline/demo/`). All agent checks.
 - **V2-992 — A full animation runtime loaded for a single small effect
   (one button, one card). → If only one effect needs motion, write it
   in plain CSS; a runtime earns its weight only when several surfaces
-  use it. [WARN] (watermelon-ui; Part O performance — V2-193 covers
+  use it. [WARN] (component-lib; Part O performance — V2-193 covers
   page weight, this is the runtime-for-one-effect case)**
 
 
@@ -3386,6 +3388,25 @@ in `scripts/deep-scan.mjs` (AXE_MAP) moves it off V2-953.
   the primary input). Inline text links are excepted, as WCAG
   excepts them. [FAIL] (WCAG 2.2 SC 2.5.8 Target Size Minimum;
   ui-ux-pro-max 44px baseline)**
+- **V2-1195 — The page does not load clean: a console error, an
+  uncaught page error, or a failed request (a file the page asked
+  for and did not get — a script, a stylesheet, a font, an image).
+  → Fix the error and the failed files so the page loads with zero
+  console errors and zero failed requests. A page that throws on
+  load is not shippable even if every other rule passes. [FAIL]
+  (deep scan §41; QA checklist)**
+- **V2-1196 — A font the page declares does not load: the text
+  renders in a fallback face because the font file failed or the
+  @font-face rule is wrong. → Fix the font file or the @font-face
+  rule so the text renders in the page font. A font that loads late
+  but loads is not a failure; a font that never loads is. [FAIL]
+  (deep scan §41; QA checklist)**
+- **V2-1197 — A video on the page fails to load, or an autoplay video
+  never starts. → A video whose file errors is broken media: fix or
+  remove it. An autoplay video that stays paused after load is a
+  setup problem until the agent confirms it is intentional
+  (click-to-play). [FAIL on load error, WARN on stalled autoplay]
+  (deep scan §41; QA checklist)**
 
 ## Part Q — AI chat interfaces (kokonut-ui)
 
@@ -3523,11 +3544,11 @@ derivation trace still needs the agent's eye.
   a section it lands on, with scroll and scrollspy. [FAIL]
   (dashboard)**
 
-## Part U — Motion tokens & mobile truth (emilkowalski, V2-1128–V2-1137)
+## Part U — Motion tokens & mobile truth (design-engineering ruleset, V2-1128–V2-1137)
 
-Ten motion and mobile values from emilkowalski/skills (Emil
-Kowalski, ex-Vercel/Linear), written fresh in V2's own words; the
-exact numbers are the source's. They sit beside the ux-motion
+Ten motion and mobile values from the design-engineering ruleset
+(a design engineer's ten motion and mobile values), written fresh
+in V2's own words; the exact numbers are the source's. They sit beside the ux-motion
 principles in Part G2: where the two disagree, the note in the rule
 says which one wins and why. Mechanical checks: V2-1128–V2-1137 run
 in `scripts/check.mjs`; the agent still judges which actions are
@@ -3539,51 +3560,51 @@ feedback at all (V2-1131).
   an invisible point. → Start at scale(0.9–0.97) with opacity: 0.
   Chart bars, funnel fills and progress bars drawing from scaleX(0)
   are content drawing, not a pop, and keep their zero start.
-  [FAIL] (emilkowalski)**
+  [FAIL] (design-eng)**
 - **V2-1129 — Keyframes on a rapidly-triggered element — a toast, a
   toggle, a switch animating with @keyframes. → Use a transition;
   keyframes restart from the beginning when the element fires again,
   a transition retargets from where it is. See V2-971. [FAIL]
-  (emilkowalski)**
+  (design-eng)**
 - **V2-1130 — Hover motion — a transform, a transition or an
   animation on :hover — running on touch devices too. → Gate it
   behind @media (hover: hover) and (pointer: fine). An instant
   opacity or colour change is a state, not motion, and needs no
-  gate. [FAIL] (emilkowalski)**
+  gate. [FAIL] (design-eng)**
 - **V2-1131 — A button whose :active press is missing or wrong — no
   feedback, a scale that is not 0.97, a duration outside 100–160ms.
   → Press to scale(0.97) over 100–160ms. Where the brief pins the
   V2-955 squash (scaleX 1.1/scaleY 0.9, 80–150ms), that press is
   kept instead — the two are alternatives, never mixed on one
-  button. [FAIL] (emilkowalski)**
+  button. [FAIL] (design-eng)**
 - **V2-1132 — Animation on a keyboard action or an action done 100+
   times a day — a keypress, a shortcut, a command palette that plays
   a flourish every time. → Never animate it; frequent actions appear
-  instantly. Extends V2-974. [FAIL] (emilkowalski)**
+  instantly. Extends V2-974. [FAIL] (design-eng)**
 - **V2-1133 — A swipe or sheet dismissed by a distance threshold —
   dragged past N pixels and it goes. → Dismiss by velocity (over
   about 0.11), not distance; a slow long drag stays, a fast short
-  flick goes. [FAIL] (emilkowalski)**
+  flick goes. [FAIL] (design-eng)**
 - **V2-1134 — A parent entrance and a child stagger together — a
   container fading in while its children cascade in. → One entrance
   per container: the parent enters or the children stagger, never
   both. See V2-161 (one entrance on the page) and V2-957 (stagger
-  timing). [FAIL] (emilkowalski)**
+  timing). [FAIL] (design-eng)**
 - **V2-1135 — A data table or list shipped without a worst-case
   check — long names, empty lists, huge counts, one-letter names
   never tried. → Try all four before shipping; an empty list gets an
   empty state ("No leads yet"), not a blank table. [FAIL]
-  (emilkowalski)**
+  (design-eng)**
 - **V2-1136 — A mobile input that zooms the page on focus — an input
   under 16px — or a viewport that forbids zoom. → Inputs at 16px or
   more; never user-scalable=no or maximum-scale=1. [FAIL]
-  (emilkowalski)**
+  (design-eng)**
 - **V2-1137 — Ease-in on entering or state-change motion, or easing
   tokens that drift from the pinned values. → Use the exact tokens:
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out:
   cubic-bezier(0.77, 0, 0.175, 1); --ease-drawer: cubic-bezier(0.32,
   0.72, 0, 1). Never ease-in on UI entries; exits keep the ease-in
-  V2-959 and V2-972 pin. [FAIL] (emilkowalski)**
+  V2-959 and V2-972 pin. [FAIL] (design-eng)**
 
 ## Part V — Store & landing truth (NovaTrend test, V2-1138–V2-1145)
 
@@ -3604,10 +3625,10 @@ fill (V2-1141) and whether a section set matches the brief
 
 - **V2-1138 — Interactive elements with no :focus-visible style —
   a link, button, input or select a keyboard user cannot see. →
-  Add :focus-visible (Hallmark floor 26a). [FAIL] (NovaTrend)**
+  Add :focus-visible (Floor 26a). [FAIL] (NovaTrend)**
 - **V2-1139 — No overflow-x: clip on html/body — a page that can
-  scroll sideways. → Add it; never hidden, never 100vw (Hallmark
-  floor 34). [FAIL] (NovaTrend)**
+  scroll sideways. → Add it; never hidden, never 100vw (the Floor
+  34). [FAIL] (NovaTrend)**
 - **V2-1140 — Navigation hidden on mobile with no replacement — the
   nav is display:none under 720px and nothing takes its place. →
   Every page keeps a working nav under 720px: a hamburger button
@@ -3766,13 +3787,18 @@ exists; the kind and amount follow the design.
   FIT RIGHT §32 — check: generate tests)**
 - **V2-1158 — Reference precedence: a named reference exists for the
   brief/vibe (a design he gave, a screenshot, a dashboard, a
-  gallery — e.g. the CoStar dashboard), but the generate used the
+  gallery — e.g. the SaaS dashboard), but the generate used the
   vibe defaults anyway. → The reference's tokens, layout, motion
   and fonts come FIRST; vibe defaults fill only gaps the reference
   does not cover. A reference is applied, never merely stored. When
   a reference is named (--reference), the output's palette and fonts
   are the reference's recorded tokens, and the build names the
-  reference and the gaps that fell back to vibe defaults. [FAIL]
+  reference and the gaps that fell back to vibe defaults. Where the
+  registry records a layout mapping for the reference
+  (`layoutAppliesAs`), the layout leads too — the reference's layout
+  variant replaces the pattern on that part, references first; where
+  no mapping is recorded, the layout stays a named gap, never a
+  guessed variant (§41). [FAIL]
   (Avinash, REFERENCES FIRST §32 — check: check.mjs on the
   reference's recorded tokens + generate tests)**
 - **V2-1159 — A named reference the build cannot account for: the
@@ -3785,12 +3811,12 @@ exists; the kind and amount follow the design.
   (Avinash, REFERENCES FIRST §32 — check: check.mjs + generate
   tests)**
 
-## Part X — CollectUI industry patterns (§33, V2-1160–V2-1166)
+## Part X — Pattern-library industry patterns (§33, V2-1160–V2-1166)
 
-The CollectUI library (`staging/references/industry-patterns.json`,
-with the per-part tables in `staging/references/collectui-*-patterns.md`)
+The pattern library (`staging/references/industry-patterns.json`,
+with the per-part tables in `staging/references/patterns-*.md`)
 records landing, hero, navigation, footer and CTA patterns per industry,
-harvested from CollectUI's category galleries. A generate for an industry
+harvested from the library's category galleries. A generate for an industry
 follows the recorded patterns for that industry and names them; where the
 library has nothing for an industry+part, the vibe defaults fill it and
 the build says so. The recorded patterns are search-snippet-only or
@@ -3809,7 +3835,7 @@ vibe defaults silently.
   the build says so out loud. [FAIL] (Avinash, §33 — check: generate
   tests)**
 - **V2-1162 — Pattern naming: the build prints and embeds a Patterns
-  line naming, for each of the five parts, the CollectUI pattern id
+  line naming, for each of the five parts, the pattern id
   followed (or "none recorded"); a named pattern id must exist in
   the index. [FAIL] (Avinash, §33 — check: check.mjs + generate
   tests)**
@@ -3835,9 +3861,9 @@ vibe defaults silently.
   industry's pattern silently. [FAIL] (Avinash, §33 — check:
   generate tests)**
 
-## Part Y — CollectUI patterns applied (§34, V2-1167–V2-1174)
+## Part Y — Pattern-library patterns applied (§34, V2-1167–V2-1174)
 
-§33 recorded the CollectUI patterns and named them; §34 applies them.
+§33 recorded the patterns and named them; §34 applies them.
 Every one of the five parts now has template variants built only from
 the recorded design's own layout/distinct fields — structure from the
 design, tokens from the page's own palette (never the source design's
@@ -3942,7 +3968,7 @@ apply when promoted, and change no build until then (V2-1181).
   read the merged index — the main file overlaid with the
   supplements file. A supplements fill lands only on a null slot
   and never overwrites a main-file pattern; a `supp-` id is a known
-  id in the checker the same way a `collectui-` id is. [FAIL]
+  id in the checker the same way a `pat-` id is. [FAIL]
   (Avinash, §36 — check: patterns tests + check tests)**
 - **V2-1181 — Alternates registry: an unassigned alternate applies
   only when promoted into a slot. Registering its id in the variant
@@ -3982,3 +4008,20 @@ The last two of Disney's twelve animation principles, named by Avinash 2026-12-0
 
 - **V2-1186 — Staging the focus: a view where two things compete for the eye at once — a toast arriving while a carousel auto-advances, a modal opening while the page behind it keeps moving, a success moment firing at the same time as a banner. → Stage one idea at a time: the main action happens where the eye already is, or the eye is led there first and everything else stays still and quiet until it lands. One focal point per beat; the hero is the stage on load (see V2-161). If two things must happen, sequence them — never run them together. [JUDGE] (ux-laws 25)**
 - **V2-1187 — Pose to pose: a move with no planned poses — it starts somewhere, wanders, and lands where it lands; or a UI state change animated straight-ahead, frame by frame with no defined end pose, so it overshoots or settles somewhere the layout did not plan. → Plan the key poses first (start pose, end pose, the one or two poses that carry the meaning), then fill the in-betweens; the end pose is exact, never approximate. Straight-ahead action is the alternative, not the default: use it only for fluid, unpredictable motion (smoke, water), never for UI state. A modal that opens from its trigger pose is pose-to-pose (see V2-965). [JUDGE] (ux-laws 26)**
+
+## Part AC — Generate is a complete design, not a scaffold (§39, V2-1188–V2-1192)
+
+Found by the RM Dental test (Avinash, 2026-12-02): `v2 generate clinic` scored 100/100 on its own text check and 6/6 on the gate, yet the rendered page was a placeholder scaffold — duplicate id, a phone-hero panel for a clinic with no app, a hero image linked back into the repo, no wireframe, and a hero that stayed blank in the deep-scan screenshots. A mechanical pass is not a finished design. These five rules close that gap: the generator must ship a wireframe with image slots, fit-check its patterns, keep ids unique, keep images local, and make reveals fail-safe. V2-1188 has a script check in `scripts/check.mjs`; V2-1189–V2-1192 are enforced at generate time and covered by `scripts/generate.test.mjs`.
+
+- **V2-1188 — Duplicate id: a page where the same id appears on two elements — a booking section and a CTA section both id="book", so an anchor, a label or a script lands on the wrong one. → Every id is unique on the page. The generator names the CTA section id="cta", never reuses the booking id, and the checker FAILs any duplicate id at its second occurrence. [FAIL] (generate §39)**
+- **V2-1189 — Phone-hero without an app: a landing panel that shows an app on a phone ("Your app, on the phone") for a business that has no app — a clinic, a practice, a service business. → A phone-hero pattern applies only when the business declares an app (--app). Without it the pattern falls back to a photo-hero with the page photo / image slot, and the build names the gap in its output. [FAIL] (generate §39)**
+- **V2-1190 — Generated hero image not local to the output dir: a hero or share image whose src points back into the repo (../v2-repo/themes/...) or anywhere outside the output dir, so it breaks the moment the page is deployed alone. → The theme photo is copied into the output dir's assets/ folder and referenced as assets/<slug>.jpg; the og:image uses the same local path. If the theme has no photo, the img is omitted rather than linked out of the dir. [FAIL] (generate §39)**
+- **V2-1191 — Missing wireframe for a generate output: a generated page with no wireframe file beside it — no sitemap, no structure, no image slots, so the collaborating agent has nothing to fill the placeholders from. → Every landing/store generate writes <out>-wireframe.md in the workflow order (sitemap → structure → colour → typography → animation → balance → final check), with one image slot per section: subject, size/aspect, alt text, a full generation prompt, and the --assets path it lands at. [FAIL] (generate §39)**
+- **V2-1192 — Landing reveal without a failsafe: a .reveal element that stays hidden when IntersectionObserver never fires — the hero renders blank in a screenshot or a slow browser. → The landing script carries the same 3000ms failsafe as the dashboard branch: after 3000ms every .reveal gets .in. Content is visible by default, with JS off, and after the failsafe. The .in rule must beat the hiding rule on specificity — `html.js .reveal.in`, not a bare `.reveal.in` (0,2,0 loses to the hiding rule's 0,2,1, so .in can never reveal anything and the whole page stays invisible). [FAIL] (generate §39)**
+
+## Part AD — Redesign mode: match first, then build, then re-check (§40, V2-1193–V2-1194)
+
+Locked by Avinash 2026-12-02: the repo has two modes. CHECK MODE says what is wrong and fixes those points. REDESIGN MODE builds the new design — and it starts by matching, not by generating. A redesign that never names what it matches is a generic page with the old page's name on it. The match is printed before any HTML is written, the 7-step workflow plan prints before the build, and the slop re-check loop closes the job: check + gate inside generate, then `v2 deep`, fix, re-run until all pass.
+
+- **V2-1193 — Redesign without a reference match first: a redesign built before the repo names what it matches — no reference from the registry, no vibe-map entry, no colour-combo match, and no match line printed before the build. → Match first: a named --reference leads; else the vibe words match a vibe-map entry and the colour words match a colour combo (or a --palette pins exact hexes). The build prints "Redesign match: ..." naming the reference/vibe/theme/palette before it writes any HTML, and layout, hero, sections and motion all follow that match. With --redesign, CHECK MODE runs on the old design first and its score + FAILs are the baseline the redesign removes. [FAIL] (generate §40)**
+- **V2-1194 — No final slop re-check after generate: a generated page handed over after its own text check only — no first-impressions gate, no deep scan, no re-run after a fix. → The loop is check, then gate, then deep, then fix, then the loop again until all pass. Generate runs check + gate inside the build and exits 1 on either; the build prints the next step (`v2 deep <file>`) and the agent runs it, fixes any FAIL in the generator or the content — never a silent waiver — and re-runs generate, check, gate, deep until all pass. Anything that still looks like AI slop to a human eye is removed even if no rule fires. [FAIL] (generate §40)**

@@ -1,16 +1,16 @@
 # Wayfind — DRAFT
 
-Status: DRAFT. Written fresh in V2's own words from the hallmark theme
+Status: DRAFT. Written fresh in V2's own words from the theme library theme
 — no text or code copied from the source. Values below come only from
 what the source states; anything the source did not publish is marked
 TBD and must be set at review. Photo `wayfind.jpg` copied from
-hallmark with attribution (hallmark, MIT).
+theme library with attribution (theme library, MIT).
 
 ---
 name: Wayfind
 slug: wayfind
-source: "Reference: hallmark (MIT), inspired by"
-photo: wayfind.jpg (hallmark, MIT)
+source: "Reference: theme library (MIT), inspired by"
+photo: wayfind.jpg (theme library, MIT)
 genre: modern-minimal
 ---
 

@@ -33,7 +33,7 @@ chromatic colour to a locked pair is still a FAIL.
 
 ## Hex, OKLCH, and TBD
 
-Hallmark themes publish their tokens in OKLCH, not hex. The OKLCH
+The theme library publishes its tokens in OKLCH, not hex. The OKLCH
 value below is the published one; the hex beside it is computed from
 it with the standard OKLCH to sRGB conversion (script at
 `/tmp/oklch-convert.mjs`, reference checks white `#FFFFFF`, black
@@ -54,7 +54,7 @@ Say this: gym, hardcore gym, fitness, training, workout, sports,
 athletics, running, marathon, race, scoreboard, league, club.
 
 - Industry: fitness / sports.
-- Source: `themes/sport/sport.md` (hallmark, MIT).
+- Source: `themes/sport/sport.md` (theme library, MIT).
 - 60%: cool concrete paper, `oklch(98% 0.005 250)`, hex `#F6F9FC`.
 - 30%: blue-black ink, `oklch(16% 0.080 260)`, hex `#00082E`
   (nearest sRGB; the OKLCH sits outside the sRGB gamut).
@@ -75,7 +75,7 @@ Say this: esports, streetwear, drop, festival, game launch,
 tournament, music, hype page.
 
 - Industry: gaming / streetwear / events.
-- Source: `themes/kinetic-brutalism/kinetic-brutalism.md` (UI Lingo).
+- Source: `themes/kinetic-brutalism/kinetic-brutalism.md` (style catalog).
 - 60%: concrete, hex `#F0F0EB`.
 - 30%: black ink, hex `#000000`.
 - 10%: acid, hex `#D9FF00`, plus signal orange, hex `#FF3B00`.
@@ -96,7 +96,7 @@ Say this: agency, brutalist, bold statement, portfolio, streetwear,
 zine, poster, design studio, type-forward.
 
 - Industry: agencies / studios / portfolios.
-- Source: `themes/brutal/brutal.md` (hallmark, MIT).
+- Source: `themes/brutal/brutal.md` (theme library, MIT).
 - 60%: near-white paper, `oklch(97.5% 0.006 95)`, hex `#F8F7F2`.
 - 30%: near-black ink, `oklch(10% 0.006 95)`, hex `#040302`
   (3px rules, boxed cells, solid fills).
@@ -115,7 +115,7 @@ Say this: playful, happy, wellness app, habit, mood, kids, family,
 food delivery, snack brand, D2C, lifestyle.
 
 - Industry: consumer / lifestyle / wellness apps.
-- Source: `themes/dopamine-design/dopamine-design.md` (UI Lingo).
+- Source: `themes/dopamine-design/dopamine-design.md` (style catalog).
 - 60%: warm cream, hex `#FFF5EA`.
 - 30%: deep plum text, hex `#2A1238`. Never pure black text.
 - 10%: one bright per card, rotated from `#FF8A4C`, `#FF7EB3`,
@@ -136,7 +136,7 @@ Say this: learning, kids, course app, casual game, habit tracker,
 friendly app, onboarding, rewards.
 
 - Industry: learning / kids / casual consumer.
-- Source: `themes/claymorphism/claymorphism.md` (UI Lingo).
+- Source: `themes/claymorphism/claymorphism.md` (style catalog).
 - 60%: lilac page, hex `#E9E0FF` (clay-lilac, the page ground).
 - 30%: pastel cards, rotated from `#D3F5E8`, `#FFE2D2`, `#DAEDFF`,
   `#FFF1BF`, `#FFE0EC`.
@@ -152,13 +152,13 @@ friendly app, onboarding, rewards.
   shadows (tint them with the surface colour); no multi-line body
   text on saturated fills.
 
-### 6. premium-minimal-saas: resend-com-like
+### 6. dark-literary: dark-literary
 
 Say this: premium SaaS, minimal SaaS, dev API, developer product,
 calm launch, open source tool, SDK, changelog.
 
 - Industry: developer products / SaaS.
-- Source: `themes/resend-com-like/resend-com-like.md` (UI Lingo).
+- Source: `themes/dark-literary/dark-literary.md` (style catalog).
 - 60%: pure black canvas, hex `#000000`.
 - 30%: dark greys, hex `#0A0A0A`, `#101010`, `#161616`, with
   1px hairlines at 8–16% white.
@@ -181,7 +181,7 @@ science, research, audit, compliance, data, engineering, telemetry,
 version control, operations.
 
 - Industry: devtools / data / labs.
-- Source: `themes/console/console.md` (hallmark, MIT).
+- Source: `themes/console/console.md` (theme library, MIT).
 - 60%: graphite ground, `oklch(17% 0.008 250)`, hex `#0D1013`.
 - 30%: cool white ink, `oklch(95% 0.005 250)`, hex `#ECEFF2`,
   in hairline panels (radius 10px).
@@ -202,7 +202,7 @@ Say this: magazine, editorial, culture, fashion, lookbook, brand
 story, journal, interview, longform, city guide.
 
 - Industry: publishing / editorial / culture.
-- Source: `themes/editorial/editorial.md` (hallmark, MIT).
+- Source: `themes/editorial/editorial.md` (theme library, MIT).
 - 60%: warm white paper, `oklch(97% 0.007 86)`, hex `#F7F5F0`.
 - 30%: printed black ink, `oklch(16% 0.012 280)`, hex `#0C0D12`.
 - 10%: printer's green, `oklch(49% 0.130 152)`, hex `#007439`
@@ -222,7 +222,7 @@ Say this: school, course, learning platform, museum, gallery,
 design studio, architecture, kids structure.
 
 - Industry: education / culture / studios.
-- Source: `themes/bauhaus/bauhaus.md` (UI Lingo).
+- Source: `themes/bauhaus/bauhaus.md` (style catalog).
 - 60%: paper ground, hex `#FEF3C7`. Set 2026-11-27, ui-ux-pro-max
   colour search.
 - 30%: black, hex `#000000`.
@@ -243,7 +243,7 @@ Say this: clinic, health, pharmacy, medication, care, carer,
 prescription, tracking, routine, elderly, family reminders.
 
 - Industry: health / care / pharmacy.
-- Source: `themes/dose/dose.md` (hallmark, MIT).
+- Source: `themes/dose/dose.md` (theme library, MIT).
 - 60%: warm morning paper, `oklch(97.6% 0.011 88)`, hex `#FAF7EF`.
 - 30%: green-black ink, `oklch(21% 0.025 170)`, hex `#0C1C16`,
   with soft plastic tints.
@@ -265,7 +265,7 @@ Say this: organic, farm, garden, tea, honey, orchard, nursery,
 seasonal, harvest, eco, small maker, provenance.
 
 - Industry: food / farm / makers.
-- Source: `themes/garden/garden.md` (hallmark, MIT).
+- Source: `themes/garden/garden.md` (theme library, MIT).
 - 60%: warm oat paper, `oklch(95.8% 0.024 90)`, hex `#F7F1DF`.
 - 30%: green-black ink, `oklch(23% 0.050 152)`, hex `#072311`.
 - 10%: leaf green, `oklch(46% 0.135 142)`, hex `#1F6A19`.
@@ -284,7 +284,7 @@ Say this: AI tool, 3D, render, animation, VFX, film, video, dark
 mode, nocturnal, after hours, model playground, generative work.
 
 - Industry: AI / 3D / film / creative tools.
-- Source: `themes/midnight/midnight.md` (hallmark, MIT).
+- Source: `themes/midnight/midnight.md` (theme library, MIT).
 - 60%: midnight blue ground, `oklch(14% 0.048 264)`, hex `#02071D`.
 - 30%: lighter blue steps, `oklch(18.5% 0.052 264)`, hex `#071129`,
   and `oklch(23% 0.055 264)`, hex `#0F1C37`, with cool white ink,
@@ -355,7 +355,7 @@ Say this: startup, indie, creator tool, newsletter, dev blog, sticker,
 playful brutalist, launch.
 
 - Industry: startups / creator tools / indie products.
-- Source: `themes/neubrutalism/neubrutalism.md` (UI Lingo).
+- Source: `themes/neubrutalism/neubrutalism.md` (style catalog).
 - 60%: warm cream ground, hex `#FFFBEB`.
 - 30%: near-black ink, hex `#0F172A`, with 3px black outlines.
 - 10%: one loud flat bright at a time, lead pink `#EC4899`, rotated
@@ -375,7 +375,7 @@ Say this: gen z, chaos, collage, music, streaming, creator media,
 youth ecommerce, social, under-25.
 
 - Industry: music / creator media / youth ecommerce.
-- Source: `themes/gen-z-chaos-maximalism/gen-z-chaos-maximalism.md` (UI Lingo).
+- Source: `themes/gen-z-chaos-maximalism/gen-z-chaos-maximalism.md` (style catalog).
 - 60%: white graph-paper ground, hex `#FFFFFF`.
 - 30%: near-black ink, hex `#0F172A`.
 - 10%: hot pink `#EC4899` and electric blue `#2563EB`. Acid lime,
@@ -396,7 +396,7 @@ Say this: waitlist, pre-launch, one screen, one sentence, one
 button, landing, tiny utility, personal site.
 
 - Industry: pre-launch / waitlists / personal sites.
-- Source: `themes/minimal-direct/minimal-direct.md` (UI Lingo).
+- Source: `themes/minimal-direct/minimal-direct.md` (style catalog).
 - 60%: warm white ground, hex `#FFFBEB`.
 - 30%: near-black, hex `#18181B`, the single sentence and the one
   black pill.
@@ -416,7 +416,7 @@ Say this: bank, law, government, insurance, accredited, official,
 regulated, institution, audit, consulting.
 
 - Industry: finance / legal / government / institutions.
-- Source: `themes/trust-authority/trust-authority.md` (UI Lingo).
+- Source: `themes/trust-authority/trust-authority.md` (style catalog).
 - 60%: white paper, hex `#FFFFFF`.
 - 30%: deep navy, hex `#1E3A5F`, headlines, brand and body text.
 - 10%: muted gold, hex `#A16207`, seals, rules and guarantees only.
@@ -437,7 +437,7 @@ Say this: memphis, 80s, retro, confetti, terrazzo, design festival,
 creative studio, kids toys, fashion campaign.
 
 - Industry: creative studios / events / fashion / toys.
-- Source: `themes/memphis-design/memphis-design.md` (UI Lingo).
+- Source: `themes/memphis-design/memphis-design.md` (style catalog).
 - 60%: cream ground, hex `#FFFBEB`.
 - 30%: black, hex `#0F172A`, type and lines.
 - 10%: pastels, lead pink `#EC4899`, plus light pink `#F9A8D4` and
@@ -456,7 +456,7 @@ Say this: streaming, cinema, movie, trailer, premiere, key art, OTT,
 video platform, film poster.
 
 - Industry: streaming / film / video platforms.
-- Source: `themes/modern-dark-cinema/modern-dark-cinema.md` (UI Lingo).
+- Source: `themes/modern-dark-cinema/modern-dark-cinema.md` (style catalog).
 - 60%: near-black, hex `#0F0F23`.
 - 30%: near-white text, hex `#F8FAFC`, on smoked glass panels.
 - 10%: image grading only, teal `#0891B2` and orange `#EA580C`, plus
@@ -478,7 +478,7 @@ Say this: finance, accounting, bookkeeping, treasury, investor, FP&A,
 banking dashboard, P&L, ledger.
 
 - Industry: finance / accounting / banking.
-- Source: `themes/financial-dashboard/financial-dashboard.md` (UI Lingo).
+- Source: `themes/financial-dashboard/financial-dashboard.md` (style catalog).
 - 60%: pale ledger canvas, hex `#F8FAFC`.
 - 30%: near-black figures and text, hex `#020617`, with a deep navy
   sidebar, hex `#1E3A8A`.
@@ -502,7 +502,7 @@ Say this: sales, CRM, revenue, quota, pipeline, leaderboard,
 forecast, deals.
 
 - Industry: sales / CRM / revenue teams.
-- Source: `themes/sales-intelligence-dashboard/sales-intelligence-dashboard.md` (UI Lingo).
+- Source: `themes/sales-intelligence-dashboard/sales-intelligence-dashboard.md` (style catalog).
 - 60%: warm paper, hex `#FFFBEB`.
 - 30%: heavy ink, hex `#0F172A`.
 - 10%: signal orange, hex `#EA580C`, the only loud colour, plus
@@ -523,7 +523,7 @@ Say this: travel, hotel, destination, real estate, architecture
 showcase, event page, campaign, launch visual.
 
 - Industry: travel / hospitality / real estate / events.
-- Source: `themes/hero-centric-design/hero-centric-design.md` (UI Lingo).
+- Source: `themes/hero-centric-design/hero-centric-design.md` (style catalog).
 - 60%: the photo. The image carries the colour; nothing else
   competes with it.
 - 30%: near-black scrim, hex `#000000`, 35–70% dark over the photo.
@@ -544,7 +544,7 @@ Say this: accessible, accessibility, government form, public service,
 older users, plain language, WCAG, AAA, healthcare booking.
 
 - Industry: government / public services / healthcare booking.
-- Source: `themes/accessible-ethical/accessible-ethical.md` (UI Lingo).
+- Source: `themes/accessible-ethical/accessible-ethical.md` (style catalog).
 - 60%: pure white, hex `#FFFFFF`.
 - 30%: near-black ink, hex `#020617`, 20.17:1 on white, past the
   7:1 AAA bar.
@@ -560,13 +560,13 @@ older users, plain language, WCAG, AAA, healthcare booking.
   confirm-shaming copy; never convey status by colour alone; no dark
   patterns.
 
-### 26. launcher-productivity: raycast-com-like
+### 26. dark-launcher: dark-launcher
 
 Say this: launcher, command palette, keyboard-first, productivity,
 speed, shortcuts, dev tool, utility.
 
 - Industry: developer tools / productivity.
-- Source: `themes/raycast-com-like/raycast-com-like.md` (UI Lingo).
+- Source: `themes/dark-launcher/dark-launcher.md` (style catalog).
 - 60%: near-black blue-tinted canvas, hex `#0A0B10`.
 - 30%: cool grey-white ink, hex `#F8FAFC`, on panels one step up,
   hex `#0F172A`, with 1px hairlines at 8% white.

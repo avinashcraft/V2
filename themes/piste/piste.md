@@ -1,14 +1,14 @@
 ---
 name: Piste
 slug: piste
-source: "Reference: hallmark (MIT), inspired by"
+source: "Reference: theme library (MIT), inspired by"
 photo: piste.jpg
 genre: playful
 ---
 
 # Piste
 
-Photo: hallmark, MIT.
+Photo: theme library, MIT.
 
 A mountain morning in print. Snow-white paper, cold near-black ink, Barlow Condensed 800 in capitals for every head and figure, square edges on 2px ink rules, and one cobalt doing all the colour work, from the primary control to a full field. Photographs bring the mountain in, crisp and in full colour, cut square, and the paper is the snow they open onto. It reads bold because the type is loud and the colour is one cold blue. It is not a lens-flare resort brochure, not a sporty gradient, and not a rounded app.
 

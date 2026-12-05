@@ -1,0 +1,1722 @@
+{
+  "version": 1,
+  "generated_by": "staging/scripts/combos-to-json.mjs — parses staging/references/color-combos.md; edit the .md and re-run, never hand-edit this file.",
+  "combos": [
+    {
+      "id": "LC-1",
+      "source_file": "V2-321 (locked 2-colour combo, 2026-11-26)",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Deep Crimson Burgundy",
+          "hex": "#790B13"
+        },
+        {
+          "share": 30,
+          "name": "Warm Ivory Cream",
+          "hex": "#FFF0DC"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "Computed from the two printed hexes: Deep Crimson Burgundy on Warm Ivory Cream = 10.03:1."
+      },
+      "vibe": "pending",
+      "notes": [
+        "10% = near-black neutral text (V2-014)",
+        "Use: dark, rich, editorial. Crimson carries the page; ivory is the ground and the text surface. No third color — a bright accent would break the mood."
+      ]
+    },
+    {
+      "id": "LC-2",
+      "source_file": "V2-321 (locked 2-colour combo, 2026-11-26)",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Vibrant Neon Yellow",
+          "hex": "#F5FF00"
+        },
+        {
+          "share": 30,
+          "name": "Electric Cobalt Blue",
+          "hex": "#0864E8"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "Computed from the two printed hexes: Vibrant Neon Yellow on Electric Cobalt Blue = 4.80:1."
+      },
+      "vibe": "pending",
+      "notes": [
+        "10% = near-black neutral text (V2-014)",
+        "Use: loud, electric, high-contrast. Yellow is the ground and the shout; cobalt is the ink, the buttons, the structure. No third color — the pair is already at maximum energy."
+      ]
+    },
+    {
+      "id": "LC-3",
+      "source_file": "V2-321 (locked 2-colour combo, 2026-11-26)",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Pale Sage Ivory",
+          "hex": "#E5E8CE"
+        },
+        {
+          "share": 30,
+          "name": "Muted Forest Sage",
+          "hex": "#789575"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "Computed from the two printed hexes: Pale Sage Ivory on Muted Forest Sage = 2.64:1."
+      },
+      "vibe": "pending",
+      "notes": [
+        "10% = near-black neutral text (V2-014)",
+        "Use: calm, natural, quiet. Pale sage ivory is the ground; forest sage is the ink and the structure. No third color — the softness is the point."
+      ]
+    },
+    {
+      "id": "C-01",
+      "source_file": "Screenshot_2026-11-29_001521.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Coastal Teal Blue",
+          "hex": "#1886A6"
+        },
+        {
+          "share": 30,
+          "name": "Classic Crimson Red",
+          "hex": "#D71927"
+        },
+        {
+          "share": 10,
+          "name": "Warm Cocoa Brown",
+          "hex": "#8B5A2C"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing Coastal Teal Blue (60%) on Warm Cocoa Brown (10%) = 1.39:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-02",
+      "source_file": "Screenshot_2026-11-29_001534.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Dreamy Lavender Purple",
+          "hex": "#AFA0D2"
+        },
+        {
+          "share": 30,
+          "name": "Soft Baby Pink",
+          "hex": "#E9B5D5"
+        },
+        {
+          "share": 10,
+          "name": "Pastel Butter Yellow",
+          "hex": "#FFE19A"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing Dreamy Lavender Purple (60%) on Pastel Butter Yellow (10%) = 1.88:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-03",
+      "source_file": "Screenshot_2026-11-29_001545.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Jet Black",
+          "hex": "#080808"
+        },
+        {
+          "share": 30,
+          "name": "Vibrant Hot Pink",
+          "hex": "#F51A3B"
+        },
+        {
+          "share": 10,
+          "name": "Electric Cyan Blue",
+          "hex": "#00B9F1"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Jet Black (60%) on Electric Cyan Blue (10%) = 8.78:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-04",
+      "source_file": "Screenshot_2026-11-29_001604.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Warm Light Grey",
+          "hex": "#D6D2CB"
+        },
+        {
+          "share": 30,
+          "name": "Jet Black",
+          "hex": "#080808"
+        },
+        {
+          "share": 10,
+          "name": "Pixel Effect",
+          "hex": "#D9FF36"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Jet Black (30%) on Pixel Effect (10%) = 17.46:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending",
+      "notes": [
+        "effect name, carries a hex as printed."
+      ]
+    },
+    {
+      "id": "C-05",
+      "source_file": "Screenshot_2026-11-29_001619.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Sky Blue",
+          "hex": "#419BD3"
+        },
+        {
+          "share": 30,
+          "name": "Vibrant Crimson Red",
+          "hex": "#D71927"
+        },
+        {
+          "share": 10,
+          "name": "Blur Effect",
+          "hex": null,
+          "note": "effect, not a colour; no hex"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing Sky Blue (60%) on Vibrant Crimson Red (30%) = 1.69:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-06",
+      "source_file": "Screenshot_2026-11-29_001659.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Midnight Black",
+          "hex": "#050606"
+        },
+        {
+          "share": 30,
+          "name": "Frost White",
+          "hex": "#F5F3EF"
+        },
+        {
+          "share": 10,
+          "name": "Neon Lime Green",
+          "hex": "#C8FF00"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Midnight Black (60%) on Frost White (30%) = 18.31:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-07",
+      "source_file": "Screenshot_2026-11-29_001713.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Deep Sage Green",
+          "hex": "#4B5A50"
+        },
+        {
+          "share": 30,
+          "name": "Warm Ivory",
+          "hex": "#F1EEE3"
+        },
+        {
+          "share": 10,
+          "name": "Vibrant Vermilion Red",
+          "hex": "#F20B0B"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Deep Sage Green (60%) on Warm Ivory (30%) = 6.28:1. 2 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-08",
+      "source_file": "Screenshot_2026-11-29_001734.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Black",
+          "hex": "#000000"
+        },
+        {
+          "share": 30,
+          "name": "White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "share": 10,
+          "name": "Cobalt Blue Deep",
+          "hex": "#2C34BD"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Black (60%) on White (30%) = 21.00:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-09",
+      "source_file": "Screenshot_2026-11-29_001742.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Burgundy Burgundy",
+          "hex": "#722F37"
+        },
+        {
+          "share": 30,
+          "name": "Cream",
+          "hex": "#F8F4E7"
+        },
+        {
+          "share": 10,
+          "name": "Dusty Pink",
+          "hex": "#D7A7B0"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Burgundy Burgundy (60%) on Cream (30%) = 8.77:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-10",
+      "source_file": "Screenshot_2026-11-29_001805.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Powder Blue",
+          "hex": "#8DB9F0"
+        },
+        {
+          "share": 30,
+          "name": "Soft Lavender White",
+          "hex": "#E0E8F8"
+        },
+        {
+          "share": 10,
+          "name": "Warm Sunset Peach",
+          "hex": "#F5B8D2"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing Powder Blue (60%) on Soft Lavender White (30%) = 1.65:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending",
+      "notes": [
+        "corrected from draft #F0B8D2, verified 3 ways."
+      ]
+    },
+    {
+      "id": "C-11",
+      "source_file": "Screenshot_2026-11-29_001820.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Deep Midnight Teal",
+          "hex": "#0B304B"
+        },
+        {
+          "share": 30,
+          "name": "Soft Pearl",
+          "hex": "#F2F0E9"
+        },
+        {
+          "share": 10,
+          "name": "Vibrant Neon Lime",
+          "hex": "#8BF12F"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Deep Midnight Teal (60%) on Soft Pearl (30%) = 11.97:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-12",
+      "source_file": "Screenshot_2026-11-29_001837.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Deep Graphite",
+          "hex": "#1C1D2D"
+        },
+        {
+          "share": 30,
+          "name": "Soft Cloud White",
+          "hex": "#F3F4F1"
+        },
+        {
+          "share": 10,
+          "name": "Sunshine Yellow",
+          "hex": "#FFC928"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Deep Graphite (60%) on Soft Cloud White (30%) = 15.06:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-13",
+      "source_file": "Screenshot_2026-11-29_001852.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "JET BLACK",
+          "hex": "#000000"
+        },
+        {
+          "share": 30,
+          "name": "MUTED MOSS GREEN",
+          "hex": "#6D8F63"
+        },
+        {
+          "share": 10,
+          "name": "NEON EMERALD GREEN",
+          "hex": "#39FF88"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing JET BLACK (60%) on NEON EMERALD GREEN (10%) = 15.83:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-14",
+      "source_file": "Screenshot_2026-11-29_001905.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "MINT GREEN",
+          "hex": "#39F0AE"
+        },
+        {
+          "share": 30,
+          "name": "PURE BLACK",
+          "hex": "#000000"
+        },
+        {
+          "share": 10,
+          "name": "VIVID RED",
+          "hex": "#FF0000"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing MINT GREEN (60%) on PURE BLACK (30%) = 14.25:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-15",
+      "source_file": "Screenshot_2026-11-29_001921.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "FIERY ORANGE",
+          "hex": "#F04D00"
+        },
+        {
+          "share": 30,
+          "name": "SUNSHINE YELLOW",
+          "hex": "#FFD91A"
+        },
+        {
+          "share": 10,
+          "name": "JET BLACK",
+          "hex": "#000000"
+        },
+        {
+          "share": 10,
+          "name": "NEON LIME GREEN (split, left/right)",
+          "hex": "#D0F030"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing JET BLACK + NEON LIME GREEN (split, left/right) (10%) on NEON LIME GREEN (split, left/right) (10%) = 16.19:1. 6 pairing(s) reach 4.5:1, 6 reach 3:1."
+      },
+      "vibe": "pending",
+      "notes": [
+        "10% split in two side by side."
+      ]
+    },
+    {
+      "id": "C-16",
+      "source_file": "Screenshot_2026-11-29_001936.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Midnight Black",
+          "hex": "#08090B"
+        },
+        {
+          "share": 30,
+          "name": "Pure White",
+          "hex": "#F5F3EF"
+        },
+        {
+          "share": 10,
+          "name": "Vibrant Golden Yellow",
+          "hex": "#FFC900"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Midnight Black (60%) on Pure White (30%) = 17.97:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-17",
+      "source_file": "Screenshot_2026-11-29_001953.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Soft Ivory",
+          "hex": "#FAF8F3"
+        },
+        {
+          "share": 30,
+          "name": "Midnight Black",
+          "hex": "#08090B"
+        },
+        {
+          "share": 10,
+          "name": "Neon Lime Green",
+          "hex": "#CDF22B"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Soft Ivory (60%) on Midnight Black (30%) = 18.77:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-18",
+      "source_file": "Screenshot_2026-11-29_002008.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Warm Ivory",
+          "hex": "#F3EEE8"
+        },
+        {
+          "share": 30,
+          "name": "Deep Teal Green",
+          "hex": "#17645F"
+        },
+        {
+          "share": 10,
+          "name": "Coral Orange",
+          "hex": "#FF6845"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Warm Ivory (60%) on Deep Teal Green (30%) = 6.02:1. 2 pairing(s) reach 4.5:1, 2 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-19",
+      "source_file": "Screenshot_2026-11-29_002023.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Powder Blue",
+          "hex": "#A8C9C8"
+        },
+        {
+          "share": 30,
+          "name": "Pure White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "share": 10,
+          "name": "Vibrant Racing Orange",
+          "hex": "#F45B0B"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing Pure White (30%) on Vibrant Racing Orange (10%) = 3.31:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-20",
+      "source_file": "Screenshot_2026-11-29_002036.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Electric Yellow",
+          "hex": "#FDEE00"
+        },
+        {
+          "share": 30,
+          "name": "Deep Cobalt Blue",
+          "hex": "#0F0A87"
+        },
+        {
+          "share": 10,
+          "name": "Hot Pink",
+          "hex": "#FC0C94"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Electric Yellow (60%) on Deep Cobalt Blue (30%) = 12.31:1. 2 pairing(s) reach 4.5:1, 6 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-21",
+      "source_file": "Screenshot_2026-11-29_002051.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Electric Purple",
+          "hex": "#7E03FC"
+        },
+        {
+          "share": 30,
+          "name": "Deep Violet",
+          "hex": "#440499"
+        },
+        {
+          "share": 10,
+          "name": "Soft Blush Pink",
+          "hex": "#FBD7E6"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Deep Violet (30%) on Soft Blush Pink (10%) = 9.26:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-22",
+      "source_file": "Screenshot_2026-11-29_002104.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Obsidian Black",
+          "hex": "#080808"
+        },
+        {
+          "share": 30,
+          "name": "Chrome Silver",
+          "hex": "#CDC8CA"
+        },
+        {
+          "share": 10,
+          "name": "Laser Crimson Red",
+          "hex": "#D41514"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Obsidian Black (60%) on Chrome Silver (30%) = 12.12:1. 2 pairing(s) reach 4.5:1, 6 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-23",
+      "source_file": "Screenshot_2026-11-29_002118.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Electric Cobalt Blue",
+          "hex": "#0002CC"
+        },
+        {
+          "share": 30,
+          "name": "Deep Obsidian Black",
+          "hex": "#01000C"
+        },
+        {
+          "share": 10,
+          "name": "Vibrant Crimson Red",
+          "hex": "#8F032F"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing Deep Obsidian Black (30%) on Vibrant Crimson Red (10%) = 2.21:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-24",
+      "source_file": "Screenshot_2026-11-29_002131.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Cool Steel Grey",
+          "hex": "#929DA7"
+        },
+        {
+          "share": 30,
+          "name": "Midnight Charcoal",
+          "hex": "#17191C"
+        },
+        {
+          "share": 10,
+          "name": "Vibrant Coral Orange",
+          "hex": "#FF4B32"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Cool Steel Grey (60%) on Midnight Charcoal (30%) = 6.38:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-25",
+      "source_file": "Screenshot_2026-11-29_002139.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Midnight Black",
+          "hex": "#030407"
+        },
+        {
+          "share": 30,
+          "name": "Electric Cobalt Blue",
+          "hex": "#155BC9"
+        },
+        {
+          "share": 10,
+          "name": "Acid Lime",
+          "hex": "#D4FF24"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Midnight Black (60%) on Acid Lime (10%) = 17.70:1. 4 pairing(s) reach 4.5:1, 6 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-26",
+      "source_file": "Screenshot_2026-11-29_002155.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Pastel Orchid Pink",
+          "hex": "#E7B0DE"
+        },
+        {
+          "share": 30,
+          "name": "Deep Eggplant Violet",
+          "hex": "#400849"
+        },
+        {
+          "share": 10,
+          "name": "Signal Orange",
+          "hex": "#FF5A0A"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Pastel Orchid Pink (60%) on Deep Eggplant Violet (30%) = 8.65:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-27",
+      "source_file": "Screenshot_2026-11-29_002209.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Muted Sage Grey",
+          "hex": "#A5A79B"
+        },
+        {
+          "share": 30,
+          "name": "Warm Cream Beige",
+          "hex": "#E8D2B5"
+        },
+        {
+          "share": 10,
+          "name": "Deep Burgundy",
+          "hex": "#590907"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Warm Cream Beige (30%) on Deep Burgundy (10%) = 9.76:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-28",
+      "source_file": "Screenshot_2026-11-29_002223.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "ROYAL BLUE",
+          "hex": "#20309A"
+        },
+        {
+          "share": 30,
+          "name": "PURE WHITE",
+          "hex": "#FFFFFF"
+        },
+        {
+          "share": 10,
+          "name": "TOMATO RED",
+          "hex": "#B8323B"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing ROYAL BLUE (60%) on PURE WHITE (30%) = 10.76:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-29",
+      "source_file": "Screenshot_2026-11-29_002237.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "GLACIER BLUE",
+          "hex": "#BFE9FF"
+        },
+        {
+          "share": 30,
+          "name": "ULTRAVIOLET",
+          "hex": "#6F2DFF"
+        },
+        {
+          "share": 10,
+          "name": "MINERAL GREY",
+          "hex": "#E7B7B7"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing GLACIER BLUE (60%) on ULTRAVIOLET (30%) = 4.67:1. 2 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending",
+      "notes": [
+        "corrected from draft #BFC9FF."
+      ]
+    },
+    {
+      "id": "C-30",
+      "source_file": "Screenshot_2026-11-29_002249.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "PORCELAIN BEIGE",
+          "hex": "#F3E6D7"
+        },
+        {
+          "share": 30,
+          "name": "HEATHER PURPLE",
+          "hex": "#987ED6"
+        },
+        {
+          "share": 10,
+          "name": "ELECTRIC LEMON",
+          "hex": "#E4FF3B"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing HEATHER PURPLE (30%) on ELECTRIC LEMON (10%) = 2.97:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-31",
+      "source_file": "Screenshot_2026-11-29_002301.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "CHARCOAL BLACK",
+          "hex": "#212727"
+        },
+        {
+          "share": 30,
+          "name": "FOREST GREEN",
+          "hex": null,
+          "note": "UNCERTAIN — invalid as printed: #0B5710C (7 hex digits); no valid 6-digit reading — needs re-send / Avinash confirmation"
+        },
+        {
+          "share": 10,
+          "name": "CRIMSON RED",
+          "hex": "#B71C1C"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing CHARCOAL BLACK (60%) on CRIMSON RED (10%) = 2.31:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-32",
+      "source_file": "Screenshot_2026-11-29_002311.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "LEMON",
+          "hex": "#FFF21A"
+        },
+        {
+          "share": 30,
+          "name": "CHARCOAL BLACK",
+          "hex": "#171212"
+        },
+        {
+          "share": 10,
+          "name": "ELECTRIC LAVENDER",
+          "hex": "#8A5CFF"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing LEMON (60%) on CHARCOAL BLACK (30%) = 15.88:1. 2 pairing(s) reach 4.5:1, 6 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-33",
+      "source_file": "Screenshot_2026-11-29_002323.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "MOCHA BROWN",
+          "hex": "#2F4B22"
+        },
+        {
+          "share": 30,
+          "name": "CHAMPAGNE GOLD",
+          "hex": "#F7D9A0"
+        },
+        {
+          "share": 10,
+          "name": "BURNT AMBER",
+          "hex": "#C87F2C"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing MOCHA BROWN (60%) on CHAMPAGNE GOLD (30%) = 7.16:1. 2 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending",
+      "notes": [
+        "as printed; source anomaly — fill is brown (~#4B2F22), hex reads dark green; flag to Avinash.",
+        "corrected from draft #F7D8A0."
+      ]
+    },
+    {
+      "id": "C-34",
+      "source_file": "Screenshot_2026-11-29_002349.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "JET BLACK",
+          "hex": "#0A0A0A"
+        },
+        {
+          "share": 30,
+          "name": "CERULEAN BLUE",
+          "hex": "#007BA7"
+        },
+        {
+          "share": 10,
+          "name": "NEON ROSE",
+          "hex": "#FF2D55"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing JET BLACK (60%) on NEON ROSE (10%) = 5.43:1. 2 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-35",
+      "source_file": "Screenshot_2026-11-29_002413.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "ICE SILVER",
+          "hex": "#DDE3EB"
+        },
+        {
+          "share": 30,
+          "name": "DEEP AUBERGINE",
+          "hex": "#3A0F34"
+        },
+        {
+          "share": 10,
+          "name": "MARIGOLD",
+          "hex": "#EAAA00"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing ICE SILVER (60%) on DEEP AUBERGINE (30%) = 12.53:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-36",
+      "source_file": "Screenshot_2026-11-29_002432.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "MOCHA BROWN",
+          "hex": "#6F4E37"
+        },
+        {
+          "share": 30,
+          "name": "PLATINUM SILVER",
+          "hex": "#E5E4E2"
+        },
+        {
+          "share": 10,
+          "name": "PALE LAVENDER",
+          "hex": "#E6E0F0"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing MOCHA BROWN (60%) on PLATINUM SILVER (30%) = 5.86:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-37",
+      "source_file": "Screenshot_2026-11-29_002445.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "LAVENDER",
+          "hex": "#C0A0E0"
+        },
+        {
+          "share": 30,
+          "name": "CHARTREUSE",
+          "hex": "#D4FF3F"
+        },
+        {
+          "share": 10,
+          "name": "TOMATO RED",
+          "hex": "#E63A2A"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing CHARTREUSE (30%) on TOMATO RED (10%) = 3.63:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-38",
+      "source_file": "Screenshot_2026-11-29_002458.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "JET BLACK",
+          "hex": "#0B0B0B"
+        },
+        {
+          "share": 30,
+          "name": "HOT PINK",
+          "hex": "#FF2D6B"
+        },
+        {
+          "share": 10,
+          "name": "CHARTREUSE",
+          "hex": "#D4FF3F"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing JET BLACK (60%) on CHARTREUSE (10%) = 17.04:1. 4 pairing(s) reach 4.5:1, 6 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-39",
+      "source_file": "Screenshot_2026-11-29_002511.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "WARM IVORY",
+          "hex": "#F5EBD7"
+        },
+        {
+          "share": 30,
+          "name": "EMERALD GREEN",
+          "hex": "#0B6B3A"
+        },
+        {
+          "share": 10,
+          "name": "VERMILION",
+          "hex": "#E63A22"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing WARM IVORY (60%) on EMERALD GREEN (30%) = 5.58:1. 2 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-40",
+      "source_file": "Screenshot_2026-11-29_002527.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "SOFT PEACH",
+          "hex": "#F9EAD7"
+        },
+        {
+          "share": 30,
+          "name": "LIME GREEN",
+          "hex": "#BFE23A"
+        },
+        {
+          "share": 10,
+          "name": "CRIMSON",
+          "hex": "#E10600"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing SOFT PEACH (60%) on CRIMSON (10%) = 4.21:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-41",
+      "source_file": "Screenshot_2026-11-29_002541.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "OATMEAL",
+          "hex": "#E8DCC6"
+        },
+        {
+          "share": 30,
+          "name": "PINE GREEN",
+          "hex": "#1F3B2E"
+        },
+        {
+          "share": 10,
+          "name": "SOFT LILAC",
+          "hex": "#C8B3E8"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing OATMEAL (60%) on PINE GREEN (30%) = 8.99:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending",
+      "notes": [
+        "corrected from draft #1F3B1E."
+      ]
+    },
+    {
+      "id": "C-42",
+      "source_file": "Screenshot_2026-11-29_002556.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "DUSTY MAUVE",
+          "hex": "#C9A9A7"
+        },
+        {
+          "share": 30,
+          "name": "DEEP PLUM",
+          "hex": "#3A0F34"
+        },
+        {
+          "share": 10,
+          "name": "TERRACOTTA",
+          "hex": "#C75A3A"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing DUSTY MAUVE (60%) on DEEP PLUM (30%) = 7.49:1. 2 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-43",
+      "source_file": "Screenshot_2026-11-29_002609.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "CHARCOAL GREY",
+          "hex": "#2A2A2A"
+        },
+        {
+          "share": 30,
+          "name": "MOONLIT SILVER",
+          "hex": "#C0C0C0"
+        },
+        {
+          "share": 10,
+          "name": "SIGNAL RED",
+          "hex": "#F30600"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing CHARCOAL GREY (60%) on MOONLIT SILVER (30%) = 7.89:1. 2 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-44",
+      "source_file": "Screenshot_2026-11-29_002622.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "JET BLACK",
+          "hex": "#0B0B0B"
+        },
+        {
+          "share": 30,
+          "name": "ROYAL AMETHYST",
+          "hex": "#3B0A6B"
+        },
+        {
+          "share": 10,
+          "name": "ELECTRIC CYAN",
+          "hex": "#00E5FF"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing JET BLACK (60%) on ELECTRIC CYAN (10%) = 12.80:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-45",
+      "source_file": "Screenshot_2026-11-29_002655.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "SAGE GREEN",
+          "hex": "#97A98B"
+        },
+        {
+          "share": 30,
+          "name": "WALNUT BROWN",
+          "hex": "#5A3E2B"
+        },
+        {
+          "share": 10,
+          "name": "AMBER GLOW",
+          "hex": "#E8A33D"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing WALNUT BROWN (30%) on AMBER GLOW (10%) = 4.51:1. 2 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-46",
+      "source_file": "Screenshot_2026-11-29_002711.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "SOFT WHITE",
+          "hex": "#E8E9DF"
+        },
+        {
+          "share": 30,
+          "name": "SAGE GREEN",
+          "hex": "#A9B887"
+        },
+        {
+          "share": 10,
+          "name": "DEEP OLIVE",
+          "hex": "#2E3D28"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing SOFT WHITE (60%) on DEEP OLIVE (10%) = 9.45:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-47",
+      "source_file": "Screenshot_2026-11-29_002730.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "WARM BEIGE",
+          "hex": "#EDECE6"
+        },
+        {
+          "share": 30,
+          "name": "COBALT BLUE",
+          "hex": "#1346D9"
+        },
+        {
+          "share": 10,
+          "name": "SUN YELLOW",
+          "hex": "#F9B318"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing WARM BEIGE (60%) on COBALT BLUE (30%) = 6.11:1. 2 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-48",
+      "source_file": "Screenshot_2026-11-29_002744.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "MIDNIGHT BLACK",
+          "hex": "#030303"
+        },
+        {
+          "share": 30,
+          "name": "ELECTRIC VIOLET",
+          "hex": "#5245F8"
+        },
+        {
+          "share": 10,
+          "name": "SUN YELLOW",
+          "hex": "#F9B318"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing MIDNIGHT BLACK (60%) on SUN YELLOW (10%) = 11.28:1. 2 pairing(s) reach 4.5:1, 6 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-49",
+      "source_file": "Screenshot_2026-11-29_002756.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "BURNT ORANGE",
+          "hex": "#D5360C"
+        },
+        {
+          "share": 30,
+          "name": "WARM IVORY",
+          "hex": "#E5D5BD"
+        },
+        {
+          "share": 10,
+          "name": "SOFT BLACK",
+          "hex": "#1B1010"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing WARM IVORY (30%) on SOFT BLACK (10%) = 12.93:1. 2 pairing(s) reach 4.5:1, 6 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-50",
+      "source_file": "Screenshot_2026-11-29_002807.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "WARM IVORY",
+          "hex": "#EAE6DE"
+        },
+        {
+          "share": 30,
+          "name": "DEEP EDITORIAL BLUE",
+          "hex": "#226192"
+        },
+        {
+          "share": 10,
+          "name": "CORAL ORANGE",
+          "hex": "#EF6857"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing WARM IVORY (60%) on DEEP EDITORIAL BLUE (30%) = 5.28:1. 2 pairing(s) reach 4.5:1, 2 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-51",
+      "source_file": "Screenshot_2026-11-29_002821.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "SOFT STRAWBERRY PINK",
+          "hex": "#FDA2AC"
+        },
+        {
+          "share": 30,
+          "name": "VIBRANT CRIMSON RED",
+          "hex": "#CB0E31"
+        },
+        {
+          "share": 10,
+          "name": "LIME GREEN",
+          "hex": "#EAD82C"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing VIBRANT CRIMSON RED (30%) on LIME GREEN (10%) = 3.94:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-52",
+      "source_file": "Screenshot_2026-11-29_002831.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "01 Midnight Navy",
+          "hex": "#1B1E4A"
+        },
+        {
+          "share": 30,
+          "name": "02 Warm Stone Grey",
+          "hex": "#AFAFA2"
+        },
+        {
+          "share": 10,
+          "name": "03 Crimson Red",
+          "hex": "#D31319"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing 01 Midnight Navy (60%) on 02 Warm Stone Grey (30%) = 7.12:1. 2 pairing(s) reach 4.5:1, 2 reach 3:1."
+      },
+      "vibe": "pending",
+      "numbers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "C-53",
+      "source_file": "Screenshot_2026-11-29_002844.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "07 Deep Black",
+          "hex": "#0B070B"
+        },
+        {
+          "share": 30,
+          "name": "08 Neon Red",
+          "hex": "#F32E35"
+        },
+        {
+          "share": 10,
+          "name": "09 Indigo",
+          "hex": "#1F3D8E"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing 07 Deep Black (60%) on 08 Neon Red (30%) = 5.01:1. 2 pairing(s) reach 4.5:1, 2 reach 3:1."
+      },
+      "vibe": "pending",
+      "notes": [
+        "number 07 inferred from confirmed 08/09 and the 01-12 series; cropped off top edge."
+      ],
+      "numbers": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "C-54",
+      "source_file": "Screenshot_2026-11-29_002902.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "04 Ivory",
+          "hex": "#EBE6D2"
+        },
+        {
+          "share": 30,
+          "name": "05 Gold",
+          "hex": "#B28A5A"
+        },
+        {
+          "share": 10,
+          "name": "06 Deep Atlas Navy",
+          "hex": "#0E1061"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing 04 Ivory (60%) on 06 Deep Atlas Navy (10%) = 13.26:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending",
+      "notes": [
+        "number 04 inferred from confirmed 05/06 and the 01-12 series; cropped off top edge."
+      ],
+      "numbers": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "C-55",
+      "source_file": "Screenshot_2026-11-29_002913.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "10 Periwinkle",
+          "hex": "#7C6BEE"
+        },
+        {
+          "share": 30,
+          "name": "11 Pure Black",
+          "hex": "#000000"
+        },
+        {
+          "share": 10,
+          "name": "12 Coral Red",
+          "hex": "#FF5A5E"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing 11 Pure Black (30%) on 12 Coral Red (10%) = 6.88:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending",
+      "numbers": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "C-56",
+      "source_file": "Screenshot_2026-11-29_002927.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Midnight Navy",
+          "hex": "#021861"
+        },
+        {
+          "share": 30,
+          "name": "Cobalt Blue",
+          "hex": "#2B5DCE"
+        },
+        {
+          "share": 10,
+          "name": "Bright Red",
+          "hex": "#DE1110"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing Midnight Navy (60%) on Bright Red (10%) = 3.21:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-57",
+      "source_file": "Screenshot_2026-11-29_002940.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Charcoal",
+          "hex": "#0B0B27"
+        },
+        {
+          "share": 30,
+          "name": "Earth Brown",
+          "hex": "#6C5636"
+        },
+        {
+          "share": 10,
+          "name": "Burnt Amber",
+          "hex": "#9B9D73"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Charcoal (60%) on Burnt Amber (10%) = 6.84:1. 2 pairing(s) reach 4.5:1, 2 reach 3:1."
+      },
+      "vibe": "pending",
+      "notes": [
+        "as printed; grey-green despite the name and a tan swatch; likely a source typo, recorded exactly."
+      ]
+    },
+    {
+      "id": "C-58",
+      "source_file": "Screenshot_2026-11-29_002950.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Ink Black",
+          "hex": "#0F1323"
+        },
+        {
+          "share": 30,
+          "name": "Warm Ivory",
+          "hex": "#E8E4D2"
+        },
+        {
+          "share": 10,
+          "name": "Electric Teal",
+          "hex": "#00A8E8"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Ink Black (60%) on Warm Ivory (30%) = 14.47:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-59",
+      "source_file": "Screenshot_2026-11-29_003003.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Cosmic Latte",
+          "hex": "#B7A89A"
+        },
+        {
+          "share": 30,
+          "name": "Mocha Cream",
+          "hex": "#E8DCC6"
+        },
+        {
+          "share": 10,
+          "name": "Deep Burgundy",
+          "hex": "#721C2F"
+        }
+      ],
+      "contrast": {
+        "pass_45": true,
+        "note": "best text pairing Mocha Cream (30%) on Deep Burgundy (10%) = 8.05:1. 4 pairing(s) reach 4.5:1, 4 reach 3:1."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-60",
+      "source_file": "Screenshot_2026-11-29_003018.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Sage Green",
+          "hex": "#9CAF88"
+        },
+        {
+          "share": 30,
+          "name": "Concrete Grey",
+          "hex": "#A7A7A7"
+        },
+        {
+          "share": 10,
+          "name": "Burnt Amber",
+          "hex": "#CC5500"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing Sage Green (60%) on Burnt Amber (10%) = 1.83:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending"
+    },
+    {
+      "id": "C-61",
+      "source_file": "Screenshot_2026-11-29_003035.png",
+      "colors": [
+        {
+          "share": 60,
+          "name": "Baby Blue",
+          "hex": "#B7D8F5"
+        },
+        {
+          "share": 30,
+          "name": "Red",
+          "hex": "#E10600"
+        },
+        {
+          "share": 10,
+          "name": "Sunshine Yellow",
+          "hex": "#FFD700"
+        }
+      ],
+      "contrast": {
+        "pass_45": false,
+        "note": "best text pairing Red (30%) on Sunshine Yellow (10%) = 3.54:1. No pairing in this combo reaches 4.5:1 — needs a near-black/near-white text neutral (V2-014); ask Avinash, do not invent one."
+      },
+      "vibe": "pending"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Dimensional Layering — DRAFT
 
-Status: DRAFT. Written fresh in V2's own words from the UI Lingo style
+Status: DRAFT. Written fresh in V2's own words from a style catalog
 page — no text or code copied from the source. Values below come only
 from what the source page states; anything the page did not publish
 (font names, exact palette hex values) is marked TBD and must be set at
@@ -9,7 +9,7 @@ review. Photo `dimensional-layering.jpg` — supplied by Avinash.
 ---
 name: Dimensional Layering
 slug: dimensional-layering
-source: "Reference: https://uilingo.dev/styles/dimensional-layering/ (UI Lingo), inspired by"
+source: "Reference: style catalog, inspired by"
 photo: dimensional-layering.jpg
 genre: clean-depth
 ---

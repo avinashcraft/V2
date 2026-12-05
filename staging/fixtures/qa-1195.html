@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA fixture — console error, failed request, missing font, broken video</title>
+<style>
+@font-face {
+  font-family: 'TestMissing';
+  src: url('missing-font.woff2') format('woff2');
+}
+body { font-size: 16px; }
+.missing-font { font-family: 'TestMissing', sans-serif; }
+button { background: #b91c1c; color: #ffffff; padding: 12px 20px; }
+button:hover { background: #991b1b; }
+a { color: #1a56db; }
+:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+</style>
+<script src="missing-script.js"></script>
+</head>
+<body>
+<h1>QA fixture</h1>
+<p class="missing-font">Text in a font whose file does not exist.</p>
+<video src="missing-video.mp4"></video>
+<button>Do the thing</button>
+<a href="#">Learn more</a>
+<script>
+console.error('test console error');
+throw new Error('test page error');
+</script>
+</body>
+</html>

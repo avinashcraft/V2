@@ -64,6 +64,10 @@ function landingGate(html) {
       level: 'FAIL',
       label: 'scroll behaviour is smooth with reveals',
       pass:
+        // Full code (§41): a generated page carries real JS — zero
+        // <script> tags fails, no exceptions. (IntersectionObserver
+        // below already implies a script; this names the rule.)
+        /<script[\s>]/.test(html) &&
         // Lenis, or the named native fallback (V2-1152): native
         // smooth scroll only counts when the page says so with a
         // no-lenis class. A bare scroll-behavior: smooth no longer
@@ -144,6 +148,8 @@ export function firstImpressionsGate(html, opts = {}) {
       level: 'FAIL',
       label: 'scroll behaviour is smooth with reveals',
       pass:
+        // Full code (§41): zero <script> tags fails, no exceptions.
+        /<script[\s>]/.test(html) &&
         (/lenis\.min\.js/.test(html) || /scroll-behavior:\s*smooth/.test(style)) &&
         /IntersectionObserver/.test(html) &&
         /class="[^"]*\breveal\b/.test(html) &&

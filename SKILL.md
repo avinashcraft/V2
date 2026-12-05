@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Avinash Chawre
   repo: https://github.com/avinashcraft/V2
-  status: "v0.4.0 — scan v2: text scan plus deep scan, 89 themes, 928 rules, scoring formula v1 (locked 2026-12-01)"
+  status: "v0.5.0 — scan v2: text scan plus deep scan, 89 themes, 938 rules, scoring formula v1 (locked 2026-12-01)"
 ---
 
 # V2
@@ -18,10 +18,40 @@ trigger and answers in English.
 
 ## Status
 
-Scan v2 (v0.4.0). The checker runs in two steps: a text scan first, a
-deep scan second. The repo holds 89 reference styles and 928 detection
+Scan v2 (v0.5.0). The checker runs in two steps: a text scan first, a
+deep scan second. The repo holds 89 reference styles and 938 detection
 rules. Scoring follows formula v1, locked 2026-12-01 by the owner —
 see `references/scoring.md`.
+
+## Install
+
+The user installs V2 with npm, then puts the skill into their IDEs:
+
+```bash
+npm i -g @avinashcraft/v2
+v2 install
+v2 doctor
+```
+
+`v2 install` copies this skill, the checker scripts, the references,
+the themes and the examples into every IDE it finds on the machine
+(Claude Code, Cursor, Codex, OpenCode, Gemini CLI, Antigravity, VS
+Code Copilot) — into `<ide-skills-dir>/v2/` only. It never creates an
+IDE directory that is not already there, and it never touches a user's
+own files outside that one directory. Re-installing overwrites the old
+skill copy; the `.v2-version` marker records what landed. `v2 doctor`
+reports the Node version, the CLI version, and one line per IDE.
+
+Other ways in: the Claude Code plugin (`/plugin marketplace add
+avinashcraft/V2`, then `/plugin install v2@v2-marketplace`), skills.sh
+(`npx skills add avinashcraft/V2 --skill v2` — the `--skill v2` part
+matters), and the VS Code extension (`v2-design-check`, publisher
+`avinashcraft`, command **V2: Check current file**). From a clone:
+`node scripts/v2.mjs install` instead of the global `v2 install`.
+
+Only run `v2 check` on URLs you trust — see SECURITY.md. A URL the
+user did not choose can carry shell metacharacters, and the URL fetch
+path is being fixed. When in doubt, check a local file.
 
 ## How V2 writes
 
@@ -66,9 +96,9 @@ deep-scan result as if the text scan ran too.
 ### Step 1 — Text scan first
 
 ```
-npx v2 check <file-or-dir|url>
-npx v2 check <file-or-dir|url> --score
-npx v2 check <file-or-dir|url> --score --report <file.md>
+node scripts/v2.mjs check <file-or-dir|url>
+node scripts/v2.mjs check <file-or-dir|url> --score
+node scripts/v2.mjs check <file-or-dir|url> --score --report <file.md>
 ```
 
 `v2 check` runs `scripts/check.mjs`: a zero-dependency Node script
@@ -91,9 +121,9 @@ is for.
 ### Step 2 — Deep scan second
 
 ```
-npx v2 deep <path|url|dir>
-npx v2 deep <path|url|dir> --score
-npx v2 deep <path|url|dir> --score --report <file.md>
+node scripts/v2.mjs deep <path|url|dir>
+node scripts/v2.mjs deep <path|url|dir> --score
+node scripts/v2.mjs deep <path|url|dir> --score --report <file.md>
 ```
 
 `v2 deep` runs `scripts/deep-scan.mjs`. It opens the target in a real
@@ -107,6 +137,15 @@ uses that Chrome instead, with no download.
 Run the deep scan on the built site (`./dist`) or a live URL, not on
 raw source. If `scripts/deep-scan.mjs` is missing, `v2 deep` says so
 plainly and exits 2 — it never pretends the deep scan ran.
+
+The deep scan also checks the page loads clean (V2-1195–V2-1197,
+§41): console errors, page errors and failed requests fail the
+page; a declared font that does not load fails it; a video that
+fails to load fails it, and one that never starts playing warns.
+It takes an early screenshot about 0.35s after load
+(`v2-deep-early.png`) so a late-appearing page cannot hide behind
+the full-page shot, and it names the exact elements that overflow
+sideways.
 
 ### 3D embeds (Spline)
 
@@ -123,7 +162,7 @@ Part O V2-1020–V2-1026.
 
 Judgment rules (identity, taste, "does it feel generic") are NOT run by
 either script. They need the agent plus the full rules file:
-`references/detection-rules.md` (928 rules). After both scans, read the
+`references/detection-rules.md` (938 rules). After both scans, read the
 findings against the judgment rules and flag what the scripts could not
 decide. A page with no type voice, no spacing system, and no colour
 logic of its own fails V2 on identity even if every mechanical check
@@ -232,10 +271,10 @@ palette — the command says so and exits instead of guessing.
 ## Generate — a vibe and a brief to a real page
 
 `v2 generate <words> --name "..." --headline "..." [--subhead "..."]
-[--cta "..."] [--out <file.html>] [--booking]` writes a complete
+[--cta "..."] [--out <file.html>] [--booking] [--app]` writes a complete
 static landing page: header, hero, value proposition, features,
-proof, CTA section, footer — the section order the Land-book flow
-rules ask for (V2-1010–V2-1013). It uses the matched vibe-map
+proof, CTA section, footer — the section order the landing-gallery
+flow rules ask for (V2-1010–V2-1013). It uses the matched vibe-map
 entry's theme, palette and fonts, so the page starts from V2 tokens
 instead of a builder's defaults. A clinic or coach vibe, or
 `--booking`, adds a booking section built to the Part S rules (form
@@ -244,10 +283,125 @@ line). Copy is the user's words where given and clearly-marked
 placeholders where not — never invent metrics, testimonials or
 client names (V2-142). After writing, it runs `v2 check` on the
 page and prints the score; if the page fails its own check, the
-command exits 1. The page is a scaffold to fill in, not a finished
-page: the booking form shows a confirmation in the browser, but
+command exits 1. The booking form shows a confirmation in the browser, but
 real slot locking, reminders and payments need a backend — that is
 the tool phase, not the repo.
+
+Every generate also writes a wireframe beside the HTML
+(`<out>-wireframe.md`, §39, V2-1191): the complete design brief for
+the collaborating agent, in the workflow order (sitemap, structure,
+colour, typography, animation, balance, final check), with one image
+slot per section — subject, size/aspect, alt text, a full generation
+prompt, and the `--assets` path it lands at — plus a content map that
+tells the agent exactly what fills each placeholder from the
+business's real facts. The HTML plus its wireframe is the design;
+the HTML alone is still a scaffold. `--app` declares the business
+has an app: only then may a phone-hero landing pattern apply
+(V2-1189) — without it a phone-hero falls back to a photo-hero and
+the gap is named in the build output. The theme photo is copied
+into the output dir's `assets/` and referenced locally (V2-1190),
+ids are unique (V2-1188), and the landing reveal carries a 3000ms
+failsafe so the hero can never stay blank (V2-1192).
+
+`--copy <copy.json>` supplies the page's real copy instead of
+bracketed placeholders: `value`, `features` (1–3 items of `title`
++ `text`), `proof`, `heroProof`, `ctaHeading`, `city`, `timezone`.
+A complete copy file leaves no placeholder brackets; a partial one
+fills what it supplies and the rest stay bracketed, named in the
+build output (`Copy: ... — <missing> not supplied (brackets kept).`).
+`--copy` is landing-only — it exits 2 with `--dashboard` or
+`--ecommerce`. A named `--reference` leads with palette and fonts
+and, where the registry records a layout mapping, with the layout
+too (landing, navigation or hero variant): references first,
+industry patterns second — the build prints the override when a
+reference layout replaces a pattern. Where the registry records no
+mapping for a reference, its layout stays a named gap in the
+Reference line, never a guessed variant.
+
+A reference always leads the build — never an empty build. When no
+`--reference` is named and no colour is pinned (`--combo` /
+`--color` / `--palette` disable the pick), the generator scores the
+brief's words against every registry reference and picks the best
+match (two full keyword matches is the bar — one generic word does
+not match). When nothing matches, it picks one at random from the
+registry. The build prints which reference was picked and why
+(`Reference auto-picked: <id> — matched: <words>.` or `— random
+fallback (no brief word matched a reference).`). An empty or missing
+registry is a build error, not a silent scaffold. The picked
+reference drives palette, fonts and layout exactly as if it had
+been named.
+
+Every generate follows the 6-step method: (1) read the brief and
+settle the what, the who and a mood in three words; (2) pick ONE
+reference — the auto-pick above, or the named one; (3) make it
+theirs — keep the reference's structure, layout, motion and level
+of detail, change the copy, palette and type to this business;
+(4) build from a spec written first (`references/spec-template.md`:
+every element with a full style line, a motion table, an
+acceptance paragraph — code that does not match the spec is wrong
+code, even if it passes the checker); (5) look and fix — the
+first-impressions gate, `v2 check`, `v2 deep`, then the visual
+review rubric (`references/review-rubric.md`: ten scores 1–10,
+average 8+ and nothing under 7, blocking list first); (6) deliver
+the files, the scores, and two lines on the reference and what
+changed. One signature per page: one signature motion recipe plus
+quiet supporters, at most one heavy recipe — never five
+effects stacked. The recipes live in `scripts/recipes.mjs` (13
+moves: scroll-scrub, endless-loop, liquid-glass, word-blur-in,
+split-text, depth-carousel, magnetic-hover, spotlight,
+stacking-cards, marquee, floating-pill-nav, locked-hero, hero-3d).
+Each reference in the registry names its signature + supporters;
+the generator injects the recipe CSS/JS and puts the recipe's
+class on the element it moves. A recipe applies only where its
+host exists on the page — a loop recipe drops, named, when the
+page has no landing signature to loop — and an entrance recipe
+(word-blur-in, split-text) IS the hero's single entrance, so the
+default entrance is off when one is active. Media comes in a fixed order: user assets first
+(`--assets`), then the media shelf
+(`staging/references/media-shelf.md`, free photos and videos with
+verified licenses), then none — never an invented URL, never a
+placeholder box where a real asset was supplied.
+
+## Redesign mode — check, match, build, re-check (§40, V2-1193–V2-1194)
+
+V2 has two modes. CHECK MODE ("check karo") reports the points
+that are wrong and fixes those points. REDESIGN MODE ("redesign
+karo" + a design, colour combination or vibe) rebuilds the design,
+in this order — no step skipped:
+
+1. **Check the old design first.** `v2 generate ... --redesign
+   <old-design-url-or-file>` runs `v2 check` on the old design
+   first; its score and FAILs are the baseline the redesign
+   removes, and they are recorded in the wireframe.
+2. **Match a reference first.** The repo looks the given design /
+   colour / vibe up in its design references before building: a
+   named `--reference` from the registry leads; otherwise the vibe
+   words match a vibe-map entry and the colour words match a
+   colour combo (or `--palette` pins exact hexes). The build prints
+   `Redesign match: ...` before writing any HTML, and layout,
+   hero, sections and motion all follow that match — not just the
+   tokens.
+3. **Motion from the theme.** Motion and animation come from the
+   matched theme's motion plus the ux-motion plan: Lenis and GSAP
+   where the theme calls for them, one 350ms load entrance, no
+   settle below the fold, state changes that answer an action.
+4. **Content replacement.** The old design's content, or the
+   brief's content, fills the placeholders — never invented. The
+   filling happens with the collaborating agent or AI: the wireframe
+   tells it what goes where (content map) and which image goes
+   where (image slots with generation prompts), and it feeds the
+   images back with `--assets`.
+5. **Wireframe.** The wireframe is the design, in the locked
+   workflow order: (1) Sitemap, (2) Structure, (3) Colour,
+   (4) Typography, (5) Animation, (6) Balance pass, (7) Final
+   check — one heading per step, no step skipped. A step the code
+   cannot do is written in the wireframe as an explicit instruction
+   for the collaborating agent, never dropped.
+6. **Final slop check.** After the build, `v2 check` and the
+   first-impressions gate already ran inside generate; then run
+   `v2 deep`. Anything that looks like AI slop is removed — fix
+   the named rule, re-run generate, check, gate, deep — until all
+   pass.
 
 ### Generate a dashboard — a vibe and a data file to a real dashboard
 
@@ -324,14 +478,19 @@ real Chromium) — the decoration was removed, not faked. Dashboard
 detection rules (Part T, V2-1123–V2-1127) and motion tokens (Part U,
 V2-1128–V2-1137) were wired in §29 and §30; store & landing truth
 (Part V, V2-1138–V2-1145) was wired in §31; vibe truth + asset fit +
-references first (Part W, V2-1146–V2-1159) was wired in §32; CollectUI
+references first (Part W, V2-1146–V2-1159) was wired in §32; pattern-library
 industry patterns (Part X, V2-1160–V2-1166) were wired in §33;
-CollectUI patterns applied (Part Y, V2-1167–V2-1174) were wired in
+pattern-library patterns applied (Part Y, V2-1167–V2-1174) were wired in
 §34; Supplements patterns applied (Part Z, V2-1175–V2-1181) were wired
 in §36; UX laws + appeal (Part AA, V2-1182–V2-1185) were wired in
 §37; counts are 926, new rules start at V2-1186; staging + pose to
 pose (Part AB, V2-1186–V2-1187) were wired in §38; counts are 928,
-new rules start at V2-1188.
+new rules start at V2-1188; generate is a complete design (Part AC, V2-1188–V2-1192) was wired in §39; counts are 933,
+new rules start at V2-1193; redesign mode (Part AD, V2-1193–V2-1194) was wired in §40; counts are 935,
+new rules start at V2-1195. `--copy` + reference-layout application (§41, no new rules — V2-1158/V2-1170/V2-1171
+extended) and the neutral-IDs rename were wired in §41; the deep-scan
+QA checklist (Part P, V2-1195–V2-1197) was wired in §41; counts are
+938, new rules start at V2-1198.
 
 ## Design workflow — sitemap to final check (Avinash, 2026-11-29)
 
@@ -383,9 +542,9 @@ use bhi ho". And the rule behind the whole round: gaps get FIXED, not
 just named — if a resource is ever missing for a fix, ask Avinash for
 it.
 
-## Detection rules — 928 rules
+## Detection rules — 938 rules
 
-`references/detection-rules.md` holds **928 rules**, each in the form:
+`references/detection-rules.md` holds **938 rules**, each in the form:
 
 `V2-000 — Check. → Fix. [FAIL|WARN|JUDGE] (source)`
 
@@ -395,7 +554,7 @@ it.
 - **JUDGE** — needs a human eye or the brief; V2 flags it with the
   question to ask, never auto-fails it.
 
-Rule ID ranges: Part M hallmark rules are V2-753–V2-952.
+Rule ID ranges: Part M theme-set rules are V2-753–V2-952.
 **V2-550–V2-749 must never be used** — that range collides with Part N
 (V2-600–V2-752) and holds no rules. Never invent a rule ID, and never
 change one.
@@ -441,18 +600,18 @@ their website.
 ## Run it
 
 ```
-npx v2 check <url-or-path> [--score] [--report <file.md>]
-npx v2 deep <url-or-path> [--score] [--report <file.md>]
-npx v2 vibe <words> [--json]
-npx v2 color <name|#hex> [--json] [--all]
-npx v2 generate <words> --name "..." --headline "..." [--out <file.html>] [--booking] [--combo <id>] [--color <words>]
-npx v2 generate <words> --dashboard --data <data.json> --out <dir> [--consult-value 397]
+node scripts/v2.mjs check <url-or-path> [--score] [--report <file.md>]
+node scripts/v2.mjs deep <url-or-path> [--score] [--report <file.md>]
+node scripts/v2.mjs vibe <words> [--json]
+node scripts/v2.mjs color <name|#hex> [--json] [--all]
+node scripts/v2.mjs generate <words> --name "..." --headline "..." [--out <file.html>] [--booking] [--app] [--redesign <url-or-file>] [--combo <id>] [--color <words>]
+node scripts/v2.mjs generate <words> --dashboard --data <data.json> --out <dir> [--consult-value 397]
 node scripts/apply-theme.mjs <slug>
 node scripts/dpdp-check.mjs <url> [--list] [--area A|B|C|F]
 ```
 
 See [references/detection-rules.md](references/detection-rules.md) for
-the 928 detection rules,
+the 938 detection rules,
 [references/scoring.md](references/scoring.md) for the locked scoring formula,
 and [references/dpdp-checklist.md](references/dpdp-checklist.md) for the
 full DPDP checklist.

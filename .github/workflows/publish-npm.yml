@@ -1,0 +1,30 @@
+# Publish @avinashcraft/v2 to npm — runs on a version tag (v0.5.0, v0.6.0...).
+# NEVER runs on a plain push. Publishing is gated on the security fix
+# landing first (see SECURITY.md) plus Avinash's go. Before the first
+# run, set up an npm trusted publisher for @avinashcraft/v2 pointing
+# at this repo and workflow — that is what makes OIDC provenance work
+# without a stored npm token.
+name: publish-npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm ci
+      - run: npm test
+      - run: npm pack --dry-run
+      - run: npm publish --provenance --access public
